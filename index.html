@@ -56,8 +56,8 @@
 
     --bg: #ffffff;
     --bg-grad:
-      radial-gradient(52% 380px at 22% 28%, rgba(244, 114, 182, 0.075), rgba(129, 140, 248, 0.045) 46%, transparent 78%),
-      radial-gradient(46% 300px at 78% 18%, rgba(96, 165, 250, 0.055), transparent 72%),
+      radial-gradient(48% 420px at 20% 34%, rgba(244, 114, 182, 0.075), rgba(129, 140, 248, 0.045) 48%, transparent 78%),
+      radial-gradient(44% 340px at 78% 24%, rgba(96, 165, 250, 0.055), transparent 72%),
       #ffffff;
     --surface: #ffffff;
     --card-bg: #ffffff;
@@ -69,7 +69,7 @@
     --border-strong: rgba(24, 24, 27, 0.15);
     --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.035), 0 6px 20px rgba(15, 23, 42, 0.032);
     --cover-card-shadow: 0 6px 24px rgba(15, 23, 42, 0.11), 0 2px 6px rgba(15, 23, 42, 0.06);
-    --cover-card-shadow-hover: 0 16px 40px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(15, 23, 42, 0.08);
+    --cover-card-shadow-hover: 0 18px 44px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(15, 23, 42, 0.08);
     --fg: #18181b;
     --fg-secondary: #52525b;
     --fg-muted: #71717a;
@@ -84,17 +84,19 @@
     --radius-md: 15px;
     --radius-lg: 22px;
     --radius-pill: 999px;
+
+    --stage-px: clamp(24px, 5.5vw, 88px);
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #000000;
       --bg-grad:
-        radial-gradient(50% 420px at 22% 34%, rgba(244, 114, 182, 0.095), rgba(129, 140, 248, 0.065) 48%, transparent 78%),
-        radial-gradient(45% 320px at 80% 24%, rgba(96, 165, 250, 0.055), transparent 72%),
+        radial-gradient(48% 460px at 20% 38%, rgba(244, 114, 182, 0.09), rgba(129, 140, 248, 0.065) 48%, transparent 78%),
+        radial-gradient(44% 360px at 80% 30%, rgba(96, 165, 250, 0.055), transparent 72%),
         #000000;
       --surface: #16161a;
-      --card-bg: #141418;
+      --card-bg: #16161a;
       --surface-recessed: #121216;
       --surface-muted: #202026;
       --surface-elevated: #1c1c22;
@@ -103,7 +105,7 @@
       --border-strong: rgba(255, 255, 255, 0.165);
       --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 4px 20px rgba(0, 0, 0, 0.45);
       --cover-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 10px 30px rgba(0, 0, 0, 0.55);
-      --cover-card-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 18px 44px rgba(0, 0, 0, 0.72);
+      --cover-card-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 20px 48px rgba(0, 0, 0, 0.72);
       --fg: #f0f1f5;
       --fg-secondary: #a4a8b5;
       --fg-muted: #787c8a;
@@ -118,11 +120,11 @@
   [data-theme="dark"] {
     --bg: #000000;
     --bg-grad:
-      radial-gradient(50% 420px at 22% 34%, rgba(244, 114, 182, 0.095), rgba(129, 140, 248, 0.065) 48%, transparent 78%),
-      radial-gradient(45% 320px at 80% 24%, rgba(96, 165, 250, 0.055), transparent 72%),
+      radial-gradient(48% 460px at 20% 38%, rgba(244, 114, 182, 0.09), rgba(129, 140, 248, 0.065) 48%, transparent 78%),
+      radial-gradient(44% 360px at 80% 30%, rgba(96, 165, 250, 0.055), transparent 72%),
       #000000;
     --surface: #16161a;
-    --card-bg: #141418;
+    --card-bg: #16161a;
     --surface-recessed: #121216;
     --surface-muted: #202026;
     --surface-elevated: #1c1c22;
@@ -131,7 +133,7 @@
     --border-strong: rgba(255, 255, 255, 0.165);
     --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 4px 20px rgba(0, 0, 0, 0.45);
     --cover-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 10px 30px rgba(0, 0, 0, 0.55);
-    --cover-card-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 18px 44px rgba(0, 0, 0, 0.72);
+    --cover-card-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 20px 48px rgba(0, 0, 0, 0.72);
     --fg: #f0f1f5;
     --fg-secondary: #a4a8b5;
     --fg-muted: #787c8a;
@@ -181,13 +183,13 @@
   ::view-transition-new(root) { z-index: 9999; }
   .theme-fade-veil { position: fixed; inset: 0; z-index: 99999; pointer-events: none; will-change: opacity; }
 
-  /* ==================== TOPBAR (CLEAN 64PX CHROME, ZERO DUPLICATES) ==================== */
+  /* ==================== TOPBAR ==================== */
   .topbar {
     position: sticky;
     top: 0;
     z-index: 30;
     height: 64px;
-    padding: 0 var(--sp-7);
+    padding: 0 var(--stage-px);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -276,16 +278,17 @@
   .theme-opt.active { color: var(--fg); font-weight: 600; }
   .theme-opt .ico { width: 13.5px; height: 13.5px; }
 
-  /* ==================== TWO-COLUMN SPLIT STAGE (LEFT FOCAL INTRO · RIGHT BOXED TOOLS) ==================== */
+  /* ==================== WIDESCREEN SPLIT STAGE (NO EXCESS SIDE VOIDS) ==================== */
   .split-stage {
-    max-width: 1120px;
+    width: 100%;
+    max-width: 1640px;
     min-height: calc(100dvh - 64px);
     margin: 0 auto;
-    padding: clamp(36px, 6vh, 64px) var(--sp-7) clamp(44px, 7vh, 72px);
+    padding: clamp(32px, 5vh, 60px) var(--stage-px) clamp(40px, 6vh, 72px);
     display: grid;
-    grid-template-columns: minmax(0, 1.42fr) minmax(320px, 0.86fr);
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 1.02fr);
     align-items: center;
-    gap: clamp(40px, 6vw, 88px);
+    gap: clamp(44px, 5.5vw, 96px);
   }
 
   /* ==================== LEFT: BORDERLESS IMMERSIVE PERSONAL FOCUS ==================== */
@@ -293,14 +296,14 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 12px 0;
+    padding: 8px 0;
   }
 
   .avatar-circle {
     position: relative;
-    width: 128px;
-    height: 128px;
-    margin-bottom: 26px;
+    width: clamp(124px, 9vw, 148px);
+    height: clamp(124px, 9vw, 148px);
+    margin-bottom: 28px;
     border-radius: 50%;
     overflow: hidden;
     border: 2px solid var(--border-strong);
@@ -330,26 +333,26 @@
   }
 
   .intro-name {
-    margin: 0 0 12px 0;
-    font-size: clamp(44px, 5.4vw, 58px);
+    margin: 0 0 14px 0;
+    font-size: clamp(48px, 4.8vw, 68px);
     font-weight: 700;
     letter-spacing: -0.04em;
-    line-height: 1.06;
+    line-height: 1.04;
     color: var(--fg);
   }
 
   .intro-edu {
-    margin: 0 0 18px 0;
+    margin: 0 0 20px 0;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    font-size: 16.5px;
+    gap: 11px;
+    font-size: clamp(16.5px, 1.3vw, 19px);
     font-weight: 500;
     letter-spacing: -0.012em;
     color: var(--fg);
   }
   .edu-bar {
-    width: 22px;
+    width: 24px;
     height: 2.5px;
     border-radius: var(--radius-pill);
     background: linear-gradient(90deg, #818cf8, #60a5fa 55%, #fbbf24);
@@ -357,10 +360,10 @@
   }
 
   .intro-bio {
-    margin: 0 0 30px 0;
-    max-width: 480px;
-    font-size: 15.5px;
-    line-height: 1.82;
+    margin: 0 0 32px 0;
+    max-width: 560px;
+    font-size: clamp(15px, 1.1vw, 16.5px);
+    line-height: 1.84;
     color: var(--fg-secondary);
   }
 
@@ -368,11 +371,11 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
   }
   .contact-item {
-    height: 38px;
-    padding: 0 14px;
+    height: 40px;
+    padding: 0 16px;
     border-radius: var(--radius-pill);
     border: 1px solid var(--border);
     background: transparent;
@@ -394,7 +397,7 @@
   .contact-item:active { transform: scale3d(0.97, 0.97, 1); }
   .contact-mono {
     font-family: var(--font-mono);
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--fg);
   }
   .contact-ext {
@@ -408,195 +411,298 @@
     transform: translate3d(2px, -1px, 0);
   }
 
-  /* ==================== RIGHT: COMPACT BOXED TOOLS PANEL ==================== */
-  .tools-panel {
-    border-radius: var(--radius-lg);
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    box-shadow: var(--card-shadow);
-    padding: 18px;
+  /* ==================== RIGHT: BORDERLESS IMMERSIVE TOOLS COLUMN (NO DOUBLE BOX) ==================== */
+  .tools-col {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    will-change: transform, opacity;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
   }
 
-  .tools-panel-head {
+  .tools-head {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
-    padding: 2px 4px;
+    padding: 0 2px;
   }
-  .tools-panel-title {
-    font-size: 13px;
+  .tools-title {
+    font-size: 13.5px;
     font-weight: 600;
     color: var(--fg-secondary);
     letter-spacing: -0.01em;
   }
-  .tools-panel-count {
+  .tools-count {
     font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--fg-muted);
     font-variant-numeric: tabular-nums;
   }
 
-  /* Compact Study Hub Artwork Card (1:1 Study Hub Material, Subordinate Scale) */
-  .subj-card {
+  .tools-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* Standalone Tool Card (Wide Landscape Aspect, Single Clean Border, Extensible Themes) */
+  .tool-card {
     position: relative;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    min-height: 224px;
+    width: 100%;
+    min-height: 252px;
     text-decoration: none;
-    color: #f8fafc;
-    padding: 18px 20px;
-    border-radius: var(--radius-md);
-    background: #0b0a1a;
-    border: 1px solid rgba(147, 165, 255, 0.24);
-    box-shadow: var(--cover-card-shadow);
+    color: var(--fg);
+    padding: 24px 26px;
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    box-shadow: var(--card-shadow);
     isolation: isolate;
+    transition: border-color 240ms var(--ease-emphasized), transform 460ms var(--spring-snappy), box-shadow 280ms var(--ease-emphasized);
+    will-change: transform, opacity;
+  }
+  .tool-card:hover {
+    border-color: var(--border-strong);
+    transform: translate3d(0, -4px, 0);
+  }
+  .tool-card:active { transform: scale3d(0.988, 0.988, 1); }
+
+  /* Cover Artwork Variant (1:1 Study Hub Material) */
+  .tool-card.has-cover {
     --ct-scrim: 12, 10, 28;
     --ct-accent: 147, 165, 255;
     --ct-prog-grad: linear-gradient(90deg, #818cf8, #60a5fa);
     --ct-prog-glow: rgba(129, 140, 248, 0.48);
-    transition: border-color 240ms var(--ease-emphasized), transform 460ms var(--spring-snappy), box-shadow 280ms var(--ease-emphasized);
-    will-change: transform, opacity;
+    background: #0b0a1a;
+    border-color: rgba(var(--ct-accent), 0.24);
+    box-shadow: var(--cover-card-shadow);
+    color: #f8fafc;
   }
-  .subj-card:hover {
-    border-color: rgba(var(--ct-accent), 0.56);
-    transform: translate3d(0, -3px, 0);
+  .tool-card.has-cover.theme-amber {
+    --ct-scrim: 28, 15, 6;
+    --ct-accent: 251, 191, 36;
+    --ct-prog-grad: linear-gradient(90deg, #f59e0b, #fde047);
+    --ct-prog-glow: rgba(251, 191, 36, 0.50);
+    background: #1a0f07;
+  }
+  .tool-card.has-cover.theme-emerald {
+    --ct-scrim: 7, 22, 18;
+    --ct-accent: 52, 211, 153;
+    --ct-prog-grad: linear-gradient(90deg, #10b981, #5eead4);
+    --ct-prog-glow: rgba(16, 185, 129, 0.46);
+    background: #071612;
+  }
+  .tool-card.has-cover.theme-sky {
+    --ct-scrim: 8, 18, 30;
+    --ct-accent: 56, 189, 248;
+    --ct-prog-grad: linear-gradient(90deg, #0ea5e9, #7dd3fc);
+    --ct-prog-glow: rgba(14, 165, 233, 0.46);
+    background: #08121e;
+  }
+  .tool-card.has-cover.theme-rose {
+    --ct-scrim: 28, 10, 18;
+    --ct-accent: 251, 113, 133;
+    --ct-prog-grad: linear-gradient(90deg, #f43f5e, #fda4af);
+    --ct-prog-glow: rgba(244, 63, 94, 0.46);
+    background: #1c0a12;
+  }
+  .tool-card.has-cover:hover {
+    border-color: rgba(var(--ct-accent), 0.58);
     box-shadow: var(--cover-card-shadow-hover);
   }
-  .subj-card:active { transform: scale3d(0.985, 0.985, 1); }
 
-  .subj-cover-bg {
+  .tool-cover-bg {
     position: absolute;
     inset: 0;
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
   }
-  .subj-cover-img {
+  .tool-cover-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 92% 24%;
     display: block;
-    transform: scale3d(1.01, 1.01, 1);
+    transform: scale3d(1.006, 1.006, 1);
     will-change: transform;
     transition: transform 720ms var(--spring-gentle);
   }
-  .subj-card:hover .subj-cover-img {
-    transform: scale3d(1.06, 1.06, 1);
+  .tool-card.has-cover:hover .tool-cover-img {
+    transform: scale3d(1.055, 1.055, 1);
   }
-  .subj-cover-scrim {
+  .tool-cover-scrim {
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(96deg, rgba(var(--ct-scrim), 0.90) 0%, rgba(var(--ct-scrim), 0.72) 48%, rgba(var(--ct-scrim), 0.20) 78%, rgba(var(--ct-scrim), 0.04) 100%),
-      linear-gradient(180deg, rgba(var(--ct-scrim), 0.14) 0%, rgba(var(--ct-scrim), 0.0) 36%, rgba(var(--ct-scrim), 0.64) 76%, rgba(var(--ct-scrim), 0.92) 100%);
+      linear-gradient(96deg, rgba(var(--ct-scrim), 0.86) 0%, rgba(var(--ct-scrim), 0.64) 40%, rgba(var(--ct-scrim), 0.16) 66%, rgba(var(--ct-scrim), 0.0) 100%),
+      linear-gradient(180deg, rgba(var(--ct-scrim), 0.12) 0%, rgba(var(--ct-scrim), 0.0) 34%, rgba(var(--ct-scrim), 0.56) 74%, rgba(var(--ct-scrim), 0.90) 100%);
   }
 
-  .subj-content {
+  .tool-content {
     position: relative;
     z-index: 2;
     display: flex;
     flex-direction: column;
     flex: 1;
   }
-  .subj-top {
+  .tool-top {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    margin-bottom: 18px;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    margin-bottom: 22px;
   }
-  .subj-enter {
-    padding: 4px 10px 4px 11px;
+  .tool-idx {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 3px 9px;
+    border-radius: var(--radius-xs);
+    letter-spacing: 0.02em;
+  }
+  .tool-card.has-cover .tool-idx {
+    color: #e0e7ff;
+    background: rgba(var(--ct-accent), 0.22);
+    border: 1px solid rgba(var(--ct-accent), 0.40);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .tool-enter {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--fg-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 200ms var(--ease-emphasized), background-color 200ms var(--ease-emphasized), border-color 200ms var(--ease-emphasized), transform 380ms var(--spring-snappy);
+  }
+  .tool-enter .ico { width: 14px; height: 14px; }
+  .tool-card:hover .tool-enter { color: var(--primary); transform: translate3d(3px, 0, 0); }
+
+  .tool-card.has-cover .tool-enter {
+    padding: 4.5px 11px 4.5px 12px;
     border-radius: var(--radius-pill);
-    background: rgba(8, 10, 18, 0.52);
+    background: rgba(8, 10, 18, 0.50);
     border: 1px solid rgba(255, 255, 255, 0.16);
     color: rgba(255, 255, 255, 0.90);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    font-size: 12px;
-    font-weight: 500;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    transition: background-color 200ms var(--ease-emphasized), border-color 200ms var(--ease-emphasized), color 200ms var(--ease-emphasized), transform 380ms var(--spring-snappy);
   }
-  .subj-enter .ico { width: 13.5px; height: 13.5px; }
-  .subj-card:hover .subj-enter {
+  .tool-card.has-cover:hover .tool-enter {
     background: rgba(var(--ct-accent), 0.24);
     border-color: rgba(var(--ct-accent), 0.52);
     color: #ffffff;
-    transform: translate3d(2px, 0, 0);
   }
 
-  .subj-hero-copy {
-    max-width: 66%;
-    margin-bottom: 18px;
+  .tool-copy {
+    max-width: 56%;
+    margin-bottom: 20px;
   }
-  .subj-name {
-    margin: 0 0 5px 0;
-    font-size: 21px;
+  .tool-card:not(.has-cover) .tool-copy { max-width: 100%; }
+
+  .tool-name {
+    margin: 0 0 6px 0;
+    font-size: 24px;
     font-weight: 700;
-    letter-spacing: -0.024em;
+    letter-spacing: -0.026em;
     line-height: 1.24;
-    color: #ffffff;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+    color: var(--fg);
   }
-  .subj-sub {
+  .tool-card.has-cover .tool-name {
+    color: #ffffff;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65), 0 1px 3px rgba(0, 0, 0, 0.45);
+  }
+  .tool-sub {
     margin: 0;
-    font-size: 12.5px;
-    color: rgba(235, 240, 250, 0.80);
-    line-height: 1.5;
-    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+    font-size: 13.5px;
+    color: var(--fg-secondary);
+    line-height: 1.55;
+  }
+  .tool-card.has-cover .tool-sub {
+    color: rgba(235, 240, 250, 0.82);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
   }
 
-  .subj-prog {
+  .tool-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
     margin-top: auto;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 14px;
   }
-  .subj-prog-top {
+  .tool-tag {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--fg-secondary);
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: var(--radius-xs);
+  }
+  .tool-card.has-cover .tool-tag {
+    color: rgba(241, 245, 249, 0.90);
+    background: rgba(15, 18, 28, 0.50);
+    border-color: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+  }
+
+  .tool-prog {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .tool-card.has-cover .tool-prog { border-top-color: rgba(255, 255, 255, 0.14); }
+  .tool-prog-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 12px;
-    color: rgba(235, 240, 250, 0.82);
-    margin-bottom: 6px;
+    font-size: 12.5px;
+    color: var(--fg-secondary);
+    margin-bottom: 7px;
   }
-  .subj-prog-ratio {
+  .tool-card.has-cover .tool-prog-top { color: rgba(235, 240, 250, 0.84); }
+  .tool-prog-ratio {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 600;
-    color: #ffffff;
+    color: var(--fg);
     font-variant-numeric: tabular-nums;
   }
+  .tool-card.has-cover .tool-prog-ratio { color: #ffffff; }
   .prog-track {
-    height: 5px;
+    height: 6px;
     border-radius: 99px;
-    background: rgba(255, 255, 255, 0.18);
+    background: var(--surface-muted);
     overflow: hidden;
   }
+  .tool-card.has-cover .prog-track { background: rgba(255, 255, 255, 0.18); }
   .prog-bar {
     height: 100%;
     border-radius: 99px;
-    background: var(--ct-prog-grad);
-    box-shadow: 0 0 10px var(--ct-prog-glow);
+    background: var(--ans-fg);
     transition: width 520ms var(--spring-gentle);
   }
-  .subj-prog-foot {
-    margin-top: 6px;
+  .tool-card.has-cover .prog-bar {
+    background: var(--ct-prog-grad);
+    box-shadow: 0 0 10px var(--ct-prog-glow);
+  }
+  .tool-prog-foot {
+    margin-top: 7px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 11.5px;
-    color: rgba(226, 232, 240, 0.72);
+    font-size: 12px;
+    color: var(--fg-muted);
     font-variant-numeric: tabular-nums;
   }
+  .tool-card.has-cover .tool-prog-foot { color: rgba(226, 232, 240, 0.74); }
 
   /* ==================== TOAST (IDENTICAL TO STUDY HUB) ==================== */
   .ag-toast {
@@ -622,27 +728,33 @@
   .ag-toast.toast-ok { border-color: var(--ans-fg); }
 
   /* ==================== RESPONSIVE ==================== */
-  @media (max-width: 880px) {
+  @media (max-width: 960px) {
     .split-stage {
       min-height: auto;
       grid-template-columns: 1fr;
       align-items: start;
-      gap: 36px;
-      padding: 36px var(--sp-5) 56px;
+      gap: 40px;
+      padding: 36px var(--sp-6) 56px;
     }
-    .tools-panel { max-width: 460px; width: 100%; }
+    .topbar { padding: 0 var(--sp-6); }
   }
   @media (max-width: 640px) {
     .topbar { padding: 0 var(--sp-4); }
-    .split-stage { padding: 28px var(--sp-4) 48px; gap: 32px; }
-    .avatar-circle { width: 98px; height: 98px; margin-bottom: 20px; }
-    .intro-name { font-size: 38px; }
-    .intro-edu { font-size: 15px; margin-bottom: 14px; }
+    .split-stage { padding: 28px var(--sp-4) 48px; gap: 34px; }
+    .avatar-circle { width: 100px; height: 100px; margin-bottom: 20px; }
+    .intro-name { font-size: 40px; }
+    .intro-edu { font-size: 15.5px; margin-bottom: 14px; }
     .intro-bio { font-size: 14.5px; margin-bottom: 22px; }
     .theme-opt { padding: 0 8px; }
     .theme-opt span { display: none; }
-    .subj-card { min-height: 210px; }
-    .subj-hero-copy { max-width: 74%; }
+    .tool-card { min-height: 228px; padding: 20px; }
+    .tool-copy { max-width: 76%; }
+    .tool-name { font-size: 21px; }
+    .tool-card.has-cover .tool-cover-scrim {
+      background:
+        linear-gradient(96deg, rgba(var(--ct-scrim), 0.92) 0%, rgba(var(--ct-scrim), 0.78) 54%, rgba(var(--ct-scrim), 0.30) 86%, rgba(var(--ct-scrim), 0.12) 100%),
+        linear-gradient(180deg, rgba(var(--ct-scrim), 0.22) 0%, rgba(var(--ct-scrim), 0.12) 36%, rgba(var(--ct-scrim), 0.72) 76%, rgba(var(--ct-scrim), 0.94) 100%);
+    }
   }
 </style>
 </head>
@@ -709,51 +821,19 @@
       </div>
     </section>
 
-    <!-- ==================== RIGHT: COMPACT BOXED TOOLS PANEL ==================== -->
-    <aside class="tools-panel" id="toolsPanel" aria-label="工具陈列">
-      <div class="tools-panel-head">
-        <span class="tools-panel-title">工具陈列</span>
-        <span class="tools-panel-count">01</span>
+    <!-- ==================== RIGHT: BORDERLESS IMMERSIVE TOOLS LIST ==================== -->
+    <section class="tools-col" id="toolsCol" aria-label="工具陈列">
+      <div class="tools-head" id="toolsHead">
+        <span class="tools-title">工具陈列</span>
+        <span class="tools-count" id="toolsCount" hidden></span>
       </div>
-
-      <a class="subj-card" id="studyToolCard" href="./study/" onclick="handleCardNav(event, this, '课程复习题库')">
-        <div class="subj-cover-bg" aria-hidden="true">
-          <img class="subj-cover-img" src="./assets/cover-study.jpg" alt="" />
-          <div class="subj-cover-scrim"></div>
-        </div>
-        <div class="subj-content">
-          <div class="subj-top">
-            <span class="subj-enter">
-              <span id="hubEnterText">进入</span>
-              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
-          </div>
-
-          <div class="subj-hero-copy">
-            <h2 class="subj-name">课程复习题库</h2>
-            <p class="subj-sub">量子力学 · 数字电子技术</p>
-          </div>
-
-          <div class="subj-prog">
-            <div class="subj-prog-top">
-              <span>掌握进度</span>
-              <strong class="subj-prog-ratio" id="hubRatio">0 / 78</strong>
-            </div>
-            <div class="prog-track">
-              <div class="prog-bar" id="hubProgBar" style="width: 0%;"></div>
-            </div>
-            <div class="subj-prog-foot">
-              <span id="hubPct">0%</span>
-              <span id="hubStarred">收藏 0 题</span>
-            </div>
-          </div>
-        </div>
-      </a>
-    </aside>
+      <div class="tools-list" id="toolsList"></div>
+    </section>
   </main>
 
   <div class="ag-toast" id="siteToast" role="status" aria-live="polite"></div>
 
+<script src="./tools.config.js"></script>
 <script>
 /* ==================== SITE CONTROLLER (1:1 MOTION & THEME PARITY WITH STUDY HUB) ==================== */
 const HUB_THEME_KEY = 'hub_theme_mode_v1';
@@ -770,6 +850,15 @@ let activeThemeVT = null;
 let activeThemeVeilAnim = null;
 let toastTimer = null;
 let isNavigatingAway = false;
+
+function escapeHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 function showToast(msg, kind) {
   const el = document.getElementById('siteToast');
@@ -959,7 +1048,7 @@ function fallbackCopy(text) {
   }
 }
 
-/* ==================== LIVE SYNCED STUDY METRICS ==================== */
+/* ==================== DECLARATIVE TOOL SHELF RENDERER ==================== */
 function readSubjectMetrics(storeKey, legacyKey, customQKey, baseCount) {
   let mastered = 0;
   let starred = 0;
@@ -986,14 +1075,12 @@ function readSubjectMetrics(storeKey, legacyKey, customQKey, baseCount) {
     }
   } catch (e) {}
   const total = Math.max(0, (Number(baseCount) || 0) + custom);
-  const clamped = Math.min(mastered, total || mastered);
-  return { mastered: clamped, starred, total };
+  return { mastered: Math.min(mastered, total || mastered), starred, total };
 }
 
-function refreshMetrics() {
+function readStudyHubMetrics() {
   const qm = readSubjectMetrics('qm_review_state_v2', 'qm_review_state_v1', 'qm_custom_questions_v1', 44);
   const de = readSubjectMetrics('de_review_state_v1', '', 'de_custom_questions_v1', 34);
-
   let extraMastered = 0;
   let extraStarred = 0;
   let extraTotal = 0;
@@ -1011,20 +1098,104 @@ function refreshMetrics() {
       }
     }
   } catch (e) {}
+  const mastered = qm.mastered + de.mastered + extraMastered;
+  const total = qm.total + de.total + extraTotal;
+  const starred = qm.starred + de.starred + extraStarred;
+  const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+  return { mastered, total, starred, pct };
+}
 
-  const totalMastered = qm.mastered + de.mastered + extraMastered;
-  const totalQuestions = qm.total + de.total + extraTotal;
-  const totalStarred = qm.starred + de.starred + extraStarred;
-  const totalPct = totalQuestions > 0 ? Math.round((totalMastered / totalQuestions) * 100) : 0;
+function renderTools() {
+  const listEl = document.getElementById('toolsList');
+  const countEl = document.getElementById('toolsCount');
+  if (!listEl) return;
 
-  const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-  const bar = document.getElementById('hubProgBar');
+  const tools = Array.isArray(window.SITE_TOOLS) && window.SITE_TOOLS.length
+    ? window.SITE_TOOLS
+    : [{
+        id: 'study-hub',
+        title: '课程复习题库',
+        subtitle: '量子力学 · 数字电子技术',
+        href: './study/',
+        cover: './assets/cover-study.jpg',
+        coverPos: '88% 24%',
+        theme: 'indigo',
+        cta: '进入',
+        ctaResume: '继续',
+        metricsType: 'study-hub',
+      }];
 
-  setText('hubEnterText', totalMastered > 0 && totalMastered < totalQuestions ? '继续' : '进入');
-  setText('hubRatio', totalMastered + ' / ' + totalQuestions);
-  setText('hubPct', totalPct + '%');
-  setText('hubStarred', '收藏 ' + totalStarred + ' 题');
-  if (bar) bar.style.width = totalPct + '%';
+  if (countEl) {
+    if (tools.length > 1) {
+      countEl.textContent = tools.length + ' 项';
+      countEl.hidden = false;
+    } else {
+      countEl.hidden = true;
+    }
+  }
+
+  listEl.innerHTML = tools.map((tool, idx) => {
+    const code = String(idx + 1).padStart(2, '0');
+    const hasCover = !!(tool.cover && String(tool.cover).trim());
+    const themeCls = tool.theme ? ' theme-' + escapeHtml(tool.theme) : '';
+    const isExternal = /^https?:\/\//i.test(String(tool.href || ''));
+    const extraAttrs = isExternal
+      ? ' target="_blank" rel="noopener noreferrer"'
+      : ' onclick="handleCardNav(event, this, \'' + escapeHtml(tool.title) + '\')"';
+
+    let ctaLabel = tool.cta || '进入';
+    let bottomHtml = '';
+
+    if (tool.metricsType === 'study-hub') {
+      const m = readStudyHubMetrics();
+      if (m.mastered > 0 && m.mastered < m.total && tool.ctaResume) ctaLabel = tool.ctaResume;
+      bottomHtml =
+        '<div class="tool-prog">' +
+          '<div class="tool-prog-top">' +
+            '<span>掌握进度</span>' +
+            '<strong class="tool-prog-ratio">' + m.mastered + ' / ' + m.total + '</strong>' +
+          '</div>' +
+          '<div class="prog-track"><div class="prog-bar" style="width:' + m.pct + '%;"></div></div>' +
+          '<div class="tool-prog-foot">' +
+            '<span>' + m.pct + '%</span>' +
+            '<span>收藏 ' + m.starred + ' 题</span>' +
+          '</div>' +
+        '</div>';
+    } else if (Array.isArray(tool.tags) && tool.tags.length) {
+      bottomHtml =
+        '<div class="tool-tags">' +
+          tool.tags.slice(0, 4).map((t) => '<span class="tool-tag">' + escapeHtml(t) + '</span>').join('') +
+        '</div>';
+    }
+
+    const coverHtml = hasCover
+      ? '<div class="tool-cover-bg" aria-hidden="true">' +
+          '<img class="tool-cover-img" src="' + escapeHtml(tool.cover) + '" alt="" style="object-position:' + escapeHtml(tool.coverPos || '88% 24%') + ';" />' +
+          '<div class="tool-cover-scrim"></div>' +
+        '</div>'
+      : '';
+
+    const arrowSvg = isExternal
+      ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>'
+      : '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+
+    return (
+      '<a class="tool-card' + (hasCover ? ' has-cover' : '') + themeCls + '" data-tool-id="' + escapeHtml(tool.id || code) + '" href="' + escapeHtml(tool.href || '#') + '"' + extraAttrs + '>' +
+        coverHtml +
+        '<div class="tool-content">' +
+          '<div class="tool-top">' +
+            '<span class="tool-idx">' + code + '</span>' +
+            '<span class="tool-enter"><span>' + escapeHtml(ctaLabel) + '</span>' + arrowSvg + '</span>' +
+          '</div>' +
+          '<div class="tool-copy">' +
+            '<h2 class="tool-name">' + escapeHtml(tool.title) + '</h2>' +
+            (tool.subtitle ? '<p class="tool-sub">' + escapeHtml(tool.subtitle) + '</p>' : '') +
+          '</div>' +
+          bottomHtml +
+        '</div>' +
+      '</a>'
+    );
+  }).join('');
 }
 
 /* ==================== SPATIAL ENTRANCE & CROSS-PAGE NAVIGATION MOTION ==================== */
@@ -1034,8 +1205,8 @@ function resetLeaveVisualState() {
   const els = [
     document.querySelector('.topbar'),
     document.getElementById('introFocus'),
-    document.getElementById('toolsPanel'),
-    document.getElementById('studyToolCard'),
+    document.getElementById('toolsHead'),
+    ...Array.from(document.querySelectorAll('.tool-card')),
   ];
   els.forEach((el) => {
     if (!el) return;
@@ -1060,7 +1231,8 @@ function playPageEntrance() {
     requestAnimationFrame(() => {
       const topbar = document.querySelector('.topbar');
       const intro = document.getElementById('introFocus');
-      const panel = document.getElementById('toolsPanel');
+      const head = document.getElementById('toolsHead');
+      const cards = Array.from(document.querySelectorAll('.tool-card'));
 
       if (topbar && topbar.animate) {
         topbar.animate(
@@ -1074,12 +1246,19 @@ function playPageEntrance() {
           { duration: 460, delay: 30, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }
         );
       }
-      if (panel && panel.animate) {
-        panel.animate(
-          [{ opacity: 0, transform: 'translate3d(0, 14px, 0) scale(0.985)' }, { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }],
-          { duration: 460, delay: 95, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }
+      if (head && head.animate) {
+        head.animate(
+          [{ opacity: 0, transform: 'translate3d(0, 8px, 0)' }, { opacity: 1, transform: 'translate3d(0, 0, 0)' }],
+          { duration: 380, delay: 65, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }
         );
       }
+      cards.forEach((card, i) => {
+        if (!card.animate) return;
+        card.animate(
+          [{ opacity: 0, transform: 'translate3d(0, 14px, 0) scale(0.985)' }, { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }],
+          { duration: 450, delay: 95 + Math.min(i * 55, 220), easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }
+        );
+      });
 
       document.documentElement.classList.remove('page-entering');
     });
@@ -1106,7 +1285,8 @@ function navigateToPage(href, cardEl, name) {
   document.documentElement.classList.add('page-leaving');
   const topbar = document.querySelector('.topbar');
   const intro = document.getElementById('introFocus');
-  const panel = document.getElementById('toolsPanel');
+  const head = document.getElementById('toolsHead');
+  const allCards = Array.from(document.querySelectorAll('.tool-card'));
   const running = [];
 
   if (cardEl && cardEl.animate) {
@@ -1122,8 +1302,20 @@ function navigateToPage(href, cardEl, name) {
       )
     );
   }
-  [topbar, intro, panel].forEach((el) => {
-    if (!el || el === cardEl || !el.animate) return;
+  allCards.forEach((c) => {
+    if (c === cardEl || !c.animate) return;
+    running.push(
+      c.animate(
+        [
+          { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
+          { opacity: 0, transform: 'translate3d(0, 6px, 0) scale(0.974)' },
+        ],
+        { duration: 210, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' }
+      )
+    );
+  });
+  [topbar, intro, head].forEach((el) => {
+    if (!el || !el.animate) return;
     running.push(
       el.animate(
         [
@@ -1162,19 +1354,19 @@ window.addEventListener('storage', (e) => {
     loadThemePref();
     applyTheme(true);
   }
-  refreshMetrics();
+  renderTools();
 });
 
 window.addEventListener('pageshow', (e) => {
   if (e.persisted) resetLeaveVisualState();
   loadThemePref();
   applyTheme(true);
-  refreshMetrics();
+  renderTools();
 });
 
 loadThemePref();
 applyTheme(true);
-refreshMetrics();
+renderTools();
 playPageEntrance();
 </script>
 </body>
