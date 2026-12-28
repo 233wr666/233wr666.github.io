@@ -270,7 +270,7 @@
     transition: transform 400ms var(--ease-decel), opacity 200ms var(--ease-decel);
   }
 
-  /* Single static 2-tier 3-pass Gaussian focus-pull overlay (~160KB total VRAM, permanently promoted -> zero layer-promotion flash at p=0/1!) */
+  /* Single static 3-tier 3-pass Gaussian focus-pull overlay (~390KB total VRAM, permanently promoted -> zero layer-promotion flash at p=0/1!) */
   .bg-blur-stage {
     position: absolute;
     inset: 0;
@@ -287,8 +287,9 @@
     transform: translate3d(0, 0, 0);
     will-change: opacity;
   }
-  #bgBlurMid { z-index: 1; opacity: 1; }
-  #bgBlurHeavy { z-index: 2; opacity: 1; }
+  #bgBlurSoft { z-index: 1; opacity: 1; }
+  #bgBlurMid { z-index: 2; opacity: 1; }
+  #bgBlurHeavy { z-index: 3; opacity: 1; }
 
   /* Optical Scrim above photos (permanently promoted -> zero flash at p=0/1) */
   .bg-photo-scrim {
@@ -323,7 +324,7 @@
     min-height: 100svh;
   }
   .focus-runway {
-    height: clamp(900px, 138svh, 1320px);
+    height: clamp(1080px, 165svh, 1580px);
     pointer-events: none;
   }
 
@@ -1985,7 +1986,7 @@
       padding: 0 var(--sp-4) 28px;
     }
     .focus-runway {
-      height: clamp(760px, 125svh, 1080px);
+      height: clamp(900px, 148svh, 1280px);
     }
     .avatar-circle { width: 100px; height: 100px; margin-bottom: 20px; }
     .intro-name { font-size: 40px; }
@@ -2052,7 +2053,7 @@
 </style>
 </head>
 <body>
-  <!-- Unified 3-Slot Seamless Infinite Photo Stage (Zero RenderSurface blowup: flat slide-photo + 96px ambient + static 2-tier 160KB Gaussian overlay!) -->
+  <!-- Unified 3-Slot Seamless Infinite Photo Stage (Zero RenderSurface blowup: flat slide-photo + 96px ambient + static 3-tier Gaussian focus cascade!) -->
   <div class="bg-photo-stage" id="bgPhotoStage" aria-hidden="true">
     <div class="cinema-track" id="cinemaTrack">
       <div class="cinema-slide"><canvas class="slide-ambient" aria-hidden="true"></canvas><img class="slide-photo" alt="" decoding="async" /></div>
@@ -2060,6 +2061,7 @@
       <div class="cinema-slide"><canvas class="slide-ambient" aria-hidden="true"></canvas><img class="slide-photo" alt="" decoding="async" /></div>
     </div>
     <div class="bg-blur-stage" id="bgBlurStage">
+      <canvas id="bgBlurSoft" aria-hidden="true"></canvas>
       <canvas id="bgBlurMid" aria-hidden="true"></canvas>
       <canvas id="bgBlurHeavy" aria-hidden="true"></canvas>
     </div>
@@ -2486,9 +2488,12 @@ function parseFocalPos(posStr) {
   return { fx: parseAxis(parts[0], 0.5), fy: parseAxis(parts[1], 0.5) };
 }
 
-function computeSlideGeom(photo, vw, vh) {
-  const w = photo.w || 1920;
-  const h = photo.h || 1080;
+const COVER_OVERSCAN = 1.028;
+const STAGE2_START = 0.48;
+
+function computeSlideGeom(photo, vw, vh, natW, natH) {
+  const w = natW || photo.w || 1920;
+  const h = natH || photo.h || 1080;
   const { fx, fy } = parseFocalPos(photo.bgPos);
   const isMobile = vw <= 640;
   const padX = isMobile ? 12 : Math.max(28, Math.min(72, Math.round(vw * 0.04)));
@@ -2503,7 +2508,7 @@ function computeSlideGeom(photo, vw, vh) {
   const h1 = h * kContain;
   const kCover = Math.max(vw / w, vh / h);
   const sFill = kCover / kContain;
-  const sCoverHome = sFill * 1.055;
+  const sCoverHome = sFill * COVER_OVERSCAN;
   return { vw, vh, w1, h1, sFill, sCoverHome, fx, fy, dy1 };
 }
 
@@ -2524,7 +2529,7 @@ function updateSlideBoxMetrics(slideEl) {
   if (!refs || !refs.img) return;
   const vw = document.documentElement.clientWidth || window.innerWidth || 1280;
   const vh = window.innerHeight || 720;
-  const g = computeSlideGeom(slideEl._photo, vw, vh);
+  const g = computeSlideGeom(slideEl._photo, vw, vh, slideEl._natW, slideEl._natH);
   slideEl._geom = g;
   // Write layout dimensions ONLY when photo or viewport changes (never inside scroll loop!)
   refs.img.style.setProperty('--sp-w', g.w1.toFixed(2) + 'px');
@@ -2538,16 +2543,18 @@ function applySlideTransformOnly(slideEl, p, fillMode) {
   if (!slideEl._geom) updateSlideBoxMetrics(slideEl);
   const g = slideEl._geom;
 
+  // Stage 1 (p: 0 -> 0.48): 100% locked in adapted cover framing while focusing (0px drift vs blur canvases!)
+  // Stage 2 (p: 0.48 -> 1.0): silky C2 logarithmic zoom-out from adapted cover to full uncropped original aspect
+  const scaleT = softCurve(STAGE2_START, 1.0, p);
   let s, dx, dy;
-  if (fillMode && p >= 0.72) {
-    s = g.sFill;
+  if (fillMode && p >= STAGE2_START) {
+    s = g.sFill * Math.pow(COVER_OVERSCAN, 1 - scaleT);
     dx = (0.5 - g.fx) * Math.max(0, g.w1 * s - g.vw);
     dy = (0.5 - g.fy) * Math.max(0, g.h1 * s - g.vh);
   } else {
-    const t = smoothstep(0, 1, p);
-    s = Math.pow(g.sCoverHome, 1 - t);
+    s = Math.pow(g.sCoverHome, 1 - scaleT);
     dx = (0.5 - g.fx) * Math.max(0, g.w1 * s - g.vw);
-    dy = (0.5 - g.fy) * Math.max(0, g.h1 * s - g.vh) * (1 - t) + g.dy1 * t;
+    dy = (0.5 - g.fy) * Math.max(0, g.h1 * s - g.vh) * (1 - scaleT) + g.dy1 * scaleT;
   }
 
   // Direct inline GPU transform on flat <img> (zero RenderSurface FBO blowup!)
@@ -2622,7 +2629,7 @@ function blurRgbaBuffer(data, w, h, radius, brightGain, satGain) {
 }
 
 function putBlurCache(key, imgData) {
-  if (blurCanvasCache.size >= 54) {
+  if (blurCanvasCache.size >= 76) {
     const oldest = blurCanvasCache.keys().next().value;
     if (oldest !== undefined) blurCanvasCache.delete(oldest);
   }
@@ -2684,9 +2691,10 @@ function paintSlideAmbient(slideEl, imgEl, photo) {
 
 function paintFocusBlurCanvases(imgEl, photo) {
   if (!imgEl || !photo) return;
+  const softCvs = domRefs.blurSoft || document.getElementById('bgBlurSoft');
   const midCvs = domRefs.blurMid || document.getElementById('bgBlurMid');
   const hvyCvs = domRefs.blurHeavy || document.getElementById('bgBlurHeavy');
-  if (!midCvs && !hvyCvs) return;
+  if (!softCvs && !midCvs && !hvyCvs) return;
   const vw = document.documentElement.clientWidth || window.innerWidth || 1280;
   const vh = window.innerHeight || 720;
   const aspect = vw / Math.max(1, vh);
@@ -2697,19 +2705,27 @@ function paintFocusBlurCanvases(imgEl, photo) {
   const themeTag = isLight ? 'L' : 'D';
 
   const drawCover = (ctx, w, h) => {
-    const sc = Math.max(w / iw, h / ih) * 1.055;
+    const sc = Math.max(w / iw, h / ih) * COVER_OVERSCAN;
     const dw = iw * sc, dh = ih * sc;
     ctx.fillStyle = '#06070c';
     ctx.fillRect(0, 0, w, h);
     ctx.drawImage(imgEl, (w - dw) * fx, (h - dh) * fy, dw, dh);
   };
 
+  if (softCvs) {
+    const sw = aspect >= 1 ? 340 : Math.max(136, Math.round(340 * aspect));
+    const sh = aspect >= 1 ? Math.max(136, Math.round(340 / aspect)) : 340;
+    const softKey = 'soft:' + photo.src + ':' + sw + 'x' + sh + ':' + themeTag;
+    if (softCvs.dataset.blurKey !== softKey) {
+      drawGaussianCanvas(softCvs, softKey, sw, sh, drawCover, 2, 1, isLight ? 1.02 : 1.0, isLight ? 1.03 : 1.01);
+    }
+  }
   if (midCvs) {
-    const mw = aspect >= 1 ? 220 : Math.max(88, Math.round(220 * aspect));
-    const mh = aspect >= 1 ? Math.max(88, Math.round(220 / aspect)) : 220;
+    const mw = aspect >= 1 ? 210 : Math.max(84, Math.round(210 * aspect));
+    const mh = aspect >= 1 ? Math.max(84, Math.round(210 / aspect)) : 210;
     const midKey = 'mid:' + photo.src + ':' + mw + 'x' + mh + ':' + themeTag;
     if (midCvs.dataset.blurKey !== midKey) {
-      drawGaussianCanvas(midCvs, midKey, mw, mh, drawCover, 3, 1, isLight ? 1.04 : 1.0, isLight ? 1.06 : 1.03);
+      drawGaussianCanvas(midCvs, midKey, mw, mh, drawCover, 3, 1, isLight ? 1.06 : 1.0, isLight ? 1.08 : 1.04);
     }
   }
   if (hvyCvs) {
@@ -2747,6 +2763,8 @@ function repaintAllSlideAmbients() {
 function setSlidePhoto(slideEl, photo) {
   if (!slideEl || !photo) return;
   slideEl._photo = photo;
+  slideEl._natW = 0;
+  slideEl._natH = 0;
   slideEl.style.setProperty('--slide-glow', photo.glow || 'rgba(36, 52, 82, 0.42)');
   updateSlideBoxMetrics(slideEl);
   applySlideTransformOnly(slideEl, scrollProgress, showcaseFillMode);
@@ -2756,7 +2774,18 @@ function setSlidePhoto(slideEl, photo) {
   const img = refs.img;
   img.alt = photo.title || '';
 
+  const syncNaturalGeom = (loadedImg) => {
+    if (!loadedImg || !loadedImg.naturalWidth || !loadedImg.naturalHeight) return;
+    if (slideEl._natW !== loadedImg.naturalWidth || slideEl._natH !== loadedImg.naturalHeight) {
+      slideEl._natW = loadedImg.naturalWidth;
+      slideEl._natH = loadedImg.naturalHeight;
+      updateSlideBoxMetrics(slideEl);
+      applySlideTransformOnly(slideEl, scrollProgress, showcaseFillMode);
+    }
+  };
+
   const revealWithBlur = (loadedImg) => {
+    syncNaturalGeom(loadedImg);
     paintSlideAmbient(slideEl, loadedImg, photo);
     const track = domRefs.track || document.getElementById('cinemaTrack');
     const isCenter = !!(track && track.children[1] === slideEl);
@@ -2771,6 +2800,7 @@ function setSlidePhoto(slideEl, photo) {
   if (img.dataset.loadedSrc === photo.src) {
     const cached = decodedImageCache.get(photo.src);
     if (cached && cached.complete && cached.naturalWidth > 0) {
+      syncNaturalGeom(cached);
       paintSlideAmbient(slideEl, cached, photo);
       const track = domRefs.track || document.getElementById('cinemaTrack');
       if (track && track.children[1] === slideEl) paintFocusBlurCanvases(cached, photo);
@@ -3094,9 +3124,17 @@ function smoothstep(edge0, edge1, x) {
   const t = clamp01((x - edge0) / (edge1 - edge0));
   return t * t * (3 - 2 * t);
 }
+/* Soft C2 cinema S-curve (60% quintic smootherstep + 40% raised-cosine: zero edge snap, lush mid-travel!) */
+function softCurve(edge0, edge1, x) {
+  const t = clamp01((x - edge0) / (edge1 - edge0));
+  const quintic = t * t * t * (t * (t * 6 - 15) + 10);
+  const cosine = 0.5 - 0.5 * Math.cos(Math.PI * t);
+  return 0.6 * quintic + 0.4 * cosine;
+}
 
 function cacheDomRefs() {
   domRefs.track = document.getElementById('cinemaTrack');
+  domRefs.blurSoft = document.getElementById('bgBlurSoft');
   domRefs.blurMid = document.getElementById('bgBlurMid');
   domRefs.blurHeavy = document.getElementById('bgBlurHeavy');
   domRefs.scrim = document.getElementById('bgPhotoScrim');
@@ -3176,12 +3214,12 @@ function applyScrollProgress(overrideY, forceRender) {
   const reduced = REDUCED_MOTION_MQ && REDUCED_MOTION_MQ.matches;
 
   // Progressive Stretch of #scrollCue inside Anti-Misclick Buffer (arm: 0 -> 1 before homepage moves!)
-  const armCurve = arm > 0 ? Math.pow(arm, 0.76) : 0;
-  const armEased = smoothstep(0, 1, armCurve);
-  const cueOut = smoothstep(0.0, 0.30, p);
+  const armCurve = arm > 0 ? Math.pow(arm, 0.80) : 0;
+  const armEased = softCurve(0, 1, armCurve);
+  const cueOut = softCurve(0.0, 0.24, p);
   const cueOp = 1 - cueOut;
-  const cueArming = arm > 0.025 && p < 0.30;
-  const cueArmed = arm >= 0.72 && p < 0.30;
+  const cueArming = arm > 0.025 && p < 0.24;
+  const cueArmed = arm >= 0.72 && p < 0.24;
   if (domRefs.scrollCue) {
     if (cueArming !== stateCueArming) {
       stateCueArming = cueArming;
@@ -3216,8 +3254,8 @@ function applyScrollProgress(overrideY, forceRender) {
       : '';
   }
   // On mobile/narrow dock (<= 960px), gracefully yield #bgHud as #scrollCue stretches rightward so they never collide
-  const hudFade = smoothstep(0.0, 0.34, p);
-  const mobileHudYield = lastLayoutVw <= 960 ? smoothstep(0.02, 0.32, arm) : 0;
+  const hudFade = softCurve(0.0, 0.28, p);
+  const mobileHudYield = lastLayoutVw <= 960 ? softCurve(0.02, 0.32, arm) : 0;
   const hudCombined = Math.max(mobileHudYield, hudFade);
   if (domRefs.bgHud) {
     domRefs.bgHud.style.opacity = (1 - hudCombined).toFixed(3);
@@ -3230,8 +3268,8 @@ function applyScrollProgress(overrideY, forceRender) {
   // While strictly inside anti-misclick buffer (p === 0 and already rendered at 0), skip touching homepage layers!
   if (!pChanged) return;
 
-  // 1. Auto-clear manual fill toggle when scrolling back toward homepage
-  if (p < 0.62 && showcaseFillMode) {
+  // 1. Auto-clear manual fill toggle cleanly at Stage 1 boundary (0px scale jump!)
+  if (p <= STAGE2_START && showcaseFillMode) {
     showcaseFillMode = false;
     root.removeAttribute('data-fill');
     const fitBtn = document.getElementById('scFitBtn');
@@ -3240,25 +3278,29 @@ function applyScrollProgress(overrideY, forceRender) {
     if (fitLbl) fitLbl.textContent = '铺满全屏';
   }
 
-  // 2. Direct GPU transform on ONLY the single visible center slide (neighbors synced on slide/touchstart!)
+  // 2. Direct GPU transform on ONLY the single visible center slide (Stage 1 locked at adapted cover -> Stage 2 soft zoom to original aspect)
   const track = domRefs.track;
   if (track && track.children[1]) {
     applySlideTransformOnly(track.children[1], p, showcaseFillMode);
   }
 
-  // 3. Direct inline compositor-only writes (2-tier static Gaussian focus pull + pure GPU translate3d, ZERO scale() flicker!)
-  const heavyOp = 1 - smoothstep(0.0, 0.48, p);
-  const midOp = 1 - smoothstep(0.24, 0.86, p);
-  const scrimOp = 1 - smoothstep(0.02, 0.82, p);
-  const vigOp = smoothstep(0.45, 1.0, p);
-  const homeFade = smoothstep(0.0, 0.66, p);
-  const topFade = smoothstep(0.0, 0.52, p);
-  const uiIn = smoothstep(0.60, 1.0, p);
-  const arrowIn = smoothstep(0.70, 1.0, p);
+  // 3. Direct inline compositor-only writes (Two-Stage Symmetric Choreography:
+  //    Stage 1 [0.00 -> 0.52]: 3-tier Gaussian optical focus pull in 100% pixel-aligned adapted cover framing
+  //    Stage 2 [0.48 -> 1.00]: crisp zoom-out from adapted cover to uncropped original aspect + vignette/EXIF UI)
+  const heavyOp = 1 - softCurve(0.00, 0.25, p);
+  const midOp = 1 - softCurve(0.12, 0.39, p);
+  const softOp = 1 - softCurve(0.24, 0.52, p);
+  const scrimOp = 1 - softCurve(0.00, 0.48, p);
+  const vigOp = softCurve(0.56, 1.00, p);
+  const homeFade = softCurve(0.00, 0.44, p);
+  const topFade = softCurve(0.00, 0.36, p);
+  const uiIn = softCurve(0.72, 1.00, p);
+  const arrowIn = softCurve(0.78, 1.00, p);
   const isMobileLike = lastLayoutVw <= 640 || (COARSE_POINTER_MQ && COARSE_POINTER_MQ.matches);
 
   if (domRefs.blurHeavy) domRefs.blurHeavy.style.opacity = heavyOp.toFixed(3);
   if (domRefs.blurMid) domRefs.blurMid.style.opacity = midOp.toFixed(3);
+  if (domRefs.blurSoft) domRefs.blurSoft.style.opacity = softOp.toFixed(3);
   if (domRefs.scrim) domRefs.scrim.style.opacity = scrimOp.toFixed(3);
   if (domRefs.vignette) domRefs.vignette.style.opacity = vigOp.toFixed(3);
 
@@ -3268,27 +3310,27 @@ function applyScrollProgress(overrideY, forceRender) {
     if (reduced) {
       domRefs.splitStage.style.transform = 'none';
     } else if (isMobileLike) {
-      domRefs.splitStage.style.transform = 'translate3d(0,' + (-homeFade * 24).toFixed(1) + 'px,0)';
+      domRefs.splitStage.style.transform = 'translate3d(0,' + (-homeFade * 22).toFixed(1) + 'px,0)';
     } else {
-      domRefs.splitStage.style.transform = 'translate3d(0,' + (-homeFade * 36).toFixed(1) + 'px,0) scale(' + (1 - homeFade * 0.024).toFixed(4) + ')';
+      domRefs.splitStage.style.transform = 'translate3d(0,' + (-homeFade * 32).toFixed(1) + 'px,0) scale(' + (1 - homeFade * 0.024).toFixed(4) + ')';
     }
   }
   if (domRefs.topbar) {
     domRefs.topbar.style.opacity = (1 - topFade).toFixed(3);
-    domRefs.topbar.style.transform = reduced ? 'none' : ('translate3d(0,' + (-topFade * 16).toFixed(1) + 'px,0)');
+    domRefs.topbar.style.transform = reduced ? 'none' : ('translate3d(0,' + (-topFade * 14).toFixed(1) + 'px,0)');
   }
   if (domRefs.showcaseUi) {
     domRefs.showcaseUi.style.opacity = uiIn.toFixed(3);
-    domRefs.showcaseUi.style.transform = reduced ? 'none' : ('translate3d(0,' + ((1 - uiIn) * 16).toFixed(1) + 'px,0)');
+    domRefs.showcaseUi.style.transform = reduced ? 'none' : ('translate3d(0,' + ((1 - uiIn) * 14).toFixed(1) + 'px,0)');
   }
   const arrowOpStr = arrowIn.toFixed(3);
   if (domRefs.prevBtn) domRefs.prevBtn.style.opacity = arrowOpStr;
   if (domRefs.nextBtn) domRefs.nextBtn.style.opacity = arrowOpStr;
 
   // 4. Minimal boolean-diffed attribute toggles (NEVER evict homepage GPU layers via visibility:hidden!)
-  const homeInert = p > 0.38;
-  const showcaseVis = p > 0.60;
-  const showcaseActive = p >= 0.72;
+  const homeInert = p > 0.30;
+  const showcaseVis = p > 0.68;
+  const showcaseActive = p >= 0.78;
 
   if (homeInert !== stateHomeInert) {
     stateHomeInert = homeInert;
@@ -3310,7 +3352,7 @@ function applyScrollProgress(overrideY, forceRender) {
   }
   const gp = getGlobalEdgePlayer();
   if (gp && typeof gp.setShowcaseDim === 'function') {
-    gp.setShowcaseDim(p > 0.16);
+    gp.setShowcaseDim(p > 0.14);
   }
 }
 
@@ -3426,14 +3468,15 @@ function runMagneticSettle(dirHint, preferNativeSmooth) {
   const p = clamp01((offsetY - deadZone) / effectiveRunway);
   let destY = null;
 
-  if (dirHint > 0 && p >= 0.48) destY = maxY;
-  else if (dirHint < 0 && p <= 0.52) destY = homeScrollRoom;
-  else if (p >= 0.76) destY = maxY;
-  else if (p <= 0.22) destY = homeScrollRoom;
+  // Feather-soft auto-settle near endpoints while allowing pauses in the crisp full-bleed middle zone (~0.40..0.60)
+  if (dirHint > 0 && p >= 0.62) destY = maxY;
+  else if (dirHint < 0 && p <= 0.38) destY = homeScrollRoom;
+  else if (p >= 0.80) destY = maxY;
+  else if (p <= 0.18) destY = homeScrollRoom;
 
   if (destY !== null) {
     touchDir = 0;
-    glideToY(destY, 6.4, preferNativeSmooth);
+    glideToY(destY, 4.8, preferNativeSmooth);
   }
 }
 
@@ -3452,12 +3495,12 @@ function scheduleMagneticSettle(delayMs, dirHint, preferNativeSmooth) {
 function enterShowcase() {
   if (!photoPool.length) return;
   recalcScrollMetrics(false);
-  glideToY(homeScrollRoom + runwayHeight, 7.2);
+  glideToY(homeScrollRoom + runwayHeight, 5.0);
 }
 
 function exitShowcase() {
   recalcScrollMetrics(false);
-  glideToY(homeScrollRoom, 7.2);
+  glideToY(homeScrollRoom, 5.0);
 }
 
 function toggleShowcaseFit() {
@@ -3603,14 +3646,14 @@ window.addEventListener('wheel', (e) => {
   const isDiscreteWheel = absDy >= 48;
   const inBuffer = sign > 0 && springTargetY >= homeScrollRoom && springTargetY < homeScrollRoom + showcaseDeadZone;
   const gain = inBuffer
-    ? (isDiscreteWheel ? 0.82 : 0.78)
-    : (isDiscreteWheel ? 1.38 : (1.06 + Math.min(absDy, 48) * 0.005));
+    ? (isDiscreteWheel ? 0.80 : 0.76)
+    : (isDiscreteWheel ? 1.28 : (1.02 + Math.min(absDy, 48) * 0.004));
   springTargetY = Math.max(0, Math.min(maxY, springTargetY + dy * gain));
-  springOmega = isDiscreteWheel ? 7.6 : 9.4;
+  springOmega = isDiscreteWheel ? 6.0 : 8.0;
 
   startSpringLoop();
   const stillInBuffer = springTargetY > homeScrollRoom && springTargetY <= homeScrollRoom + showcaseDeadZone + 2;
-  scheduleMagneticSettle(stillInBuffer ? 560 : (isDiscreteWheel ? 180 : 150), sign);
+  scheduleMagneticSettle(stillInBuffer ? 560 : (isDiscreteWheel ? 280 : 220), sign);
 }, { passive: false });
 
 /* Keyboard Controls: Overview Modal & Edge Player Escape Priority + Fullscreen Showcase */
