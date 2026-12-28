@@ -1,0 +1,66 @@
+name: Sync NetEase Music Data
+
+on:
+  schedule:
+    - cron: '0 22 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  actions: write
+  pages: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install NetEase API ephemerally
+        run: |
+          mkdir -p /tmp/netease-sync
+          npm --prefix /tmp/netease-sync install --no-save @neteasecloudmusicapienhanced/api
+
+      - name: Sync NetEase music data
+        env:
+          NETEASE_UID: ${{ secrets.NETEASE_UID }}
+          NETEASE_COOKIE: ${{ secrets.NETEASE_COOKIE }}
+        run: NODE_PATH=/tmp/netease-sync/node_modules node scripts/sync-netease.mjs
+
+      - name: Commit and push updated music-data.js
+        id: commit
+        run: |
+          if ! git diff --quiet -- music-data.js; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add music-data.js
+            git commit -m "chore(music): sync NetEase Cloud Music favorites"
+            git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No changes to music-data.js; skipping commit."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Trigger GitHub Pages rebuild
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BUILD_TYPE="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.build_type // ""' 2>/dev/null || true)"
+          if [ "$BUILD_TYPE" = "workflow" ]; then
+            gh workflow run deploy-pages.yml --ref main
+            echo "Triggered deploy-pages.yml for GitHub Pages redeploy."
+          else
+            if gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" >/dev/null 2>&1; then
+              echo "Requested GitHub Pages build."
+            else
+              echo "::warning::Commit pushed to main, but legacy GitHub Pages could not be rebuilt with GITHUB_TOKEN. Switch Settings -> Pages -> Source to \"GitHub Actions\" so sync-music.yml can trigger deploy-pages.yml automatically."
+            fi
+          fi

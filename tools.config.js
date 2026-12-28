@@ -1,5 +1,5 @@
 /**
- * 工具陈列配置表（以后新增工具只需在此数组追加对象，无需改 index.html）
+ * 我创建的工具配置表（以后新增工具只需在此数组追加对象，无需改 index.html）
  *
  * 字段规范：
  * - id:          唯一标识（英文短横线）
@@ -11,7 +11,7 @@
  * - theme:       配色主题：'indigo' | 'amber' | 'emerald' | 'sky' | 'rose'
  * - cta:         右上角按钮文案（默认 '进入'）
  * - ctaResume:   有进度时的按钮文案（可选）
- * - metricsType: 可选进度来源：'study-hub'（自动同步题库 localStorage）| 'none'
+ * - metricsType: 可选进度来源：'study-hub'（自动同步题库 localStorage）| 'music-fav'（自动同步网易云音乐歌单数据）| 'none'
  * - tags:        可选标签数组（当 metricsType 不为 'study-hub' 时展示）
  */
 window.SITE_TOOLS = [
@@ -26,5 +26,15 @@ window.SITE_TOOLS = [
     cta: '进入',
     ctaResume: '继续',
     metricsType: 'study-hub',
+  },
+  {
+    id: 'my-favorite',
+    title: 'My Favorite',
+    subtitle: '网易云音乐 · 最近常听与每日推荐',
+    href: './music/',
+    cover: '',
+    theme: 'rose',
+    cta: '进入',
+    metricsType: 'music-fav',
   },
 ];
