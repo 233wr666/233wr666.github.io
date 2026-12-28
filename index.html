@@ -305,7 +305,7 @@
     min-height: 100svh;
   }
   .focus-runway {
-    height: clamp(580px, 95svh, 920px);
+    height: clamp(740px, 112svh, 1080px);
     pointer-events: none;
   }
 
@@ -866,6 +866,7 @@
     height: var(--stack-card-h);
     min-height: var(--stack-card-h);
     overflow: visible;
+    perspective: 1100px;
   }
   .tools-stack-shell:not(.is-single) .tools-stack {
     touch-action: pan-x;
@@ -948,8 +949,27 @@
     inset: 0;
     height: var(--stack-card-h);
     min-height: var(--stack-card-h);
-    transform-origin: center bottom;
-    transition: transform 460ms var(--spring-snappy), opacity 280ms var(--ease-decel), border-color 240ms var(--ease-emphasized), box-shadow 260ms var(--ease-emphasized);
+    transform-origin: center 78%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: transform 480ms var(--spring-snappy), opacity 260ms var(--ease-decel), border-color 240ms var(--ease-emphasized), box-shadow 260ms var(--ease-emphasized);
+  }
+  .tools-stack.is-swapping > .tool-card {
+    transition: none !important;
+  }
+  .tool-depth-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border-radius: inherit;
+    background: #06070d;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 320ms var(--ease-decel);
+  }
+  .tools-stack.is-dragging .tool-depth-veil,
+  .tools-stack.is-swapping .tool-depth-veil {
+    transition: none !important;
   }
   .tools-stack-shell .tool-card[data-stack-pos="0"] {
     z-index: 4;
@@ -957,25 +977,29 @@
     transform: translate3d(0, 0, 0) scale(1);
     pointer-events: auto;
   }
+  .tools-stack-shell .tool-card[data-stack-pos="0"] > .tool-depth-veil { opacity: 0; }
   .tools-stack-shell .tool-card[data-stack-pos="1"] {
     z-index: 3;
-    opacity: 0.72;
-    transform: translate3d(0, 12px, 0) scale(0.955);
+    opacity: 1;
+    transform: translate3d(0, 12px, 0) scale(0.952);
     pointer-events: auto;
     cursor: pointer;
   }
+  .tools-stack-shell .tool-card[data-stack-pos="1"] > .tool-depth-veil { opacity: 0.34; }
   .tools-stack-shell .tool-card[data-stack-pos="2"] {
     z-index: 2;
-    opacity: 0.42;
-    transform: translate3d(0, 22px, 0) scale(0.91);
+    opacity: 1;
+    transform: translate3d(0, 22px, 0) scale(0.904);
     pointer-events: none;
   }
+  .tools-stack-shell .tool-card[data-stack-pos="2"] > .tool-depth-veil { opacity: 0.56; }
   .tools-stack-shell .tool-card[data-stack-pos="hidden"] {
     z-index: 1;
     opacity: 0;
     transform: translate3d(0, 28px, 0) scale(0.88);
     pointer-events: none;
   }
+  .tools-stack-shell .tool-card[data-stack-pos="hidden"] > .tool-depth-veil { opacity: 0.64; }
   .tools-stack-shell .tools-stack:not(.is-dragging):not(.is-swapping) .tool-card[data-stack-pos="0"]:hover {
     border-color: var(--border-strong);
     transform: translate3d(0, -3px, 0) scale(1);
@@ -984,12 +1008,13 @@
     transform: translate3d(0, 0, 0) scale(0.988);
   }
   .tools-stack-shell .tools-stack:not(.is-dragging):not(.is-swapping) .tool-card[data-stack-pos="1"]:hover {
-    opacity: 0.86;
-    transform: translate3d(0, 15px, 0) scale(0.962);
+    transform: translate3d(0, 15px, 0) scale(0.960);
+  }
+  .tools-stack-shell .tools-stack:not(.is-dragging):not(.is-swapping) .tool-card[data-stack-pos="1"]:hover > .tool-depth-veil {
+    opacity: 0.22;
   }
   .tools-stack-shell .tools-stack:not(.is-dragging):not(.is-swapping) .tool-card[data-stack-pos="1"]:active {
-    opacity: 0.90;
-    transform: translate3d(0, 13px, 0) scale(0.955);
+    transform: translate3d(0, 13px, 0) scale(0.952);
   }
 
   .tool-card.has-cover {
@@ -1693,7 +1718,7 @@
   .photo-entry-card:hover .pe-cta { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.36); transform: translate3d(3px, 0, 0); }
   .pe-cta .ico { width: 13.5px; height: 13.5px; }
 
-  /* ==================== SUBTLE SCROLL-DOWN CUE & BOTTOM-RIGHT HUD ==================== */
+  /* ==================== SUBTLE SCROLL-DOWN CUE (PROGRESSIVE ANTI-MISCLICK STRETCH) & BOTTOM-RIGHT HUD ==================== */
   .scroll-cue {
     position: fixed;
     left: 50%;
@@ -1701,27 +1726,89 @@
     transform: translate3d(-50%, 0, 0);
     z-index: 35;
     height: 34px;
-    padding: 0 14px;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--hud-border);
-    background: var(--hud-bg);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    padding: 0 15px;
+    border: none;
+    background: transparent;
     color: var(--hud-fg);
     font-size: 12px;
     font-weight: 500;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    justify-content: center;
     will-change: opacity, transform;
   }
-  .scroll-cue:hover { border-color: var(--border-strong); color: var(--fg); }
+  .cue-shell {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--hud-border);
+    background: var(--hud-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    transform-origin: center center;
+    will-change: transform;
+    transition: border-color 180ms var(--ease-emphasized), box-shadow 220ms var(--ease-emphasized);
+    pointer-events: none;
+  }
+  .cue-stretch-bg {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, rgba(138, 180, 248, 0.10), rgba(138, 180, 248, 0.24) 50%, rgba(138, 180, 248, 0.10));
+    opacity: 0;
+    transform: scaleX(0.25);
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+  [data-theme="light"] .cue-stretch-bg {
+    background: linear-gradient(90deg, rgba(26, 115, 232, 0.06), rgba(26, 115, 232, 0.16) 50%, rgba(26, 115, 232, 0.06));
+  }
+  .cue-stretch-bar {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    height: 2.5px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, rgba(138, 180, 248, 0.35), var(--primary) 50%, rgba(138, 180, 248, 0.35));
+    box-shadow: 0 0 10px rgba(138, 180, 248, 0.55);
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+  .cue-inner {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .scroll-cue:hover { color: var(--fg); }
+  .scroll-cue:hover .cue-shell { border-color: var(--border-strong); }
+  .scroll-cue.is-arming { color: var(--fg); }
+  .scroll-cue.is-arming .cue-shell {
+    border-color: var(--border-strong);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.18);
+  }
+  .scroll-cue.is-armed .cue-shell {
+    border-color: var(--primary);
+    box-shadow: 0 8px 28px rgba(26, 115, 232, 0.22);
+  }
+  [data-theme="dark"] .scroll-cue.is-armed .cue-shell {
+    box-shadow: 0 8px 28px rgba(138, 180, 248, 0.24);
+  }
   .scroll-cue .cue-arrow {
     width: 13px;
     height: 13px;
+    flex-shrink: 0;
     animation: cueFloat 2.1s ease-in-out infinite;
+    will-change: transform;
   }
+  .scroll-cue.is-arming .cue-arrow { animation: none; }
   @keyframes cueFloat {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(2.5px); }
@@ -1788,6 +1875,7 @@
     .topbar { padding: 0 var(--sp-6); }
     .bg-hud { right: var(--sp-6); bottom: 16px; }
     .scroll-cue { left: var(--sp-6); bottom: 16px; transform: none; }
+    .cue-shell { transform-origin: left center; }
     .tools-stack-shell:not(.is-single) { padding-right: 16px; }
     .stack-rail { right: 0; }
   }
@@ -1815,6 +1903,7 @@
     .tools-overview-close,
     .pe-cta,
     .scroll-cue,
+    .cue-shell,
     .bg-hud,
     .sc-pill,
     .sc-arrow,
@@ -1828,10 +1917,10 @@
     .topbar { background: rgba(255, 255, 255, 0.90); }
     [data-theme="dark"] .topbar { background: rgba(8, 9, 14, 0.86); }
     .contact-item,
-    .scroll-cue,
+    .cue-shell,
     .bg-hud { background: rgba(255, 255, 255, 0.88); }
     [data-theme="dark"] .contact-item,
-    [data-theme="dark"] .scroll-cue,
+    [data-theme="dark"] .cue-shell,
     [data-theme="dark"] .bg-hud { background: rgba(18, 19, 25, 0.84); }
     .tools-overview-btn { background: rgba(255, 255, 255, 0.92); }
     [data-theme="dark"] .tools-overview-btn { background: rgba(20, 21, 28, 0.90); }
@@ -1874,7 +1963,7 @@
       padding: 0 var(--sp-4) 28px;
     }
     .focus-runway {
-      height: clamp(460px, 82svh, 720px);
+      height: clamp(580px, 95svh, 820px);
     }
     .avatar-circle { width: 100px; height: 100px; margin-bottom: 20px; }
     .intro-name { font-size: 40px; }
@@ -2115,9 +2204,15 @@
   </main>
 
   <div class="mobile-bottom-dock">
-    <button type="button" class="scroll-cue" id="scrollCue" onclick="enterShowcase()" title="下滑或点击进入全屏光影观赏">
-      <svg class="cue-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      <span>下滑全屏赏图</span>
+    <button type="button" class="scroll-cue" id="scrollCue" onclick="enterShowcase()" title="继续下滑或点击进入全屏光影观赏">
+      <span class="cue-shell" id="cueShell" aria-hidden="true">
+        <span class="cue-stretch-bg" id="cueStretchBg"></span>
+        <span class="cue-stretch-bar" id="cueStretchBar"></span>
+      </span>
+      <span class="cue-inner">
+        <svg class="cue-arrow" id="cueArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <span class="cue-label" id="cueLabel">下滑全屏赏图</span>
+      </span>
     </button>
 
     <div class="bg-hud" id="bgHud" hidden aria-label="当前背景照片控制">
@@ -2194,8 +2289,10 @@ let activeSlideEndHandler = null;
 let activeTrackFinish = null;
 let snapBackTimer = null;
 let scrollProgress = 0;
+let scrollArmProgress = 0;
 let homeScrollRoom = 0;
 let runwayHeight = 760;
+let showcaseDeadZone = 165;
 let lastLayoutVw = 0;
 let lastLayoutVh = 0;
 let scrollRafId = 0;
@@ -2209,8 +2306,11 @@ let blurReqId = 0;
 let lastBlurPhoto = null;
 let lastBlurImg = null;
 let lastRenderedP = -1;
+let lastRenderedArm = -1;
 let stateHomeInert = false;
 let stateShowcaseVis = false;
+let stateCueArming = false;
+let stateCueArmed = false;
 const domRefs = {};
 const COARSE_POINTER_MQ = window.matchMedia ? window.matchMedia('(pointer: coarse)') : null;
 const HAS_SCROLLEND = 'onscrollend' in window;
@@ -2899,6 +2999,10 @@ function cacheDomRefs() {
   domRefs.topbar = document.querySelector('.topbar');
   domRefs.splitStage = document.getElementById('splitStage');
   domRefs.scrollCue = document.getElementById('scrollCue');
+  domRefs.cueShell = document.getElementById('cueShell');
+  domRefs.cueStretchBg = document.getElementById('cueStretchBg');
+  domRefs.cueStretchBar = document.getElementById('cueStretchBar');
+  domRefs.cueArrow = document.getElementById('cueArrow');
   domRefs.bgHud = document.getElementById('bgHud');
   domRefs.showcaseUi = document.getElementById('showcaseUi');
   domRefs.prevBtn = document.getElementById('scPrevBtn');
@@ -2917,11 +3021,14 @@ function recalcScrollMetrics(force) {
   const runway = document.getElementById('focusRunway');
   const homeH = wrap ? wrap.offsetHeight : vh;
   homeScrollRoom = Math.max(0, homeH - vh);
-  runwayHeight = Math.max(240, runway ? runway.offsetHeight : Math.round(vh * 0.88));
+  runwayHeight = Math.max(360, runway ? runway.offsetHeight : Math.round(vh * 1.05));
+  const isMobileLike = vw <= 640 || (COARSE_POINTER_MQ && COARSE_POINTER_MQ.matches);
+  showcaseDeadZone = Math.min(Math.round(runwayHeight * 0.25), isMobileLike ? 120 : 180);
   if (wrap) wrap.style.setProperty('--home-sticky-top', (-homeScrollRoom) + 'px');
   syncAllSlideMetrics();
   if (lastBlurImg && lastBlurPhoto) paintBlurCanvas(lastBlurImg, lastBlurPhoto);
   lastRenderedP = -1;
+  lastRenderedArm = -1;
 }
 
 function getMaxScrollY() {
@@ -2945,15 +3052,66 @@ function applyScrollProgress(overrideY, forceRender) {
   const y = (typeof overrideY === 'number' && !isNaN(overrideY))
     ? overrideY
     : (window.scrollY || window.pageYOffset || 0);
-  const p = clamp01((y - homeScrollRoom) / Math.max(1, runwayHeight));
+  const offsetY = Math.max(0, y - homeScrollRoom);
+  const deadZone = Math.max(1, showcaseDeadZone);
+  const effectiveRunway = Math.max(240, runwayHeight - deadZone);
+  const arm = clamp01(offsetY / deadZone);
+  const p = clamp01((offsetY - deadZone) / effectiveRunway);
+  scrollArmProgress = arm;
   scrollProgress = p;
 
-  // ZERO DOM writes when progress hasn't moved (e.g. while reading homepage cards on mobile at p === 0!)
-  if (!forceRender && Math.abs(p - lastRenderedP) < 0.0004) return;
+  // ZERO DOM writes when neither arm-stretch nor showcase progress moved
+  if (!forceRender && Math.abs(p - lastRenderedP) < 0.0004 && Math.abs(arm - lastRenderedArm) < 0.0008) return;
+  const pChanged = forceRender || Math.abs(p - lastRenderedP) >= 0.0004;
   lastRenderedP = p;
+  lastRenderedArm = arm;
 
   const root = document.documentElement;
   const reduced = REDUCED_MOTION_MQ && REDUCED_MOTION_MQ.matches;
+
+  // Progressive Stretch of #scrollCue inside Anti-Misclick Buffer (arm: 0 -> 1 before homepage moves!)
+  const armCurve = arm > 0 ? Math.pow(arm, 0.76) : 0;
+  const armEased = smoothstep(0, 1, armCurve);
+  const cueOut = smoothstep(0.0, 0.30, p);
+  const cueOp = 1 - cueOut;
+  const cueArming = arm > 0.025 && p < 0.30;
+  const cueArmed = arm >= 0.72 && p < 0.30;
+  if (domRefs.scrollCue) {
+    if (cueArming !== stateCueArming) {
+      stateCueArming = cueArming;
+      domRefs.scrollCue.classList.toggle('is-arming', cueArming);
+    }
+    if (cueArmed !== stateCueArmed) {
+      stateCueArmed = cueArmed;
+      domRefs.scrollCue.classList.toggle('is-armed', cueArmed);
+    }
+    domRefs.scrollCue.style.opacity = cueOp.toFixed(3);
+    const cueLiftY = reduced ? 0 : (-armEased * 12 - cueOut * 16);
+    domRefs.scrollCue.style.transform = lastLayoutVw > 960
+      ? ('translate3d(-50%,' + cueLiftY.toFixed(1) + 'px,0)')
+      : ('translate3d(0,' + cueLiftY.toFixed(1) + 'px,0)');
+  }
+  if (domRefs.cueShell) {
+    const stretchX = reduced ? 1 : (lastLayoutVw > 960 ? (1 + armEased * 0.86 + cueOut * 0.34) : (1 + armEased * 0.30 + cueOut * 0.12));
+    const stretchY = reduced ? 1 : (1 + armEased * 0.12 + cueOut * 0.05);
+    domRefs.cueShell.style.transform = 'scale3d(' + stretchX.toFixed(4) + ',' + stretchY.toFixed(4) + ',1)';
+  }
+  if (domRefs.cueStretchBg) {
+    domRefs.cueStretchBg.style.opacity = (armEased * 0.96).toFixed(3);
+    domRefs.cueStretchBg.style.transform = 'scaleX(' + (0.20 + armEased * 0.80).toFixed(4) + ')';
+  }
+  if (domRefs.cueStretchBar) {
+    domRefs.cueStretchBar.style.opacity = (arm > 0.02 ? Math.min(1, arm * 1.6) : 0).toFixed(3);
+    domRefs.cueStretchBar.style.transform = 'scaleX(' + armEased.toFixed(4) + ')';
+  }
+  if (domRefs.cueArrow) {
+    domRefs.cueArrow.style.transform = (!reduced && arm > 0.025)
+      ? ('translate3d(0,' + (armEased * 4.2).toFixed(1) + 'px,0)')
+      : '';
+  }
+
+  // While strictly inside anti-misclick buffer (p === 0 and already rendered at 0), skip touching homepage layers!
+  if (!pChanged) return;
 
   // 1. Auto-clear manual fill toggle when scrolling back toward homepage
   if (p < 0.62 && showcaseFillMode) {
@@ -3003,12 +3161,6 @@ function applyScrollProgress(overrideY, forceRender) {
   }
   const hudOpStr = (1 - hudFade).toFixed(3);
   const hudY = reduced ? 0 : (hudFade * 12);
-  if (domRefs.scrollCue) {
-    domRefs.scrollCue.style.opacity = hudOpStr;
-    domRefs.scrollCue.style.transform = lastLayoutVw > 960
-      ? ('translate3d(-50%,' + hudY.toFixed(1) + 'px,0)')
-      : ('translate3d(0,' + hudY.toFixed(1) + 'px,0)');
-  }
   if (domRefs.bgHud) {
     domRefs.bgHud.style.opacity = hudOpStr;
     domRefs.bgHud.style.transform = 'translate3d(0,' + hudY.toFixed(1) + 'px,0)';
@@ -3129,13 +3281,24 @@ function runMagneticSettle(dirHint, preferNativeSmooth) {
   const refY = springActive ? springTargetY : (window.scrollY || window.pageYOffset || 0);
   if (refY <= homeScrollRoom + 1 || refY >= maxY - 1) return;
 
-  const p = clamp01((refY - homeScrollRoom) / Math.max(1, runwayHeight));
+  const offsetY = Math.max(0, refY - homeScrollRoom);
+  const deadZone = Math.max(1, showcaseDeadZone);
+  const effectiveRunway = Math.max(240, runwayHeight - deadZone);
+
+  // Anywhere inside anti-misclick buffer -> softly retract #scrollCue back to rest!
+  if (offsetY <= deadZone + 2) {
+    touchDir = 0;
+    glideToY(homeScrollRoom, 7.6, preferNativeSmooth);
+    return;
+  }
+
+  const p = clamp01((offsetY - deadZone) / effectiveRunway);
   let destY = null;
 
-  if (dirHint > 0 && p >= 0.54) destY = maxY;
-  else if (dirHint < 0 && p <= 0.46) destY = homeScrollRoom;
-  else if (p >= 0.78) destY = maxY;
-  else if (p <= 0.18) destY = homeScrollRoom;
+  if (dirHint > 0 && p >= 0.48) destY = maxY;
+  else if (dirHint < 0 && p <= 0.52) destY = homeScrollRoom;
+  else if (p >= 0.76) destY = maxY;
+  else if (p <= 0.22) destY = homeScrollRoom;
 
   if (destY !== null) {
     touchDir = 0;
@@ -3282,12 +3445,16 @@ window.addEventListener('wheel', (e) => {
   }
 
   const isDiscreteWheel = absDy >= 48;
-  const gain = isDiscreteWheel ? 1.38 : (1.06 + Math.min(absDy, 48) * 0.005);
+  const inBuffer = sign > 0 && springTargetY >= homeScrollRoom && springTargetY < homeScrollRoom + showcaseDeadZone;
+  const gain = inBuffer
+    ? (isDiscreteWheel ? 0.88 : 0.84)
+    : (isDiscreteWheel ? 1.38 : (1.06 + Math.min(absDy, 48) * 0.005));
   springTargetY = Math.max(0, Math.min(maxY, springTargetY + dy * gain));
   springOmega = isDiscreteWheel ? 7.6 : 9.4;
 
   startSpringLoop();
-  scheduleMagneticSettle(isDiscreteWheel ? 180 : 150, sign);
+  const stillInBuffer = springTargetY > homeScrollRoom && springTargetY <= homeScrollRoom + showcaseDeadZone + 2;
+  scheduleMagneticSettle(stillInBuffer ? 460 : (isDiscreteWheel ? 180 : 150), sign);
 }, { passive: false });
 
 /* Keyboard Controls: Overview Modal Escape Priority + Fullscreen Showcase */
@@ -3600,13 +3767,37 @@ function buildToolCardParts(tool, idx) {
 }
 
 function getStackPose(pos) {
-  if (pos === '0') return { y: 0, scale: 1, opacity: 1, z: 4 };
-  if (pos === '1') return { y: 12, scale: 0.955, opacity: 0.72, z: 3 };
-  if (pos === '2') return { y: 22, scale: 0.91, opacity: 0.42, z: 2 };
-  return { y: 28, scale: 0.88, opacity: 0, z: 1 };
+  if (pos === '0') return { y: 0, scale: 1, veil: 0, opacity: 1, z: 4 };
+  if (pos === '1') return { y: 12, scale: 0.952, veil: 0.34, opacity: 1, z: 3 };
+  if (pos === '2') return { y: 22, scale: 0.904, veil: 0.56, opacity: 1, z: 2 };
+  return { y: 28, scale: 0.88, veil: 0.64, opacity: 0, z: 1 };
+}
+
+let stackAnimRaf = 0;
+let stackWheelAccum = 0;
+let stackWheelResetTimer = null;
+
+function setCardFramePose(card, y, scale, rotX, veil, zIndex, opacity) {
+  if (!card) return;
+  const rx = Math.abs(rotX) > 0.02 ? (' rotateX(' + rotX.toFixed(2) + 'deg)') : '';
+  card.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0) scale(' + scale.toFixed(4) + ')' + rx;
+  if (typeof opacity === 'number') card.style.opacity = opacity.toFixed(3);
+  if (zIndex != null) card.style.zIndex = String(zIndex);
+  const veilEl = card._veil || (card._veil = card.querySelector(':scope > .tool-depth-veil'));
+  if (veilEl && typeof veil === 'number') veilEl.style.opacity = veil.toFixed(3);
+}
+
+function clearCardInlinePose(card) {
+  if (!card) return;
+  card.style.transform = '';
+  card.style.opacity = '';
+  card.style.zIndex = '';
+  const veilEl = card._veil || (card._veil = card.querySelector(':scope > .tool-depth-veil'));
+  if (veilEl) veilEl.style.opacity = '';
 }
 
 function cancelStackAnims() {
+  if (stackAnimRaf) { cancelAnimationFrame(stackAnimRaf); stackAnimRaf = 0; }
   if (stackActiveAnims.length) {
     stackActiveAnims.forEach((a) => { try { a.cancel(); } catch (e) {} });
     stackActiveAnims = [];
@@ -3614,11 +3805,7 @@ function cancelStackAnims() {
   const stackEl = document.getElementById('toolsStack');
   if (stackEl) {
     stackEl.classList.remove('is-swapping');
-    stackEl.querySelectorAll(':scope > .tool-card').forEach((c) => {
-      c.style.transform = '';
-      c.style.opacity = '';
-      c.style.zIndex = '';
-    });
+    stackEl.querySelectorAll(':scope > .tool-card').forEach(clearCardInlinePose);
   }
 }
 
@@ -3661,7 +3848,7 @@ function syncToolStackUI() {
   }
 }
 
-/* Complete Two-Phase Nonlinear Physical Card Replacement (Compositor WAAPI — runs at full native display refresh rate) */
+/* Delicate C2-Continuous Counter-Moving 3D Deck Swap (Native Device Refresh Rate rAF — ZERO FPS cap!) */
 function animateToolStackSwap(targetIdx, slideSign, dragCtx) {
   const len = toolsCache.length;
   if (len <= 0) return;
@@ -3682,100 +3869,131 @@ function animateToolStackSwap(targetIdx, slideSign, dragCtx) {
   const cards = stackEl.querySelectorAll(':scope > .tool-card');
   const oldCard = cards[oldIdx];
   const newCard = cards[nextIdx];
-  if (!oldCard || !newCard || typeof oldCard.animate !== 'function') return;
+  if (!oldCard || !newCard) return;
 
   const cardH = stackEl.offsetHeight || 232;
-  const sign = slideSign < 0 ? -1 : 1; // -1 = card glides UP off deck; +1 = card glides DOWN off deck
-  const peakY = Math.round(cardH * 0.52) * sign;
+  const sign = slideSign < 0 ? -1 : 1; // -1 = swipe UP; +1 = swipe DOWN
   const destPose = getStackPose(oldCard.getAttribute('data-stack-pos'));
-  const startY = dragCtx ? dragCtx.startY : 0;
-  const startScale = dragCtx ? dragCtx.startScale : 1;
-  const startOpacity = dragCtx ? dragCtx.startOpacity : 1;
-  const inStartY = dragCtx ? dragCtx.inStartY : 12;
-  const inStartScale = dragCtx ? dragCtx.inStartScale : 0.955;
-  const inStartOpacity = dragCtx ? dragCtx.inStartOpacity : 0.72;
 
-  const dur = dragCtx ? 520 : 580;
+  // Asymmetric counter-moving displacement: upward glide stays clear below #toolsHead while downward counter-glide creates silky separation!
+  const outPeak = sign < 0 ? Math.round(cardH * 0.115) : Math.round(cardH * 0.235);
+  const inPeak = sign < 0 ? Math.round(cardH * 0.225) : Math.round(cardH * 0.125);
+
+  const y0 = dragCtx ? dragCtx.startY : 0;
+  const s0 = dragCtx ? dragCtx.startScale : 1;
+  const rx0 = dragCtx ? dragCtx.startRotX : 0;
+  const v0 = dragCtx ? dragCtx.startVeil : 0;
+
+  const inY0 = dragCtx ? dragCtx.inStartY : 12;
+  const inS0 = dragCtx ? dragCtx.inStartScale : 0.952;
+  const inV0 = dragCtx ? dragCtx.inStartVeil : 0.34;
+
+  // Inherit flick speed cleanly into duration (brisker swipe -> snappier arc, wheel -> silky 560ms)
+  const flickBoost = dragCtx && dragCtx.velY ? Math.min(95, Math.abs(dragCtx.velY) * 85) : 0;
+  const dur = Math.max(410, (dragCtx ? 510 : 560) - flickBoost);
+  const startTime = performance.now();
   const token = ++stackSwapToken;
   stackEl.classList.add('is-swapping');
 
-  // Outgoing card: glides out along vertical swipe direction -> drops z-index at apex -> tucks smoothly behind stack
-  const outAnim = oldCard.animate([
-    {
-      offset: 0,
-      transform: 'translate3d(0, ' + startY.toFixed(1) + 'px, 0) scale(' + startScale.toFixed(4) + ')',
-      opacity: startOpacity,
-      zIndex: 6,
-      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-    },
-    {
-      offset: 0.44,
-      transform: 'translate3d(0, ' + peakY + 'px, 0) scale(0.905)',
-      opacity: 0.88,
-      zIndex: 6,
-      easing: 'cubic-bezier(0.32, 0, 0.22, 1)',
-    },
-    {
-      offset: 0.47,
-      transform: 'translate3d(0, ' + Math.round(peakY * 0.98) + 'px, 0) scale(0.896)',
-      opacity: 0.80,
-      zIndex: 2,
-      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-    },
-    {
-      offset: 1,
-      transform: 'translate3d(0, ' + destPose.y + 'px, 0) scale(' + destPose.scale + ')',
-      opacity: destPose.opacity,
-      zIndex: destPose.z,
-    },
-  ], { duration: dur, fill: 'none' });
-
-  // Incoming behind card: rises out from under the peeling front card -> overtakes z-order -> gentle elastic crest -> settles in front
-  const inAnim = newCard.animate([
-    {
-      offset: 0,
-      transform: 'translate3d(0, ' + inStartY.toFixed(1) + 'px, 0) scale(' + inStartScale.toFixed(4) + ')',
-      opacity: inStartOpacity,
-      zIndex: 3,
-      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-    },
-    {
-      offset: 0.43,
-      transform: 'translate3d(0, ' + (-sign * 8) + 'px, 0) scale(0.984)',
-      opacity: 0.95,
-      zIndex: 3,
-      easing: 'linear',
-    },
-    {
-      offset: 0.46,
-      transform: 'translate3d(0, ' + (-sign * 10) + 'px, 0) scale(0.988)',
-      opacity: 0.98,
-      zIndex: 5,
-      easing: 'cubic-bezier(0.2, 0.9, 0.28, 1.04)',
-    },
-    {
-      offset: 0.78,
-      transform: 'translate3d(0, ' + (-sign * 2.5) + 'px, 0) scale(1.008)',
-      opacity: 1,
-      zIndex: 5,
-      easing: 'cubic-bezier(0.2, 0, 0, 1)',
-    },
-    {
-      offset: 1,
-      transform: 'translate3d(0, 0, 0) scale(1)',
-      opacity: 1,
-      zIndex: 4,
-    },
-  ], { duration: dur, fill: 'none' });
-
-  stackActiveAnims = [outAnim, inAnim];
-  const cleanup = () => {
+  const tick = (now) => {
     if (token !== stackSwapToken) return;
-    stackActiveAnims = [];
+    const u = Math.min(1, Math.max(0, (now - startTime) / dur));
+
+    // Smooth C2 nonlinear progression + rounded crossover bell (ZERO sharp corner!)
+    const ease = 1 - Math.pow(1 - u, 3.6);
+    const bell = Math.pow(Math.sin(Math.PI * Math.pow(u, 0.82)), 1.42);
+    const breath = u > 0.46 ? (0.0065 * Math.sin(Math.PI * ((u - 0.46) / 0.54))) : 0;
+    const swapped = u >= 0.43;
+
+    // Outgoing solid card: glides gently along swipe direction, pitches subtly, tucks behind with smooth depth shadow
+    const outCarry = 1 - Math.pow(1 - u, 2.8);
+    const outY = y0 * (1 - ease) + destPose.y * ease + sign * outPeak * bell;
+    const outScale = s0 * (1 - ease) + destPose.scale * ease - 0.042 * bell;
+    const outRotX = rx0 * (1 - outCarry) + sign * 5.2 * bell;
+    const outVeil = v0 + (destPose.veil - v0) * smoothstep(0.10, 0.88, u);
+    const outZ = swapped ? (destPose.z <= 2 ? 2 : 2) : 6;
+    const outOp = destPose.opacity < 1 ? (1 - (1 - destPose.opacity) * smoothstep(0.45, 1, u)) : 1;
+
+    // Incoming solid card: counter-glides out from underneath -> crosses cleanly in front -> cushioned elastic settle
+    const inY = inY0 * (1 - ease) - sign * inPeak * bell;
+    const inScale = inS0 + (1 - inS0) * ease + breath;
+    const inRotX = -sign * 3.8 * bell;
+    const inVeil = inV0 * (1 - smoothstep(0.06, 0.74, u));
+    const inZ = swapped ? 5 : 3;
+
+    setCardFramePose(oldCard, outY, outScale, outRotX, outVeil, outZ, outOp);
+    setCardFramePose(newCard, inY, inScale, inRotX, inVeil, inZ, 1);
+
+    if (u < 1) {
+      stackAnimRaf = requestAnimationFrame(tick);
+      return;
+    }
+    stackAnimRaf = 0;
     stackEl.classList.remove('is-swapping');
+    clearCardInlinePose(oldCard);
+    clearCardInlinePose(newCard);
   };
-  outAnim.onfinish = cleanup;
-  outAnim.oncancel = cleanup;
+
+  stackAnimRaf = requestAnimationFrame(tick);
+}
+
+/* Elastic Snap-Back when vertical drag releases before commit threshold (Native rAF, zero FPS cap!) */
+function animateStackSnapBack(stackEl, dragCtx) {
+  if (!stackEl || !dragCtx) return;
+  const reduced = REDUCED_MOTION_MQ && REDUCED_MOTION_MQ.matches;
+  const cards = stackEl.querySelectorAll(':scope > .tool-card');
+  const len = cards.length;
+  if (reduced || len <= 1) {
+    cards.forEach(clearCardInlinePose);
+    return;
+  }
+  const frontCard = cards[toolStackIdx];
+  const incomingCard = cards[dragCtx.incomingIdx];
+  if (!frontCard || !incomingCard) {
+    cards.forEach(clearCardInlinePose);
+    return;
+  }
+  const token = ++stackSwapToken;
+  const startTime = performance.now();
+  const dur = 360;
+  stackEl.classList.add('is-swapping');
+
+  const tick = (now) => {
+    if (token !== stackSwapToken) return;
+    const u = Math.min(1, Math.max(0, (now - startTime) / dur));
+    // Softly underdamped spring return
+    const ease = 1 - Math.exp(-7.5 * u) * Math.cos(Math.PI * 1.15 * u);
+    const k = Math.max(0, 1 - ease);
+
+    setCardFramePose(
+      frontCard,
+      dragCtx.startY * k,
+      1 + (dragCtx.startScale - 1) * k,
+      dragCtx.startRotX * k,
+      dragCtx.startVeil * k,
+      6,
+      1
+    );
+    setCardFramePose(
+      incomingCard,
+      12 + (dragCtx.inStartY - 12) * k,
+      0.952 + (dragCtx.inStartScale - 0.952) * k,
+      0,
+      0.34 + (dragCtx.inStartVeil - 0.34) * k,
+      3,
+      1
+    );
+
+    if (u < 1) {
+      stackAnimRaf = requestAnimationFrame(tick);
+      return;
+    }
+    stackAnimRaf = 0;
+    stackEl.classList.remove('is-swapping');
+    clearCardInlinePose(frontCard);
+    clearCardInlinePose(incomingCard);
+  };
+  stackAnimRaf = requestAnimationFrame(tick);
 }
 
 function selectToolIndex(idx, animate) {
@@ -3838,52 +4056,49 @@ function applyLiveStackDrag(stackEl, drag) {
   const dy = drag.dy;
   const absDy = Math.abs(dy);
   const sign = dy < 0 ? -1 : 1;
-  // Nonlinear rubber resistance curve so the dragged card feels weighty and elastic
-  const dampedY = sign * (absDy / (1 + absDy / (h * 0.92)));
-  const prog = Math.min(1, absDy / (h * 0.56));
-  const frontScale = 1 - prog * 0.068;
-  const frontOpacity = 1 - prog * 0.12;
+  // Silky rubber resistance curve + subtle 3D pitch + solid-card depth veil (ZERO ghosting!)
+  const dampedY = sign * (absDy / (1 + absDy / (h * 0.62)));
+  const prog = Math.min(1, absDy / (h * 0.48));
+  const frontScale = 1 - prog * 0.048;
+  const frontRotX = Math.max(-5.5, Math.min(5.5, sign * prog * 4.6));
+  const frontVeil = prog * 0.12;
 
   const targetDelta = dy < 0 ? 1 : -1;
   const incomingIdx = (toolStackIdx + targetDelta + len) % len;
-  const inY = 12 * (1 - prog * 0.72);
-  const inScale = 0.955 + prog * 0.036;
-  const inOpacity = 0.72 + prog * 0.25;
+  // Incoming card gently counter-peeks outward & illuminates in anticipation
+  const inY = 12 - sign * prog * 18;
+  const inScale = 0.952 + prog * 0.024;
+  const inVeil = 0.34 * (1 - prog * 0.45);
 
   drag.lastPose = {
+    incomingIdx,
+    velY: drag.velY,
     startY: dampedY,
     startScale: frontScale,
-    startOpacity: frontOpacity,
+    startRotX: frontRotX,
+    startVeil: frontVeil,
     inStartY: inY,
     inStartScale: inScale,
-    inStartOpacity: inOpacity,
+    inStartVeil: inVeil,
   };
 
   cards.forEach((card, i) => {
     if (i === toolStackIdx) {
-      card.style.transform = 'translate3d(0, ' + dampedY.toFixed(1) + 'px, 0) scale(' + frontScale.toFixed(4) + ')';
-      card.style.opacity = frontOpacity.toFixed(3);
-      card.style.zIndex = '6';
+      setCardFramePose(card, dampedY, frontScale, frontRotX, frontVeil, 6, 1);
     } else if (i === incomingIdx) {
-      card.style.transform = 'translate3d(0, ' + inY.toFixed(1) + 'px, 0) scale(' + inScale.toFixed(4) + ')';
-      card.style.opacity = inOpacity.toFixed(3);
-      card.style.zIndex = '3';
+      setCardFramePose(card, inY, inScale, -sign * prog * 2.2, inVeil, 3, 1);
     } else {
-      card.style.transform = '';
-      card.style.opacity = '';
-      card.style.zIndex = '';
+      clearCardInlinePose(card);
     }
   });
 }
 
-function clearLiveStackDrag(stackEl) {
+function clearLiveStackDrag(stackEl, keepPoses) {
   if (stackDragRaf) { cancelAnimationFrame(stackDragRaf); stackDragRaf = 0; }
   stackEl.classList.remove('is-dragging');
-  stackEl.querySelectorAll(':scope > .tool-card').forEach((c) => {
-    c.style.transform = '';
-    c.style.opacity = '';
-    c.style.zIndex = '';
-  });
+  if (!keepPoses) {
+    stackEl.querySelectorAll(':scope > .tool-card').forEach(clearCardInlinePose);
+  }
 }
 
 function bindToolStackEvents() {
@@ -3901,15 +4116,28 @@ function bindToolStackEvents() {
       if (Math.abs(e.deltaY) >= Math.abs(e.deltaX) && Math.abs(e.deltaY) >= 0.5) {
         e.preventDefault();
         e.stopPropagation();
-        if (Math.abs(e.deltaY) <= 6) return;
         const now = Date.now();
-        if (now - lastStackWheelAt < 400) return;
+        if (now - lastStackWheelAt < 380) {
+          stackWheelAccum = 0;
+          return;
+        }
+        // Reset accumulator if wheel direction reverses or pauses briefly
+        if ((stackWheelAccum > 0 && e.deltaY < 0) || (stackWheelAccum < 0 && e.deltaY > 0)) {
+          stackWheelAccum = 0;
+        }
+        stackWheelAccum += e.deltaY;
+        if (stackWheelResetTimer) clearTimeout(stackWheelResetTimer);
+        stackWheelResetTimer = setTimeout(() => { stackWheelAccum = 0; stackWheelResetTimer = null; }, 140);
+
+        if (Math.abs(stackWheelAccum) < 26 && Math.abs(e.deltaY) < 40) return;
+        const dir = stackWheelAccum > 0 ? 1 : -1;
+        stackWheelAccum = 0;
         lastStackWheelAt = now;
-        stepToolStack(e.deltaY > 0 ? 1 : -1);
+        stepToolStack(dir);
       }
     }, { passive: false });
 
-    /* Unified Pointer Vertical Swipe (Touch + Mouse Drag — native refresh-rate rAF tracking, zero global touchmove block) */
+    /* Unified Pointer Vertical Swipe (Touch + Mouse Drag — native refresh-rate rAF tracking, zero FPS cap!) */
     stackEl.addEventListener('pointerdown', (e) => {
       if (toolsCache.length <= 1 || isShowcaseOpen || isOverviewOpen) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -3934,7 +4162,7 @@ function bindToolStackEvents() {
       const dy = e.clientY - stackDrag.startY;
 
       if (!stackDrag.axis) {
-        if (Math.abs(dy) < 7 && Math.abs(dx) < 7) return;
+        if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return;
         if (Math.abs(dy) >= Math.abs(dx) * 1.1) {
           stackDrag.axis = 'y';
           cancelStackAnims();
@@ -3974,13 +4202,16 @@ function bindToolStackEvents() {
 
       suppressStackClickUntil = Date.now() + 320;
       const dy = drag.dy;
-      const committed = !cancelled && (Math.abs(dy) >= 38 || (Math.abs(drag.velY) >= 0.36 && Math.abs(dy) >= 16));
+      const committed = !cancelled && (Math.abs(dy) >= 34 || (Math.abs(drag.velY) >= 0.34 && Math.abs(dy) >= 14));
       const pose = drag.lastPose;
-      clearLiveStackDrag(stackEl);
 
       if (committed) {
-        // Swiped UP (dy < 0) -> front card glides UP (-1) and next card replaces it; Swiped DOWN (dy > 0) -> front card glides DOWN (+1)
+        clearLiveStackDrag(stackEl, true);
+        // Swiped UP (dy < 0) -> front card glides UP (-1) and next card counter-glides to front; Swiped DOWN (dy > 0) -> opposite!
         stepToolStack(dy < 0 ? 1 : -1, pose);
+      } else {
+        clearLiveStackDrag(stackEl, true);
+        animateStackSnapBack(stackEl, pose);
       }
     };
 
@@ -4016,6 +4247,7 @@ function renderTools() {
           '<div class="tool-copy"><h2 class="tool-name">' + escapeHtml(tool.title) + '</h2>' + (tool.subtitle ? '<p class="tool-sub">' + escapeHtml(tool.subtitle) + '</p>' : '') + '</div>' +
           p.bottomHtml +
         '</div>' +
+        '<div class="tool-depth-veil" aria-hidden="true"></div>' +
       '</a>'
     );
   }).join('');
