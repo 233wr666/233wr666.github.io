@@ -305,7 +305,7 @@
     min-height: 100svh;
   }
   .focus-runway {
-    height: clamp(740px, 112svh, 1080px);
+    height: clamp(900px, 138svh, 1320px);
     pointer-events: none;
   }
 
@@ -866,7 +866,8 @@
     height: var(--stack-card-h);
     min-height: var(--stack-card-h);
     overflow: visible;
-    perspective: 1100px;
+    /* Exact HarmonyOS rounded top slot mask: cleanly clips sliding cards at y=0 (zero header overlap) while leaving bottom peek & shadows unclipped */
+    clip-path: inset(0px 0px -44px 0px round var(--radius-lg) var(--radius-lg) 0px 0px);
   }
   .tools-stack-shell:not(.is-single) .tools-stack {
     touch-action: pan-x;
@@ -1002,10 +1003,9 @@
   .tools-stack-shell .tool-card[data-stack-pos="hidden"] > .tool-depth-veil { opacity: 0.64; }
   .tools-stack-shell .tools-stack:not(.is-dragging):not(.is-swapping) .tool-card[data-stack-pos="0"]:hover {
     border-color: var(--border-strong);
-    transform: translate3d(0, -3px, 0) scale(1);
   }
   .tools-stack-shell .tools-stack:not(.is-dragging):not(.is-swapping) .tool-card[data-stack-pos="0"]:active {
-    transform: translate3d(0, 0, 0) scale(0.988);
+    transform: translate3d(0, 0, 0) scale(0.992);
   }
   .tools-stack-shell .tools-stack:not(.is-dragging):not(.is-swapping) .tool-card[data-stack-pos="1"]:hover {
     transform: translate3d(0, 15px, 0) scale(0.960);
@@ -1963,7 +1963,7 @@
       padding: 0 var(--sp-4) 28px;
     }
     .focus-runway {
-      height: clamp(580px, 95svh, 820px);
+      height: clamp(760px, 125svh, 1080px);
     }
     .avatar-circle { width: 100px; height: 100px; margin-bottom: 20px; }
     .intro-name { font-size: 40px; }
@@ -3023,7 +3023,7 @@ function recalcScrollMetrics(force) {
   homeScrollRoom = Math.max(0, homeH - vh);
   runwayHeight = Math.max(360, runway ? runway.offsetHeight : Math.round(vh * 1.05));
   const isMobileLike = vw <= 640 || (COARSE_POINTER_MQ && COARSE_POINTER_MQ.matches);
-  showcaseDeadZone = Math.min(Math.round(runwayHeight * 0.25), isMobileLike ? 120 : 180);
+  showcaseDeadZone = Math.min(Math.round(runwayHeight * 0.34), isMobileLike ? 260 : 300);
   if (wrap) wrap.style.setProperty('--home-sticky-top', (-homeScrollRoom) + 'px');
   syncAllSlideMetrics();
   if (lastBlurImg && lastBlurPhoto) paintBlurCanvas(lastBlurImg, lastBlurPhoto);
@@ -3092,8 +3092,8 @@ function applyScrollProgress(overrideY, forceRender) {
       : ('translate3d(0,' + cueLiftY.toFixed(1) + 'px,0)');
   }
   if (domRefs.cueShell) {
-    const stretchX = reduced ? 1 : (lastLayoutVw > 960 ? (1 + armEased * 0.86 + cueOut * 0.34) : (1 + armEased * 0.30 + cueOut * 0.12));
-    const stretchY = reduced ? 1 : (1 + armEased * 0.12 + cueOut * 0.05);
+    const stretchX = reduced ? 1 : (lastLayoutVw > 960 ? (1 + armEased * 0.94 + cueOut * 0.36) : (1 + armEased * 0.62 + cueOut * 0.14));
+    const stretchY = reduced ? 1 : (1 + armEased * 0.13 + cueOut * 0.05);
     domRefs.cueShell.style.transform = 'scale3d(' + stretchX.toFixed(4) + ',' + stretchY.toFixed(4) + ',1)';
   }
   if (domRefs.cueStretchBg) {
@@ -3108,6 +3108,17 @@ function applyScrollProgress(overrideY, forceRender) {
     domRefs.cueArrow.style.transform = (!reduced && arm > 0.025)
       ? ('translate3d(0,' + (armEased * 4.2).toFixed(1) + 'px,0)')
       : '';
+  }
+  // On mobile/narrow dock (<= 960px), gracefully yield #bgHud as #scrollCue stretches rightward so they never collide
+  const hudFade = smoothstep(0.0, 0.34, p);
+  const mobileHudYield = lastLayoutVw <= 960 ? smoothstep(0.02, 0.32, arm) : 0;
+  const hudCombined = Math.max(mobileHudYield, hudFade);
+  if (domRefs.bgHud) {
+    domRefs.bgHud.style.opacity = (1 - hudCombined).toFixed(3);
+    const hudX = reduced ? 0 : (mobileHudYield * 16);
+    const hudY = reduced ? 0 : (hudFade * 12);
+    domRefs.bgHud.style.transform = 'translate3d(' + hudX.toFixed(1) + 'px,' + hudY.toFixed(1) + 'px,0)';
+    domRefs.bgHud.style.pointerEvents = hudCombined > 0.55 ? 'none' : '';
   }
 
   // While strictly inside anti-misclick buffer (p === 0 and already rendered at 0), skip touching homepage layers!
@@ -3135,7 +3146,6 @@ function applyScrollProgress(overrideY, forceRender) {
   const vigOp = smoothstep(0.45, 1.0, p);
   const homeFade = smoothstep(0.0, 0.66, p);
   const topFade = smoothstep(0.0, 0.52, p);
-  const hudFade = smoothstep(0.0, 0.34, p);
   const uiIn = smoothstep(0.60, 1.0, p);
   const arrowIn = smoothstep(0.70, 1.0, p);
   const isMobileLike = lastLayoutVw <= 640 || (COARSE_POINTER_MQ && COARSE_POINTER_MQ.matches);
@@ -3158,12 +3168,6 @@ function applyScrollProgress(overrideY, forceRender) {
   if (domRefs.topbar) {
     domRefs.topbar.style.opacity = (1 - topFade).toFixed(3);
     domRefs.topbar.style.transform = reduced ? 'none' : ('translate3d(0,' + (-topFade * 16).toFixed(1) + 'px,0)');
-  }
-  const hudOpStr = (1 - hudFade).toFixed(3);
-  const hudY = reduced ? 0 : (hudFade * 12);
-  if (domRefs.bgHud) {
-    domRefs.bgHud.style.opacity = hudOpStr;
-    domRefs.bgHud.style.transform = 'translate3d(0,' + hudY.toFixed(1) + 'px,0)';
   }
   if (domRefs.showcaseUi) {
     domRefs.showcaseUi.style.opacity = uiIn.toFixed(3);
@@ -3447,14 +3451,14 @@ window.addEventListener('wheel', (e) => {
   const isDiscreteWheel = absDy >= 48;
   const inBuffer = sign > 0 && springTargetY >= homeScrollRoom && springTargetY < homeScrollRoom + showcaseDeadZone;
   const gain = inBuffer
-    ? (isDiscreteWheel ? 0.88 : 0.84)
+    ? (isDiscreteWheel ? 0.82 : 0.78)
     : (isDiscreteWheel ? 1.38 : (1.06 + Math.min(absDy, 48) * 0.005));
   springTargetY = Math.max(0, Math.min(maxY, springTargetY + dy * gain));
   springOmega = isDiscreteWheel ? 7.6 : 9.4;
 
   startSpringLoop();
   const stillInBuffer = springTargetY > homeScrollRoom && springTargetY <= homeScrollRoom + showcaseDeadZone + 2;
-  scheduleMagneticSettle(stillInBuffer ? 460 : (isDiscreteWheel ? 180 : 150), sign);
+  scheduleMagneticSettle(stillInBuffer ? 560 : (isDiscreteWheel ? 180 : 150), sign);
 }, { passive: false });
 
 /* Keyboard Controls: Overview Modal Escape Priority + Fullscreen Showcase */
@@ -3777,12 +3781,12 @@ let stackAnimRaf = 0;
 let stackWheelAccum = 0;
 let stackWheelResetTimer = null;
 
-function setCardFramePose(card, y, scale, rotX, veil, zIndex, opacity) {
+function setCardFramePose(card, y, scale, veil, zIndex, opacity, shadow) {
   if (!card) return;
-  const rx = Math.abs(rotX) > 0.02 ? (' rotateX(' + rotX.toFixed(2) + 'deg)') : '';
-  card.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0) scale(' + scale.toFixed(4) + ')' + rx;
+  card.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0) scale(' + scale.toFixed(4) + ')';
   if (typeof opacity === 'number') card.style.opacity = opacity.toFixed(3);
   if (zIndex != null) card.style.zIndex = String(zIndex);
+  if (shadow !== undefined) card.style.boxShadow = shadow;
   const veilEl = card._veil || (card._veil = card.querySelector(':scope > .tool-depth-veil'));
   if (veilEl && typeof veil === 'number') veilEl.style.opacity = veil.toFixed(3);
 }
@@ -3792,6 +3796,7 @@ function clearCardInlinePose(card) {
   card.style.transform = '';
   card.style.opacity = '';
   card.style.zIndex = '';
+  card.style.boxShadow = '';
   const veilEl = card._veil || (card._veil = card.querySelector(':scope > .tool-depth-veil'));
   if (veilEl) veilEl.style.opacity = '';
 }
@@ -3848,7 +3853,13 @@ function syncToolStackUI() {
   }
 }
 
-/* Delicate C2-Continuous Counter-Moving 3D Deck Swap (Native Device Refresh Rate rAF — ZERO FPS cap!) */
+/* True HarmonyOS Zero-Penetration Deck Replacement (Native Display Refresh Rate rAF — ZERO FPS cap!)
+ * - Swiping UP  (slideSign < 0): Front card stays ON TOP (z:6) & peels cleanly all the way out past top rim (-106%),
+ *   uncovering the behind card (z:4) which smoothly scales up & brightens into front; ONLY AFTER full exit (0px overlap)
+ *   does the outgoing card glide quietly into the rear peek slot!
+ * - Swiping DOWN (slideSign > 0): Incoming card stays ON TOP (z:6) & pulls cleanly DOWN from top rim (-106% -> 0px),
+ *   covering the outgoing card (z:4) which simultaneously recedes smoothly backward into the rear peek slot (+12px, scale 0.952)!
+ * -> ZERO mid-overlap z-index flip, ZERO card penetration on ANY frame! */
 function animateToolStackSwap(targetIdx, slideSign, dragCtx) {
   const len = toolsCache.length;
   if (len <= 0) return;
@@ -3872,72 +3883,115 @@ function animateToolStackSwap(targetIdx, slideSign, dragCtx) {
   if (!oldCard || !newCard) return;
 
   const cardH = stackEl.offsetHeight || 232;
-  const sign = slideSign < 0 ? -1 : 1; // -1 = swipe UP; +1 = swipe DOWN
+  const exitY = -(cardH + 14);
+  const isPeelUp = slideSign < 0;
   const destPose = getStackPose(oldCard.getAttribute('data-stack-pos'));
-
-  // Asymmetric counter-moving displacement: upward glide stays clear below #toolsHead while downward counter-glide creates silky separation!
-  const outPeak = sign < 0 ? Math.round(cardH * 0.115) : Math.round(cardH * 0.235);
-  const inPeak = sign < 0 ? Math.round(cardH * 0.225) : Math.round(cardH * 0.125);
-
-  const y0 = dragCtx ? dragCtx.startY : 0;
-  const s0 = dragCtx ? dragCtx.startScale : 1;
-  const rx0 = dragCtx ? dragCtx.startRotX : 0;
-  const v0 = dragCtx ? dragCtx.startVeil : 0;
-
-  const inY0 = dragCtx ? dragCtx.inStartY : 12;
-  const inS0 = dragCtx ? dragCtx.inStartScale : 0.952;
-  const inV0 = dragCtx ? dragCtx.inStartVeil : 0.34;
-
-  // Inherit flick speed cleanly into duration (brisker swipe -> snappier arc, wheel -> silky 560ms)
-  const flickBoost = dragCtx && dragCtx.velY ? Math.min(95, Math.abs(dragCtx.velY) * 85) : 0;
-  const dur = Math.max(410, (dragCtx ? 510 : 560) - flickBoost);
-  const startTime = performance.now();
+  const flickBoost = dragCtx && dragCtx.velY ? Math.min(110, Math.abs(dragCtx.velY) * 95) : 0;
   const token = ++stackSwapToken;
+  const startTime = performance.now();
   stackEl.classList.add('is-swapping');
 
-  const tick = (now) => {
-    if (token !== stackSwapToken) return;
-    const u = Math.min(1, Math.max(0, (now - startTime) / dur));
+  if (isPeelUp) {
+    // UPWARD PEEL: oldCard glides out top (z:6) -> newCard emerges underneath (z:4) -> oldCard softly tucks into bottom peek (z:3)
+    const y0 = dragCtx ? dragCtx.outY : 0;
+    const s0 = dragCtx ? dragCtx.outScale : 1;
+    const v0 = dragCtx ? dragCtx.outVeil : 0;
+    const inY0 = dragCtx ? dragCtx.inY : 12;
+    const inS0 = dragCtx ? dragCtx.inScale : 0.952;
+    const inV0 = dragCtx ? dragCtx.inVeil : 0.34;
 
-    // Smooth C2 nonlinear progression + rounded crossover bell (ZERO sharp corner!)
-    const ease = 1 - Math.pow(1 - u, 3.6);
-    const bell = Math.pow(Math.sin(Math.PI * Math.pow(u, 0.82)), 1.42);
-    const breath = u > 0.46 ? (0.0065 * Math.sin(Math.PI * ((u - 0.46) / 0.54))) : 0;
-    const swapped = u >= 0.43;
+    const remainingFrac = clamp01(1 - Math.abs(y0) / Math.max(1, Math.abs(exitY)));
+    const exitDur = Math.max(240, Math.round((dragCtx ? 380 * (0.45 + 0.55 * remainingFrac) : 410) - flickBoost * 0.7));
+    const totalDur = exitDur + 170;
 
-    // Outgoing solid card: glides gently along swipe direction, pitches subtly, tucks behind with smooth depth shadow
-    const outCarry = 1 - Math.pow(1 - u, 2.8);
-    const outY = y0 * (1 - ease) + destPose.y * ease + sign * outPeak * bell;
-    const outScale = s0 * (1 - ease) + destPose.scale * ease - 0.042 * bell;
-    const outRotX = rx0 * (1 - outCarry) + sign * 5.2 * bell;
-    const outVeil = v0 + (destPose.veil - v0) * smoothstep(0.10, 0.88, u);
-    const outZ = swapped ? (destPose.z <= 2 ? 2 : 2) : 6;
-    const outOp = destPose.opacity < 1 ? (1 - (1 - destPose.opacity) * smoothstep(0.45, 1, u)) : 1;
+    const tick = (now) => {
+      if (token !== stackSwapToken) return;
+      const elapsed = now - startTime;
+      const uExit = clamp01(elapsed / exitDur);
+      const uIn = clamp01(elapsed / (exitDur + 60));
 
-    // Incoming solid card: counter-glides out from underneath -> crosses cleanly in front -> cushioned elastic settle
-    const inY = inY0 * (1 - ease) - sign * inPeak * bell;
-    const inScale = inS0 + (1 - inS0) * ease + breath;
-    const inRotX = -sign * 3.8 * bell;
-    const inVeil = inV0 * (1 - smoothstep(0.06, 0.74, u));
-    const inZ = swapped ? 5 : 3;
+      // Smooth nonlinear peel-out curve (fast responsive launch, silky glide out top edge)
+      const easeOut = 1 - Math.pow(1 - uExit, 3.1);
+      // Incoming card rises with rich critically-damped deceleration + whisper-soft breath
+      const easeIn = 1 - Math.pow(1 - uIn, 3.8);
+      const breath = uIn > 0.52 ? (0.0045 * Math.sin(Math.PI * ((uIn - 0.52) / 0.48))) : 0;
 
-    setCardFramePose(oldCard, outY, outScale, outRotX, outVeil, outZ, outOp);
-    setCardFramePose(newCard, inY, inScale, inRotX, inVeil, inZ, 1);
+      const inY = inY0 * (1 - easeIn);
+      const inScale = inS0 + (1 - inS0) * easeIn + breath;
+      const inVeil = inV0 * (1 - smoothstep(0.0, 0.78, uIn));
+      setCardFramePose(newCard, inY, inScale, inVeil, 4, 1);
 
-    if (u < 1) {
-      stackAnimRaf = requestAnimationFrame(tick);
-      return;
-    }
-    stackAnimRaf = 0;
-    stackEl.classList.remove('is-swapping');
-    clearCardInlinePose(oldCard);
-    clearCardInlinePose(newCard);
-  };
+      if (elapsed < exitDur) {
+        const outY = y0 + (exitY - y0) * easeOut;
+        const outScale = s0 + (0.96 - s0) * easeOut;
+        const outVeil = v0 + (0.08 - v0) * easeOut;
+        setCardFramePose(oldCard, outY, outScale, outVeil, 6, 1, '0 22px 44px rgba(0, 0, 0, 0.52)');
+      } else {
+        // oldCard has 100% cleared the top edge -> zero overlap -> quietly glide into bottom rear peek slot!
+        const uRear = clamp01((elapsed - exitDur) / 170);
+        const easeRear = 1 - Math.pow(1 - uRear, 3.0);
+        const startRearY = destPose.y + 12;
+        const rearY = startRearY + (destPose.y - startRearY) * easeRear;
+        const rearScale = (destPose.scale - 0.032) + 0.032 * easeRear;
+        const rearOp = destPose.opacity * easeRear;
+        setCardFramePose(oldCard, rearY, rearScale, destPose.veil, destPose.z, rearOp, '');
+      }
 
-  stackAnimRaf = requestAnimationFrame(tick);
+      if (elapsed < totalDur) {
+        stackAnimRaf = requestAnimationFrame(tick);
+        return;
+      }
+      stackAnimRaf = 0;
+      stackEl.classList.remove('is-swapping');
+      clearCardInlinePose(oldCard);
+      clearCardInlinePose(newCard);
+    };
+    stackAnimRaf = requestAnimationFrame(tick);
+  } else {
+    // DOWNWARD PULL-IN: newCard glides DOWN from top rim ON TOP (z:6) while oldCard recedes smoothly backward (z:4 -> rear peek)
+    const inY0 = dragCtx ? dragCtx.inY : exitY;
+    const inS0 = dragCtx ? dragCtx.inScale : 0.975;
+    const inV0 = dragCtx ? dragCtx.inVeil : 0.05;
+    const y0 = dragCtx ? dragCtx.outY : 0;
+    const s0 = dragCtx ? dragCtx.outScale : 1;
+    const v0 = dragCtx ? dragCtx.outVeil : 0;
+
+    const remainingFrac = clamp01(Math.abs(inY0) / Math.max(1, Math.abs(exitY)));
+    const dur = Math.max(290, Math.round((dragCtx ? 440 * (0.45 + 0.55 * remainingFrac) : 490) - flickBoost * 0.75));
+
+    const tick = (now) => {
+      if (token !== stackSwapToken) return;
+      const u = clamp01((now - startTime) / dur);
+      // Silky nonlinear deceleration with cushioned landing
+      const easeIn = 1 - Math.pow(1 - u, 3.6);
+      const easeOut = 1 - Math.pow(1 - u, 3.0);
+
+      const inY = inY0 * (1 - easeIn);
+      const inScale = inS0 + (1 - inS0) * easeIn;
+      const inVeil = inV0 * (1 - smoothstep(0.0, 0.72, u));
+      const dropAlpha = (0.56 * (1 - u * 0.55)).toFixed(2);
+      setCardFramePose(newCard, inY, inScale, inVeil, 6, 1, '0 24px 48px rgba(0, 0, 0, ' + dropAlpha + ')');
+
+      const outY = y0 + (destPose.y - y0) * easeOut;
+      const outScale = s0 + (destPose.scale - s0) * easeOut;
+      const outVeil = v0 + (destPose.veil - v0) * easeOut;
+      const outOp = destPose.opacity < 1 ? (1 - (1 - destPose.opacity) * smoothstep(0.45, 1, u)) : 1;
+      setCardFramePose(oldCard, outY, outScale, outVeil, 4, outOp, '');
+
+      if (u < 1) {
+        stackAnimRaf = requestAnimationFrame(tick);
+        return;
+      }
+      stackAnimRaf = 0;
+      stackEl.classList.remove('is-swapping');
+      clearCardInlinePose(oldCard);
+      clearCardInlinePose(newCard);
+    };
+    stackAnimRaf = requestAnimationFrame(tick);
+  }
 }
 
-/* Elastic Snap-Back when vertical drag releases before commit threshold (Native rAF, zero FPS cap!) */
+/* Smooth Elastic Snap-Back when vertical drag releases before commit threshold (Native rAF, zero FPS cap!) */
 function animateStackSnapBack(stackEl, dragCtx) {
   if (!stackEl || !dragCtx) return;
   const reduced = REDUCED_MOTION_MQ && REDUCED_MOTION_MQ.matches;
@@ -3948,41 +4002,60 @@ function animateStackSnapBack(stackEl, dragCtx) {
     return;
   }
   const frontCard = cards[toolStackIdx];
-  const incomingCard = cards[dragCtx.incomingIdx];
-  if (!frontCard || !incomingCard) {
+  const otherCard = cards[dragCtx.incomingIdx];
+  if (!frontCard || !otherCard) {
     cards.forEach(clearCardInlinePose);
     return;
   }
+  const cardH = stackEl.offsetHeight || 232;
+  const exitY = -(cardH + 14);
   const token = ++stackSwapToken;
   const startTime = performance.now();
-  const dur = 360;
+  const dur = 320;
   stackEl.classList.add('is-swapping');
 
   const tick = (now) => {
     if (token !== stackSwapToken) return;
-    const u = Math.min(1, Math.max(0, (now - startTime) / dur));
-    // Softly underdamped spring return
-    const ease = 1 - Math.exp(-7.5 * u) * Math.cos(Math.PI * 1.15 * u);
-    const k = Math.max(0, 1 - ease);
+    const u = clamp01((now - startTime) / dur);
+    const ease = 1 - Math.pow(1 - u, 3.4);
 
-    setCardFramePose(
-      frontCard,
-      dragCtx.startY * k,
-      1 + (dragCtx.startScale - 1) * k,
-      dragCtx.startRotX * k,
-      dragCtx.startVeil * k,
-      6,
-      1
-    );
-    setCardFramePose(
-      incomingCard,
-      12 + (dragCtx.inStartY - 12) * k,
-      0.952 + (dragCtx.inStartScale - 0.952) * k,
-      0,
-      0.34 + (dragCtx.inStartVeil - 0.34) * k,
-      3,
-      1
-    );
+    if (dragCtx.dir === 'up') {
+      // Return front card back down to 0, behind card back to +12px
+      setCardFramePose(
+        frontCard,
+        dragCtx.outY * (1 - ease),
+        dragCtx.outScale + (1 - dragCtx.outScale) * ease,
+        dragCtx.outVeil * (1 - ease),
+        6,
+        1
+      );
+      setCardFramePose(
+        otherCard,
+        dragCtx.inY + (12 - dragCtx.inY) * ease,
+        dragCtx.inScale + (0.952 - dragCtx.inScale) * ease,
+        dragCtx.inVeil + (0.34 - dragCtx.inVeil) * ease,
+        4,
+        1
+      );
+    } else {
+      // Return pulled-down top card smoothly back above top rim (-106%), return front card to 0px
+      setCardFramePose(
+        otherCard,
+        dragCtx.inY + (exitY - dragCtx.inY) * ease,
+        dragCtx.inScale,
+        dragCtx.inVeil,
+        6,
+        1
+      );
+      setCardFramePose(
+        frontCard,
+        dragCtx.outY * (1 - ease),
+        dragCtx.outScale + (1 - dragCtx.outScale) * ease,
+        dragCtx.outVeil * (1 - ease),
+        4,
+        1
+      );
+    }
 
     if (u < 1) {
       stackAnimRaf = requestAnimationFrame(tick);
@@ -3991,7 +4064,7 @@ function animateStackSnapBack(stackEl, dragCtx) {
     stackAnimRaf = 0;
     stackEl.classList.remove('is-swapping');
     clearCardInlinePose(frontCard);
-    clearCardInlinePose(incomingCard);
+    clearCardInlinePose(otherCard);
   };
   stackAnimRaf = requestAnimationFrame(tick);
 }
@@ -4018,7 +4091,7 @@ function stepToolStack(delta, dragCtx) {
   if (len <= 1) return;
   const d = Number(delta) || 0;
   if (!d) return;
-  // delta > 0 (scroll down / swipe up) -> front card glides UP (-1); delta < 0 (scroll up / swipe down) -> front card glides DOWN (+1)
+  // delta > 0 (scroll down / swipe up) -> peel UP (-1); delta < 0 (scroll up / swipe down) -> pull DOWN (+1)
   const slideSign = d > 0 ? -1 : 1;
   animateToolStackSwap(toolStackIdx + d, slideSign, dragCtx || null);
 }
@@ -4054,43 +4127,45 @@ function applyLiveStackDrag(stackEl, drag) {
   if (len <= 1) return;
   const h = drag.cardH || 232;
   const dy = drag.dy;
-  const absDy = Math.abs(dy);
-  const sign = dy < 0 ? -1 : 1;
-  // Silky rubber resistance curve + subtle 3D pitch + solid-card depth veil (ZERO ghosting!)
-  const dampedY = sign * (absDy / (1 + absDy / (h * 0.62)));
-  const prog = Math.min(1, absDy / (h * 0.48));
-  const frontScale = 1 - prog * 0.048;
-  const frontRotX = Math.max(-5.5, Math.min(5.5, sign * prog * 4.6));
-  const frontVeil = prog * 0.12;
-
-  const targetDelta = dy < 0 ? 1 : -1;
+  const isUp = dy < 0;
+  const targetDelta = isUp ? 1 : -1;
   const incomingIdx = (toolStackIdx + targetDelta + len) % len;
-  // Incoming card gently counter-peeks outward & illuminates in anticipation
-  const inY = 12 - sign * prog * 18;
-  const inScale = 0.952 + prog * 0.024;
-  const inVeil = 0.34 * (1 - prog * 0.45);
 
-  drag.lastPose = {
-    incomingIdx,
-    velY: drag.velY,
-    startY: dampedY,
-    startScale: frontScale,
-    startRotX: frontRotX,
-    startVeil: frontVeil,
-    inStartY: inY,
-    inStartScale: inScale,
-    inStartVeil: inVeil,
-  };
+  if (isUp) {
+    // 1:1 upward peel: front card (z:6) follows finger cleanly upward; behind card (z:4) rises & brightens strictly underneath!
+    const pull = Math.min(h + 12, -dy * 0.96);
+    const prog = clamp01(pull / (h * 0.85));
+    const outY = -pull;
+    const outScale = 1 - prog * 0.036;
+    const outVeil = prog * 0.06;
+    const inY = 12 * (1 - prog);
+    const inScale = 0.952 + 0.048 * prog;
+    const inVeil = 0.34 * (1 - prog);
 
-  cards.forEach((card, i) => {
-    if (i === toolStackIdx) {
-      setCardFramePose(card, dampedY, frontScale, frontRotX, frontVeil, 6, 1);
-    } else if (i === incomingIdx) {
-      setCardFramePose(card, inY, inScale, -sign * prog * 2.2, inVeil, 3, 1);
-    } else {
-      clearCardInlinePose(card);
-    }
-  });
+    drag.lastPose = { dir: 'up', incomingIdx, velY: drag.velY, outY, outScale, outVeil, inY, inScale, inVeil };
+    cards.forEach((card, i) => {
+      if (i === toolStackIdx) setCardFramePose(card, outY, outScale, outVeil, 6, 1, '0 22px 44px rgba(0, 0, 0, 0.48)');
+      else if (i === incomingIdx) setCardFramePose(card, inY, inScale, inVeil, 4, 1, '');
+      else clearCardInlinePose(card);
+    });
+  } else {
+    // 1:1 downward pull-in: incoming card (z:6) glides DOWN from above top rim ON TOP; front card (z:4) recedes cleanly backward!
+    const pull = Math.min(h + 8, dy * 1.02);
+    const prog = clamp01(pull / (h * 0.88));
+    const inY = Math.min(0, -(h + 8) + pull);
+    const inScale = 0.978 + 0.022 * prog;
+    const inVeil = 0.05 * (1 - prog);
+    const outY = 12 * prog;
+    const outScale = 1 - 0.048 * prog;
+    const outVeil = 0.34 * prog;
+
+    drag.lastPose = { dir: 'down', incomingIdx, velY: drag.velY, outY, outScale, outVeil, inY, inScale, inVeil };
+    cards.forEach((card, i) => {
+      if (i === incomingIdx) setCardFramePose(card, inY, inScale, inVeil, 6, 1, '0 24px 48px rgba(0, 0, 0, 0.52)');
+      else if (i === toolStackIdx) setCardFramePose(card, outY, outScale, outVeil, 4, 1, '');
+      else clearCardInlinePose(card);
+    });
+  }
 }
 
 function clearLiveStackDrag(stackEl, keepPoses) {
