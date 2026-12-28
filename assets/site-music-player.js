@@ -10,6 +10,17 @@
   if (window.__SITE_MUSIC_PLAYER_BOOTED) return;
   window.__SITE_MUSIC_PLAYER_BOOTED = true;
 
+  // Inside the Persistent App Shell iframe: NEVER mount a duplicate player/audio — bridge cleanly to the single top-level Shell player!
+  try {
+    if (window.self !== window.top && window.top && window.top.__SITE_SHELL) {
+      Object.defineProperty(window, 'SITE_EDGE_PLAYER', {
+        configurable: true,
+        get() { return window.top.SITE_EDGE_PLAYER || null; },
+      });
+      return;
+    }
+  } catch (e) {}
+
   const PROMPT_KEY = 'site_music_prompt_v1';
   const STATE_KEY = 'site_music_state_v1';
   const VOL_KEY = 'site_music_vol_v1';
@@ -32,8 +43,9 @@
   }
 
   const SITE_ROOT = detectSiteRoot();
-  const IS_HOME = !!document.getElementById('splitStage') && !!document.getElementById('bgPhotoStage');
-  const IS_MUSIC_PAGE = /\/music\/(?:index\.html)?$/i.test(window.location.pathname);
+  const IS_SHELL = Boolean(window.__SITE_SHELL);
+  const IS_HOME = IS_SHELL || (!!document.getElementById('splitStage') && !!document.getElementById('bgPhotoStage'));
+  const IS_MUSIC_PAGE = !IS_SHELL && /\/music\/(?:index\.html)?$/i.test(window.location.pathname);
 
   function loadScriptOnce(url) {
     return new Promise((resolve) => {
@@ -109,8 +121,14 @@
         justify-content: flex-end;
         pointer-events: none;
         font-family: var(--smp-font);
-        transition: opacity 260ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: opacity 260ms cubic-bezier(0.16, 1, 0.3, 1), bottom 340ms cubic-bezier(0.22, 1.12, 0.36, 1);
       }
+      .smp-root.is-subpage { bottom: 28px; }
+      .smp-root.is-modal-hidden {
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+      .smp-root.is-modal-hidden * { pointer-events: none !important; }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) .smp-root,
         :root:not([data-theme="light"]) .smp-prompt,
@@ -673,6 +691,7 @@
       }
       @media (max-width: 640px) {
         .smp-root { bottom: ${IS_HOME ? '84px' : '22px'}; }
+        .smp-root.is-subpage { bottom: 22px; }
         .smp-ear { height: 46px; padding: 0 9px 0 8px; gap: 6px; }
         .smp-ear-disc { width: 30px; height: 30px; }
         .smp-card {
@@ -774,7 +793,7 @@
               <span class="smp-badge" id="epSourceBadge">就绪</span>
             </div>
             <div class="smp-head-r">
-              ${IS_MUSIC_PAGE ? '' : `<a class="smp-icon-btn" id="epFullMusicLink" href="${escapeHtml(SITE_ROOT + 'music/')}" title="打开完整 My Favorite 音乐页" aria-label="打开完整 My Favorite 音乐页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>`}
+              <a class="smp-icon-btn" id="epFullMusicLink" href="${escapeHtml(SITE_ROOT + 'music/')}" ${IS_MUSIC_PAGE ? 'hidden ' : ''}title="打开完整 My Favorite 音乐页" aria-label="打开完整 My Favorite 音乐页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
               <button type="button" class="smp-icon-btn" id="epCollapseBtn" title="收起吸附至侧边 (Esc)" aria-label="收起吸附至侧边">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/><path d="M19 5v14"/></svg>
               </button>
@@ -1251,6 +1270,15 @@
     const listBtn = document.getElementById('epListBtn');
     const seekBar = document.getElementById('epSeekBar');
     const epCard = document.getElementById('epCard');
+    const fullMusicLink = document.getElementById('epFullMusicLink');
+    if (fullMusicLink && window.__SITE_SHELL && typeof window.__SITE_SHELL.navigate === 'function') {
+      fullMusicLink.addEventListener('click', (ev) => {
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+        ev.preventDefault();
+        setOpen(false);
+        window.__SITE_SHELL.navigate('./music/');
+      });
+    }
 
     if (earBtn) earBtn.onclick = () => {
       if (st.needsTapResume) {
@@ -1396,10 +1424,28 @@
       } catch (e) {}
     }
 
-    // Expose clean API for homepage showcase dimming & /music/ track clicking
+    // Expose clean API for Persistent App Shell, homepage showcase dimming, modals & /music/ integration
     window.SITE_EDGE_PLAYER = {
       isOpen: () => st.open,
       close: () => setOpen(false),
+      isPlaying: () => st.playing,
+      getCurrentTrack: () => st.tracks[st.index] || null,
+      setRouteContext: (ctx) => {
+        const isHome = Boolean(ctx && ctx.isHome);
+        const isMusic = Boolean(ctx && ctx.isMusicPage);
+        rootEl.classList.toggle('is-subpage', !isHome);
+        if (!isHome && st.inShowcaseDim) {
+          st.inShowcaseDim = false;
+          rootEl.classList.remove('is-showcase');
+        }
+        rootEl.classList.remove('is-modal-hidden');
+        if (fullMusicLink) fullMusicLink.hidden = isMusic;
+      },
+      setModalDim: (dim) => {
+        const hidden = Boolean(dim);
+        if (hidden && st.open) setOpen(false);
+        rootEl.classList.toggle('is-modal-hidden', hidden);
+      },
       setShowcaseDim: (dim) => {
         const nextDim = Boolean(dim);
         if (nextDim && !st.inShowcaseDim) {
