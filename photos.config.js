@@ -1,12 +1,12 @@
 /**
- * 我的摄影作品集 & 主页随机背景 / 渐进拉焦全屏观赏配置表（共 17 张，零二次压缩原文件直出）
+ * 我的摄影作品集 & 主页随机背景 / 渐进拉焦全屏观赏配置表（共 20 张，零二次压缩原文件直出）
  * 以后新增相机原图可直接运行 scripts/import-photos.ps1，默认原图无损直拷不压缩，并自动提取真实 EXIF。
  *
  * 字段说明：
  * - id:           唯一标识（用于 URL 深链 #photo=<id>）
  * - title:        照片标题
  * - subtitle:     简短说明或拍摄场景
- * - category:     分类标签（夜色 / 海滨 / 城市 / 随拍）
+ * - category:     分类标签（夜色 / 海滨 / 城市 / 随拍 / 山川）
  * - src:          无二次压缩图片路径（相对站点根目录；画廊与全屏观赏均直出此文件）
  * - w / h:        真实像素宽高
  * - asBackground: 是否参与主页随机背景与下滑渐进观赏轮播
@@ -238,5 +238,70 @@ window.SITE_PHOTOS = [
     bgPos: '44% 52%',
     glow: 'rgba(42, 106, 118, 0.42)',
     exif: {},
+  },
+  {
+    id: 'twilight-viaduct-skyline',
+    title: '暮色高架天际线',
+    subtitle: '暖橘残霞、城市剪影与亮起路灯的桥面',
+    category: '夜色',
+    src: 'assets/photos/twilight-viaduct-skyline.jpg',
+    w: 5718,
+    h: 2743,
+    asBackground: true,
+    bgPos: '54% 52%',
+    glow: 'rgba(156, 102, 54, 0.44)',
+    exif: {
+      camera: 'Sony ILCE-7M3',
+      lens: 'E 28-75mm F2.8',
+      focal: '34mm',
+      aperture: 'f/2.8',
+      shutter: '1/80s',
+      iso: '400',
+      date: '2024-10-04',
+    },
+  },
+  {
+    id: 'qingdao-misty-bay',
+    title: '雾锁浮山湾',
+    subtitle: '平流雾漫过海滨摩天楼群与蓝调夜海',
+    category: '夜色',
+    src: 'assets/photos/qingdao-misty-bay.jpg',
+    w: 5862,
+    h: 3297,
+    asBackground: true,
+    preferDarkInit: true,
+    bgPos: '46% 48%',
+    glow: 'rgba(26, 98, 148, 0.46)',
+    exif: {
+      camera: 'Sony ILCE-7M3',
+      lens: 'E 28-75mm F2.8',
+      focal: '28mm',
+      aperture: 'f/2.8',
+      shutter: '1/100s',
+      iso: '1600',
+      location: '青岛',
+      date: '2025-08-31',
+    },
+  },
+  {
+    id: 'misty-great-wall',
+    title: '云雾长城',
+    subtitle: '晨雾漫过翠岭与蜿蜒入云的古老城垣',
+    category: '山川',
+    src: 'assets/photos/misty-great-wall.jpg',
+    w: 4000,
+    h: 6000,
+    asBackground: true,
+    bgPos: '50% 56%',
+    glow: 'rgba(64, 92, 74, 0.42)',
+    exif: {
+      camera: 'Sony ILCE-7M3',
+      lens: 'E 28-75mm F2.8',
+      focal: '28mm',
+      aperture: 'f/5.6',
+      shutter: '1/320s',
+      iso: '200',
+      date: '2026-08-02',
+    },
   },
 ];
