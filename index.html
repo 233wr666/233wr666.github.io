@@ -65,21 +65,25 @@
     --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
     --cover-card-shadow: 0 8px 28px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.08);
     --cover-card-shadow-hover: 0 18px 46px rgba(15, 23, 42, 0.22), 0 4px 14px rgba(15, 23, 42, 0.10);
-    --fg: #18181b;
-    --fg-secondary: #3f3f46;
+    --fg: #111217;
+    --fg-secondary: #27272a;
     --fg-muted: #52525b;
     --primary: #1a73e8;
     --primary-fg: #ffffff;
     --primary-soft: rgba(26, 115, 232, 0.10);
-    --topbar-bg: rgba(255, 255, 255, 0.68);
+    --topbar-bg: rgba(255, 255, 255, 0.72);
     --ans-fg: #0f766e;
 
-    --photo-scrim:
-      linear-gradient(96deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.80) 48%, rgba(255, 255, 255, 0.62) 100%),
-      radial-gradient(90% 85% at 76% 42%, rgba(255, 255, 255, 0.18) 0%, rgba(248, 250, 252, 0.58) 100%);
-    --hud-bg: rgba(255, 255, 255, 0.72);
+    --photo-scrim: linear-gradient(
+      102deg,
+      rgba(255, 255, 255, 0.80) 0%,
+      rgba(255, 255, 255, 0.58) 38%,
+      rgba(255, 255, 255, 0.24) 68%,
+      rgba(255, 255, 255, 0.10) 100%
+    );
+    --hud-bg: rgba(255, 255, 255, 0.78);
     --hud-border: rgba(24, 24, 27, 0.12);
-    --hud-fg: #27272a;
+    --hud-fg: #18181b;
 
     --radius-xs: 9px;
     --radius-sm: 12px;
@@ -186,9 +190,9 @@
     position: absolute;
     inset: 0;
     display: flex;
-    width: 300vw;
+    width: 300%;
     height: 100%;
-    transform: translate3d(-100vw, 0, 0);
+    transform: translate3d(-33.333333%, 0, 0);
     will-change: transform;
   }
   .cinema-track.is-sliding {
@@ -197,28 +201,49 @@
 
   .cinema-slide {
     position: relative;
-    width: 100vw;
+    width: 33.333333%;
     height: 100%;
-    flex: 0 0 100vw;
+    flex: 0 0 33.333333%;
     overflow: hidden;
-    background: #050609;
+    background: #06070c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     user-select: none;
   }
-  .cinema-slide img {
+  /* Soft ambient photo glow revealed cleanly behind letterbox margins as photo pulls back to full uncropped frame */
+  .slide-ambient {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    filter: blur(44px) saturate(1.22) brightness(0.38);
+    transform: scale3d(1.16, 1.16, 1);
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .slide-photo {
+    position: relative;
+    z-index: 2;
+    width: var(--sp-w, 100vw);
+    height: var(--sp-h, 100vh);
+    max-width: none;
+    max-height: none;
+    flex-shrink: 0;
+    object-fit: fill;
     display: block;
-    /* Continuously driven by scroll progress p in [0, 1] -> zero snap, pure optical focus rack */
+    border-radius: var(--sc-frame-r, 0px);
+    box-shadow: 0 24px 76px rgba(0, 0, 0, var(--sc-frame-sh, 0));
+    /* Continuously morphed from full-bleed cover (p=0) -> 100% uncropped complete frame (p=1) */
+    transform: translate3d(var(--sp-x, 0px), var(--sp-y, 0px), 0) scale3d(var(--sp-s, 1), var(--sp-s, 1), 1);
     filter: var(--sc-img-filter, blur(8px) saturate(1.06));
-    transform: scale3d(var(--sc-img-scale, 1.055), var(--sc-img-scale, 1.055), 1);
     will-change: filter, transform;
     -webkit-user-drag: none;
   }
-
-  html[data-showcase="true"][data-fit="contain"] .cinema-slide img {
-    object-fit: contain;
-    padding: 72px 72px 118px;
+  html[data-fit-anim="true"] .slide-photo {
+    transition: transform 420ms var(--ease-decel), border-radius 320ms var(--ease-decel), box-shadow 320ms var(--ease-decel);
   }
 
   /* Optical Scrim above photos (dissolves smoothly with scroll progress) */
@@ -662,6 +687,21 @@
   [data-theme="dark"] .shelf-count {
     text-shadow: 0 2px 18px rgba(0, 0, 0, 0.52);
   }
+  [data-theme="light"] .intro-name,
+  [data-theme="light"] .intro-edu,
+  [data-theme="light"] .intro-bio {
+    text-shadow: 0 1px 18px rgba(255, 255, 255, 0.85), 0 0 32px rgba(255, 255, 255, 0.58);
+  }
+  [data-theme="light"] .shelf-title,
+  [data-theme="light"] .shelf-count {
+    padding: 2.5px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(24, 24, 27, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #18181b;
+  }
 
   .intro-edu {
     margin: 0 0 20px 0;
@@ -982,7 +1022,6 @@
     .sc-dot.active { width: 16px; }
     .sc-arrow { width: 40px; height: 40px; }
     .sc-arrow .ico { width: 18px; height: 18px; }
-    html[data-showcase="true"][data-fit="contain"] .cinema-slide img { padding: 62px 14px 132px; }
     .tool-card.has-cover .tool-cover-scrim {
       background:
         linear-gradient(96deg, rgba(var(--ct-scrim), 0.92) 0%, rgba(var(--ct-scrim), 0.78) 54%, rgba(var(--ct-scrim), 0.30) 86%, rgba(var(--ct-scrim), 0.12) 100%),
@@ -995,12 +1034,12 @@
 </style>
 </head>
 <body>
-  <!-- Unified 3-Slot Seamless Infinite Photo Stage (Serves BOTH blurred background & crisp fullscreen carousel) -->
+  <!-- Unified 3-Slot Seamless Infinite Photo Stage (Serves BOTH full-bleed background & complete uncropped showcase) -->
   <div class="bg-photo-stage" id="bgPhotoStage" aria-hidden="true">
     <div class="cinema-track" id="cinemaTrack">
-      <div class="cinema-slide"><img alt="" decoding="async" /></div>
-      <div class="cinema-slide"><img alt="" decoding="async" /></div>
-      <div class="cinema-slide"><img alt="" decoding="async" /></div>
+      <div class="cinema-slide"><img class="slide-ambient" alt="" decoding="async" aria-hidden="true" /><img class="slide-photo" alt="" decoding="async" /></div>
+      <div class="cinema-slide"><img class="slide-ambient" alt="" decoding="async" aria-hidden="true" /><img class="slide-photo" alt="" decoding="async" /></div>
+      <div class="cinema-slide"><img class="slide-ambient" alt="" decoding="async" aria-hidden="true" /><img class="slide-photo" alt="" decoding="async" /></div>
     </div>
     <div class="bg-photo-scrim"></div>
     <div class="showcase-vignette"></div>
@@ -1015,9 +1054,9 @@
       </button>
 
       <div class="sc-top-r">
-        <button type="button" class="sc-pill" id="scFitBtn" onclick="toggleShowcaseFit()" title="切换铺满全屏 / 完整构图">
+        <button type="button" class="sc-pill" id="scFitBtn" onclick="toggleShowcaseFit()" title="切换完整展示 / 铺满全屏">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-          <span id="scFitLbl">完整构图</span>
+          <span id="scFitLbl">铺满全屏</span>
         </button>
         <a class="sc-pill" id="scGalleryLink" href="./photos/" title="进入我的摄影作品集">
           <span>作品集</span>
@@ -1203,6 +1242,8 @@ let homeScrollRoom = 0;
 let runwayHeight = 760;
 let scrollRafId = 0;
 let scrollAnimId = 0;
+let showcaseFillMode = false;
+let fitAnimTimer = null;
 
 function escapeHtml(s) {
   return String(s == null ? '' : s)
@@ -1249,6 +1290,7 @@ function applyTheme(immediateGlider) {
     btn.setAttribute('aria-checked', active ? 'true' : 'false');
   });
   syncGlider(document.getElementById('themeSeg'), immediateGlider);
+  if (photoPool.length) applyScrollProgress();
 }
 
 function runEyeComfortThemeTransition(prevTheme, nextTheme, applyFn) {
@@ -1318,13 +1360,86 @@ function wrapIdx(i) {
   return n ? ((i % n) + n) % n : 0;
 }
 
+function parseFocalPos(posStr) {
+  const parts = String(posStr || '50% 50%').trim().split(/\s+/);
+  const parseAxis = (tok, fallback) => {
+    if (!tok) return fallback;
+    if (tok === 'left' || tok === 'top') return 0;
+    if (tok === 'right' || tok === 'bottom') return 1;
+    if (tok === 'center') return 0.5;
+    const n = parseFloat(tok);
+    return isNaN(n) ? fallback : clamp01(n / 100);
+  };
+  return { fx: parseAxis(parts[0], 0.5), fy: parseAxis(parts[1], 0.5) };
+}
+
+function applySlideGeometry(slideEl, photo, p, fillMode) {
+  if (!slideEl || !photo) return;
+  const img = slideEl.querySelector('.slide-photo');
+  if (!img) return;
+
+  const vw = document.documentElement.clientWidth || window.innerWidth || 1280;
+  const vh = window.innerHeight || 720;
+  const w = photo.w || img.naturalWidth || 1920;
+  const h = photo.h || img.naturalHeight || 1080;
+  const { fx, fy } = parseFocalPos(photo.bgPos);
+
+  const isMobile = vw <= 640;
+  const padX = isMobile ? 12 : Math.max(28, Math.min(72, Math.round(vw * 0.04)));
+  const padTop = isMobile ? 64 : 68;
+  const padBottom = isMobile ? 148 : 112;
+  const safeW = Math.max(120, vw - padX * 2);
+  const safeH = Math.max(120, vh - padTop - padBottom);
+  const dy1 = (padTop - padBottom) / 2;
+
+  // Exact 100% uncropped complete-frame box (W1 x H1) at p = 1
+  const kContain = Math.min(safeW / w, safeH / h);
+  const w1 = w * kContain;
+  const h1 = h * kContain;
+
+  // Exact full-bleed cover ratio relative to (W1 x H1) at p = 0
+  const kCover = Math.max(vw / w, vh / h);
+  const sFill = kCover / kContain;
+  const sCoverHome = sFill * 1.055; // subtle overscan so 8px blur never leaks borders
+
+  let s, dx, dy;
+  if (fillMode && p >= 0.72) {
+    s = sFill;
+    const curW = w1 * s;
+    const curH = h1 * s;
+    dx = (0.5 - fx) * Math.max(0, curW - vw);
+    dy = (0.5 - fy) * Math.max(0, curH - vh);
+  } else {
+    const t = smoothstep(0, 1, p);
+    // Constant-velocity geometric zoom from full-bleed cover (p=0) -> 100% complete frame (p=1)
+    s = Math.pow(sCoverHome, 1 - t);
+    const curW = w1 * s;
+    const curH = h1 * s;
+    dx = (0.5 - fx) * Math.max(0, curW - vw);
+    dy = (0.5 - fy) * Math.max(0, curH - vh) * (1 - t) + dy1 * t;
+  }
+
+  img.style.setProperty('--sp-w', w1.toFixed(2) + 'px');
+  img.style.setProperty('--sp-h', h1.toFixed(2) + 'px');
+  img.style.setProperty('--sp-s', s.toFixed(4));
+  img.style.setProperty('--sp-x', dx.toFixed(2) + 'px');
+  img.style.setProperty('--sp-y', dy.toFixed(2) + 'px');
+}
+
 function setSlidePhoto(slideEl, photo) {
   if (!slideEl || !photo) return;
-  const img = slideEl.querySelector('img');
-  if (!img) return;
-  if (img.getAttribute('src') !== photo.src) img.src = photo.src;
-  img.alt = photo.title || '';
-  img.style.objectPosition = photo.bgPos || '50% 50%';
+  slideEl._photo = photo;
+  const img = slideEl.querySelector('.slide-photo');
+  const amb = slideEl.querySelector('.slide-ambient');
+  if (amb) {
+    if (amb.getAttribute('src') !== photo.src) amb.src = photo.src;
+    amb.style.objectPosition = photo.bgPos || '50% 50%';
+  }
+  if (img) {
+    if (img.getAttribute('src') !== photo.src) img.src = photo.src;
+    img.alt = photo.title || '';
+  }
+  applySlideGeometry(slideEl, photo, scrollProgress, showcaseFillMode);
 }
 
 function syncThreeSlots() {
@@ -1449,9 +1564,15 @@ function initPhotoStage() {
   if (startIdx < 0) {
     let avoidId = '';
     try { avoidId = sessionStorage.getItem(LAST_BG_KEY) || ''; } catch (e) {}
-    const candidates = photoPool.length > 1
-      ? photoPool.map((p, i) => ({ p, i })).filter((x) => x.p.id !== avoidId)
-      : [{ p: photoPool[0], i: 0 }];
+    let candidates = photoPool.map((p, i) => ({ p, i }));
+    if (siteState.resolvedTheme === 'light') {
+      const brightFriendly = candidates.filter((x) => !x.p.preferDarkInit);
+      if (brightFriendly.length) candidates = brightFriendly;
+    }
+    if (candidates.length > 1 && avoidId) {
+      const nonRepeat = candidates.filter((x) => x.p.id !== avoidId);
+      if (nonRepeat.length) candidates = nonRepeat;
+    }
     startIdx = candidates[Math.floor(Math.random() * candidates.length)].i;
   }
 
@@ -1459,7 +1580,7 @@ function initPhotoStage() {
   syncThreeSlots();
 
   const stage = document.getElementById('bgPhotoStage');
-  const centerImg = document.querySelector('#cinemaTrack .cinema-slide:nth-child(2) img');
+  const centerImg = document.querySelector('#cinemaTrack .cinema-slide:nth-child(2) .slide-photo');
   const revealStage = () => { if (stage) stage.classList.add('ready'); };
   if (centerImg && centerImg.complete && centerImg.naturalWidth > 0) {
     requestAnimationFrame(revealStage);
@@ -1506,7 +1627,7 @@ function runTrackSlide(dir, targetIdx, restageAllNeighbors) {
       track.insertBefore(track.lastElementChild, track.firstElementChild);
     }
 
-    track.style.transform = 'translate3d(-100vw, 0, 0)';
+    track.style.transform = 'translate3d(-33.333333%, 0, 0)';
     track.offsetWidth; // commit instant reset while off-screen slides are recycled
 
     if (restageAllNeighbors) {
@@ -1533,7 +1654,7 @@ function runTrackSlide(dir, targetIdx, restageAllNeighbors) {
   };
   track.addEventListener('transitionend', activeSlideEndHandler);
   track.classList.add('is-sliding');
-  track.style.transform = dir > 0 ? 'translate3d(-200vw, 0, 0)' : 'translate3d(0vw, 0, 0)';
+  track.style.transform = dir > 0 ? 'translate3d(-66.666667%, 0, 0)' : 'translate3d(0%, 0, 0)';
   slideDoneTimer = setTimeout(finish, 720);
 }
 
@@ -1596,25 +1717,54 @@ function applyScrollProgress() {
   // 1. Continuous optical lens focus rack across full [0, 1]
   const focusT = Math.pow(p, 0.92);
   const blurPx = (1 - focusT) * 8;
-  const sat = 1 + (1 - focusT) * 0.06;
-  const imgScale = reduced ? 1 : (1 + (1 - focusT) * 0.055);
-  const filterVal = p >= 0.992 ? 'none' : ('blur(' + blurPx.toFixed(2) + 'px) saturate(' + sat.toFixed(3) + ')');
+  const isLight = siteState.resolvedTheme === 'light';
+  let filterVal = 'none';
+  if (p < 0.992) {
+    if (isLight) {
+      const bright = 1 + (1 - focusT) * 0.12;
+      const sat = 1 + (1 - focusT) * 0.16;
+      filterVal = 'blur(' + blurPx.toFixed(2) + 'px) brightness(' + bright.toFixed(3) + ') saturate(' + sat.toFixed(3) + ')';
+    } else {
+      const sat = 1 + (1 - focusT) * 0.06;
+      filterVal = 'blur(' + blurPx.toFixed(2) + 'px) saturate(' + sat.toFixed(3) + ')';
+    }
+  }
 
-  // 2. Scrim dissolution & showcase cinema vignette
-  const scrimOp = 1 - smoothstep(0.02, 0.86, p);
+  // 2. Auto-clear manual fill toggle when scrolling back toward homepage
+  if (p < 0.62 && showcaseFillMode) {
+    showcaseFillMode = false;
+    const fitBtn = document.getElementById('scFitBtn');
+    const fitLbl = document.getElementById('scFitLbl');
+    if (fitBtn) fitBtn.classList.remove('active');
+    if (fitLbl) fitLbl.textContent = '铺满全屏';
+  }
+
+  // 3. Per-slide continuous geometry morph: full-bleed cover (p=0) <-> 100% uncropped complete frame (p=1)
+  const track = document.getElementById('cinemaTrack');
+  if (track) {
+    for (let i = 0; i < track.children.length; i++) {
+      const slide = track.children[i];
+      if (slide && slide._photo) applySlideGeometry(slide, slide._photo, p, showcaseFillMode);
+    }
+  }
+  const frameT = (showcaseFillMode && p >= 0.72) ? 0 : smoothstep(0.45, 0.96, p);
+
+  // 4. Scrim dissolution & showcase cinema vignette
+  const scrimOp = 1 - smoothstep(0.02, 0.84, p);
   const vigOp = smoothstep(0.45, 1.0, p);
 
-  // 3. Homepage foreground progressive fade & lift
+  // 5. Homepage foreground progressive fade & lift
   const homeFade = smoothstep(0.0, 0.66, p);
   const topFade = smoothstep(0.0, 0.52, p);
   const hudFade = smoothstep(0.0, 0.34, p);
 
-  // 4. Fullscreen Showcase UI progressive emergence
+  // 6. Fullscreen Showcase UI progressive emergence
   const uiIn = smoothstep(0.60, 1.0, p);
   const arrowIn = smoothstep(0.70, 1.0, p);
 
   root.style.setProperty('--sc-img-filter', filterVal);
-  root.style.setProperty('--sc-img-scale', imgScale.toFixed(4));
+  root.style.setProperty('--sc-frame-r', (frameT * 10).toFixed(1) + 'px');
+  root.style.setProperty('--sc-frame-sh', (frameT * 0.62).toFixed(3));
   root.style.setProperty('--sc-scrim-op', scrimOp.toFixed(3));
   root.style.setProperty('--sc-vig-op', vigOp.toFixed(3));
   root.style.setProperty('--sc-home-op', (1 - homeFade).toFixed(3));
@@ -1628,7 +1778,7 @@ function applyScrollProgress() {
   root.style.setProperty('--sc-ui-y', reduced ? '0px' : (((1 - uiIn) * 16).toFixed(1) + 'px'));
   root.style.setProperty('--sc-arrow-op', arrowIn.toFixed(3));
 
-  // 5. Crisp non-overlapping hit-test boundaries
+  // 7. Crisp non-overlapping hit-test boundaries
   const homeInert = p > 0.38;
   const homeHidden = p >= 0.72;
   const showcaseVis = p > 0.60;
@@ -1651,15 +1801,6 @@ function applyScrollProgress() {
       const el = document.getElementById(id);
       if (el) el.setAttribute('aria-hidden', showcaseActive ? 'false' : 'true');
     });
-  }
-
-  // Auto-restore full-bleed cover when scrolling back toward homepage
-  if (p < 0.62 && root.getAttribute('data-fit') === 'contain') {
-    root.removeAttribute('data-fit');
-    const fitBtn = document.getElementById('scFitBtn');
-    const fitLbl = document.getElementById('scFitLbl');
-    if (fitBtn) fitBtn.classList.remove('active');
-    if (fitLbl) fitLbl.textContent = '完整构图';
   }
 }
 
@@ -1713,19 +1854,21 @@ function exitShowcase() {
 }
 
 function toggleShowcaseFit() {
-  const isContain = document.documentElement.getAttribute('data-fit') === 'contain';
+  showcaseFillMode = !showcaseFillMode;
   const btn = document.getElementById('scFitBtn');
   const lbl = document.getElementById('scFitLbl');
-  if (isContain) {
-    document.documentElement.removeAttribute('data-fit');
-    if (btn) btn.classList.remove('active');
-    if (lbl) lbl.textContent = '完整构图';
-  } else {
-    document.documentElement.setAttribute('data-fit', 'contain');
-    if (btn) btn.classList.add('active');
-    if (lbl) lbl.textContent = '铺满全屏';
-    if (scrollProgress < 0.98) enterShowcase();
-  }
+  if (btn) btn.classList.toggle('active', showcaseFillMode);
+  if (lbl) lbl.textContent = showcaseFillMode ? '完整展示' : '铺满全屏';
+
+  document.documentElement.setAttribute('data-fit-anim', 'true');
+  if (fitAnimTimer) clearTimeout(fitAnimTimer);
+  applyScrollProgress();
+  fitAnimTimer = setTimeout(() => {
+    document.documentElement.removeAttribute('data-fit-anim');
+    fitAnimTimer = null;
+  }, 520);
+
+  if (scrollProgress < 0.98) enterShowcase();
 }
 
 window.addEventListener('scroll', scheduleScrollSync, { passive: true });
@@ -1773,7 +1916,7 @@ window.addEventListener('touchmove', (e) => {
     const track = document.getElementById('cinemaTrack');
     if (track) {
       track.classList.remove('is-sliding');
-      track.style.transform = 'translate3d(calc(-100vw + ' + dx + 'px), 0, 0)';
+      track.style.transform = 'translate3d(calc(-33.333333% + ' + dx + 'px), 0, 0)';
     }
   }
 }, { passive: true });
@@ -1787,7 +1930,7 @@ window.addEventListener('touchend', (e) => {
     const track = document.getElementById('cinemaTrack');
     if (track) {
       track.classList.add('is-sliding');
-      track.style.transform = 'translate3d(-100vw, 0, 0)';
+      track.style.transform = 'translate3d(-33.333333%, 0, 0)';
       setTimeout(() => track.classList.remove('is-sliding'), 580);
     }
   }
