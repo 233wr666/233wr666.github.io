@@ -1,0 +1,10 @@
+{
+  "name": "233wr-music-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hardened zero-dependency whitelist NetEase Music proxy for 233wr personal site (Cloudflare Workers / Vercel Edge).",
+  "scripts": {
+    "dev": "node ./local-dev.mjs"
+  }
+}

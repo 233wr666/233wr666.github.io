@@ -1860,6 +1860,558 @@
   .bg-hud-btn:hover { opacity: 1; background: var(--surface-hover); }
   .bg-hud-btn .ico { width: 13.5px; height: 13.5px; }
 
+  /* ==================== EDGE-DOCK VINYL MINI PLAYER & AUTOPLAY PROMPT ==================== */
+  .edge-player {
+    position: fixed;
+    right: 0;
+    bottom: 74px;
+    z-index: 44;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    pointer-events: none;
+    transition: opacity 280ms var(--ease-decel), transform 420ms var(--spring-snappy);
+  }
+  .edge-player.is-showcase:not(.is-open) {
+    opacity: 0.44;
+  }
+  .edge-player.is-showcase:not(.is-open):hover {
+    opacity: 0.96;
+  }
+  .ep-ear {
+    pointer-events: auto;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 50px;
+    padding: 0 11px 0 9px;
+    border-radius: 25px 0 0 25px;
+    border: 1px solid var(--hud-border);
+    border-right: none;
+    background: var(--hud-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: var(--fg);
+    box-shadow: -6px 8px 26px rgba(0, 0, 0, 0.18);
+    transform: translate3d(0, 0, 0);
+    transition: transform 380ms var(--spring-snappy), border-color 200ms var(--ease-emphasized), box-shadow 220ms var(--ease-emphasized), opacity 200ms var(--ease-decel);
+  }
+  .ep-ear:hover {
+    transform: translate3d(-4px, 0, 0);
+    border-color: rgba(244, 63, 94, 0.45);
+    box-shadow: -8px 10px 30px rgba(244, 63, 94, 0.22);
+  }
+  .edge-player.is-open .ep-ear {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(24px, 0, 0);
+  }
+  .ep-ear-disc {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    padding: 3px;
+    background:
+      radial-gradient(circle at 50% 50%, #1c1d26 0 22%, #0a0a0f 23% 100%);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 4px 12px rgba(0, 0, 0, 0.34);
+    flex-shrink: 0;
+    animation: epSpin 11s linear infinite;
+    animation-play-state: paused;
+  }
+  .edge-player.is-playing .ep-ear-disc,
+  .edge-player.is-playing .ep-cover-disc {
+    animation-play-state: running;
+  }
+  .ep-ear-disc img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+  }
+  .ep-ear-disc::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #f43f5e;
+    box-shadow: 0 0 0 2px rgba(10, 10, 15, 0.85);
+  }
+  @keyframes epSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .ep-eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+  }
+  .ep-eq i {
+    display: block;
+    width: 2.5px;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #fb7185, #f43f5e);
+    transition: height 180ms ease;
+  }
+  .ep-eq i:nth-child(2) { height: 7px; }
+  .ep-eq i:nth-child(3) { height: 5px; }
+  .edge-player.is-playing .ep-eq i:nth-child(1) { animation: epEq 0.78s ease-in-out infinite alternate; }
+  .edge-player.is-playing .ep-eq i:nth-child(2) { animation: epEq 0.62s ease-in-out 0.18s infinite alternate; }
+  .edge-player.is-playing .ep-eq i:nth-child(3) { animation: epEq 0.86s ease-in-out 0.32s infinite alternate; }
+  @keyframes epEq {
+    0% { height: 3px; }
+    100% { height: 12px; }
+  }
+
+  .ep-card {
+    position: absolute;
+    right: 16px;
+    bottom: 0;
+    width: 324px;
+    border-radius: 22px;
+    border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(22px) saturate(1.2);
+    -webkit-backdrop-filter: blur(22px) saturate(1.2);
+    color: var(--fg);
+    box-shadow: 0 20px 52px rgba(15, 23, 42, 0.18);
+    padding: 14px 15px 14px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(38px, 6px, 0) scale(0.95);
+    transform-origin: right bottom;
+    transition: transform 420ms var(--spring-snappy), opacity 220ms var(--ease-decel);
+    isolation: isolate;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .ep-card {
+      background: rgba(18, 19, 27, 0.86);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
+    }
+  }
+  [data-theme="dark"] .ep-card {
+    background: rgba(18, 19, 27, 0.86);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
+  }
+  .edge-player.is-open .ep-card {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .ep-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 11px;
+  }
+  .ep-head-l {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .ep-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f43f5e;
+    box-shadow: 0 0 8px rgba(244, 63, 94, 0.72);
+    flex-shrink: 0;
+  }
+  .ep-brand {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--fg-secondary);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .ep-source-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: var(--radius-pill);
+    background: rgba(244, 63, 94, 0.12);
+    border: 1px solid rgba(244, 63, 94, 0.28);
+    color: #e11d48;
+    white-space: nowrap;
+  }
+  [data-theme="dark"] .ep-source-badge {
+    background: rgba(244, 63, 94, 0.18);
+    border-color: rgba(253, 164, 175, 0.34);
+    color: #fda4af;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .ep-source-badge {
+      background: rgba(244, 63, 94, 0.18);
+      border-color: rgba(253, 164, 175, 0.34);
+      color: #fda4af;
+    }
+  }
+  .ep-head-r {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .ep-icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--fg-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 0;
+    transition: background-color 160ms var(--ease-emphasized), color 160ms var(--ease-emphasized), border-color 160ms var(--ease-emphasized), transform 280ms var(--spring-snappy);
+  }
+  .ep-icon-btn:hover {
+    background: var(--surface-hover);
+    color: var(--fg);
+  }
+  .ep-icon-btn.is-active {
+    color: #f43f5e;
+    background: rgba(244, 63, 94, 0.12);
+  }
+  .ep-icon-btn .ico { width: 14px; height: 14px; }
+
+  .ep-now {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .ep-cover-wrap {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+  }
+  .ep-cover-disc {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    padding: 5px;
+    background:
+      repeating-radial-gradient(circle at 50% 50%, #1c1d25 0 2px, #0a0b10 2px 4px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    animation: epSpin 14s linear infinite;
+    animation-play-state: paused;
+  }
+  .ep-cover-disc img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+  }
+  .ep-cover-wrap::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fb7185, #e11d48);
+    box-shadow: 0 0 0 2.5px rgba(10, 11, 16, 0.9);
+    pointer-events: none;
+  }
+  .ep-meta {
+    min-width: 0;
+    flex: 1;
+  }
+  .ep-title {
+    margin: 0 0 2px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: -0.012em;
+  }
+  .ep-artist {
+    margin: 0;
+    font-size: 12px;
+    color: var(--fg-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ep-progress {
+    margin-bottom: 10px;
+  }
+  .ep-bar {
+    position: relative;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    touch-action: none;
+  }
+  .ep-bar-track {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(128, 134, 152, 0.24);
+    overflow: hidden;
+  }
+  .ep-bar-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #f43f5e, #fb7185);
+    box-shadow: 0 0 10px rgba(244, 63, 94, 0.45);
+  }
+  .ep-times {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--fg-muted);
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+  }
+
+  .ep-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .ep-ctrl-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .ep-play-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #f43f5e, #e11d48);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(244, 63, 94, 0.36);
+    transition: transform 280ms var(--spring-snappy), box-shadow 200ms var(--ease-emphasized), filter 160ms ease;
+  }
+  .ep-play-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 22px rgba(244, 63, 94, 0.48);
+  }
+  .ep-play-btn:active { transform: scale(0.94); }
+  .ep-play-btn .ico { width: 16px; height: 16px; }
+  .ep-play-btn.is-loading .ico { animation: slideSpin 720ms linear infinite; }
+
+  .ep-vol-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .ep-vol {
+    width: 54px;
+    accent-color: #f43f5e;
+    cursor: pointer;
+    height: 4px;
+  }
+
+  .ep-playlist {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    max-height: 196px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .ep-playlist[hidden] { display: none !important; }
+  .ep-row {
+    width: 100%;
+    border: none;
+    background: transparent;
+    border-radius: 11px;
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-align: left;
+    color: var(--fg);
+    transition: background-color 150ms ease;
+  }
+  .ep-row:hover { background: var(--surface-hover); }
+  .ep-row.active {
+    background: rgba(244, 63, 94, 0.12);
+    color: #e11d48;
+  }
+  [data-theme="dark"] .ep-row.active { color: #fda4af; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .ep-row.active { color: #fda4af; }
+  }
+  .ep-row-idx {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--fg-muted);
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .ep-row.active .ep-row-idx { color: #f43f5e; font-weight: 700; }
+  .ep-row-cover {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: rgba(128, 134, 152, 0.18);
+  }
+  .ep-row-info {
+    min-width: 0;
+    flex: 1;
+  }
+  .ep-row-name {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.25;
+  }
+  .ep-row-art {
+    display: block;
+    font-size: 11px;
+    color: var(--fg-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ep-row-dur {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--fg-muted);
+    flex-shrink: 0;
+  }
+
+  /* First-Visit Gentle Autoplay Confirmation Card (bottom-left on desktop -> zero overlap with center cue & right HUD!) */
+  .music-prompt {
+    position: fixed;
+    left: var(--stage-px);
+    bottom: 20px;
+    z-index: 48;
+    max-width: 368px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 11px 9px 10px;
+    border-radius: 18px;
+    border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    color: var(--fg);
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+    transition: transform 420ms var(--spring-snappy), opacity 240ms var(--ease-decel);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .music-prompt {
+      background: rgba(18, 19, 27, 0.86);
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.54);
+    }
+  }
+  [data-theme="dark"] .music-prompt {
+    background: rgba(18, 19, 27, 0.86);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.54);
+  }
+  .music-prompt.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  .mp-cover {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+  }
+  .mp-text {
+    min-width: 0;
+    flex: 1;
+  }
+  .mp-q {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--fg);
+    line-height: 1.3;
+  }
+  .mp-sub {
+    margin: 1px 0 0;
+    font-size: 11px;
+    color: var(--fg-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mp-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .mp-btn {
+    height: 30px;
+    padding: 0 11px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--fg-secondary);
+    white-space: nowrap;
+    transition: background-color 160ms ease, color 160ms ease, transform 260ms var(--spring-snappy);
+  }
+  .mp-btn:hover { background: var(--surface-hover); color: var(--fg); }
+  .mp-btn-ok {
+    border-color: transparent;
+    background: linear-gradient(135deg, #f43f5e, #e11d48);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(244, 63, 94, 0.34);
+  }
+  .mp-btn-ok:hover {
+    background: linear-gradient(135deg, #fb7185, #f43f5e);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
   /* ==================== TOAST ==================== */
   .ag-toast {
     position: fixed;
@@ -1925,6 +2477,9 @@
     .scroll-cue,
     .cue-shell,
     .bg-hud,
+    .ep-ear,
+    .ep-card,
+    .music-prompt,
     .sc-pill,
     .sc-arrow,
     .sc-exif-chip,
@@ -1938,10 +2493,16 @@
     [data-theme="dark"] .topbar { background: rgba(8, 9, 14, 0.86); }
     .contact-item,
     .cue-shell,
-    .bg-hud { background: rgba(255, 255, 255, 0.88); }
+    .bg-hud,
+    .ep-ear { background: rgba(255, 255, 255, 0.90); }
     [data-theme="dark"] .contact-item,
     [data-theme="dark"] .cue-shell,
-    [data-theme="dark"] .bg-hud { background: rgba(18, 19, 25, 0.84); }
+    [data-theme="dark"] .bg-hud,
+    [data-theme="dark"] .ep-ear { background: rgba(18, 19, 25, 0.88); }
+    .ep-card,
+    .music-prompt { background: #ffffff; }
+    [data-theme="dark"] .ep-card,
+    [data-theme="dark"] .music-prompt { background: #14151e; }
     .tools-overview-btn { background: rgba(255, 255, 255, 0.92); }
     [data-theme="dark"] .tools-overview-btn { background: rgba(20, 21, 28, 0.90); }
     #toolsOverview,
@@ -1984,6 +2545,22 @@
     }
     .focus-runway {
       height: clamp(760px, 125svh, 1080px);
+    }
+    .edge-player { bottom: 84px; }
+    .ep-ear { height: 46px; padding: 0 9px 0 8px; gap: 6px; }
+    .ep-ear-disc { width: 30px; height: 30px; }
+    .ep-card {
+      right: 12px;
+      width: min(320px, calc(100vw - 24px));
+      padding: 13px 14px;
+    }
+    .ep-vol { display: none; }
+    .music-prompt {
+      left: 12px;
+      right: 12px;
+      bottom: 14px;
+      max-width: none;
+      z-index: 54;
     }
     .avatar-circle { width: 100px; height: 100px; margin-bottom: 20px; }
     .intro-name { font-size: 40px; }
@@ -2045,7 +2622,10 @@
   @media (prefers-reduced-motion: reduce) {
     .scroll-cue .cue-arrow { animation: none; }
     .tools-stack-shell .tool-card[data-stack-pos="0"] .tmh-vinyl,
-    .tools-stack-shell .tool-card[data-stack-pos="0"] .tm-eq i { animation: none; }
+    .tools-stack-shell .tool-card[data-stack-pos="0"] .tm-eq i,
+    .ep-ear-disc,
+    .ep-cover-disc,
+    .ep-eq i { animation: none !important; }
   }
 </style>
 </head>
@@ -2276,10 +2856,105 @@
     </div>
   </div>
 
+  <!-- Right-Edge Magnetic Mini Vinyl Player (Plan C Proxy + Seamless Fallback) -->
+  <aside class="edge-player" id="edgePlayer" aria-label="侧边音乐播放器" hidden>
+    <button type="button" class="ep-ear" id="epEarBtn" aria-expanded="false" aria-controls="epCard" title="展开我喜欢的音乐随身听">
+      <span class="ep-ear-disc"><img id="epEarCover" alt="" /></span>
+      <span class="ep-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+
+    <div class="ep-card" id="epCard" role="region" aria-label="随身听控制面板">
+      <div class="ep-head">
+        <div class="ep-head-l">
+          <span class="ep-dot" aria-hidden="true"></span>
+          <span class="ep-brand">My Favorite</span>
+          <span class="ep-source-badge" id="epSourceBadge">就绪</span>
+        </div>
+        <div class="ep-head-r">
+          <a class="ep-icon-btn" href="./music/" title="打开完整 My Favorite 音乐页" aria-label="打开完整 My Favorite 音乐页">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <button type="button" class="ep-icon-btn" id="epCollapseBtn" title="收起吸附至侧边 (Esc)" aria-label="收起吸附至侧边">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/><path d="M19 5v14"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="ep-now">
+        <div class="ep-cover-wrap">
+          <div class="ep-cover-disc"><img id="epCoverImg" alt="" /></div>
+        </div>
+        <div class="ep-meta">
+          <p class="ep-title" id="epTitle">加载曲目中…</p>
+          <p class="ep-artist" id="epArtist"></p>
+        </div>
+      </div>
+
+      <div class="ep-progress">
+        <div class="ep-bar" id="epSeekBar" role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+          <div class="ep-bar-track"><div class="ep-bar-fill" id="epBarFill"></div></div>
+        </div>
+        <div class="ep-times">
+          <span id="epCurTime">0:00</span>
+          <span id="epDurTime">0:00</span>
+        </div>
+      </div>
+
+      <div class="ep-controls">
+        <div class="ep-ctrl-group">
+          <button type="button" class="ep-icon-btn" id="epModeBtn" title="循环模式：顺序播放" aria-label="切换循环模式">
+            <svg class="ico" id="epModeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </button>
+        </div>
+
+        <div class="ep-ctrl-group">
+          <button type="button" class="ep-icon-btn" id="epPrevBtn" title="上一首" aria-label="上一首">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+          </button>
+          <button type="button" class="ep-play-btn" id="epPlayBtn" title="播放 / 暂停" aria-label="播放或暂停">
+            <svg class="ico" id="epPlayIco" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+          </button>
+          <button type="button" class="ep-icon-btn" id="epNextBtn" title="下一首" aria-label="下一首">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+          </button>
+        </div>
+
+        <div class="ep-ctrl-group">
+          <div class="ep-vol-wrap">
+            <button type="button" class="ep-icon-btn" id="epMuteBtn" title="静音切换" aria-label="静音切换">
+              <svg class="ico" id="epMuteIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
+            <input type="range" class="ep-vol" id="epVolSlider" min="0" max="1" step="0.02" value="0.72" aria-label="音量" />
+          </div>
+          <button type="button" class="ep-icon-btn" id="epListBtn" title="展开歌单" aria-label="展开或收起歌单" aria-expanded="false">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="ep-playlist" id="epPlaylist" hidden role="listbox" aria-label="我喜欢的音乐列表"></div>
+    </div>
+  </aside>
+
+  <!-- First-Visit Autoplay Consent Card (User Gesture Unlocks Browser Audio Cleanly) -->
+  <div class="music-prompt" id="musicPrompt" role="dialog" aria-label="是否播放我喜欢的音乐" aria-hidden="true">
+    <img class="mp-cover" id="mpCover" alt="" />
+    <div class="mp-text">
+      <p class="mp-q">播放我喜欢的音乐？</p>
+      <p class="mp-sub" id="mpSub">正在同步歌单…</p>
+    </div>
+    <div class="mp-actions">
+      <button type="button" class="mp-btn" id="mpCancelBtn">暂不</button>
+      <button type="button" class="mp-btn mp-btn-ok" id="mpConfirmBtn">确定</button>
+    </div>
+  </div>
+
+  <audio id="siteAudio" preload="none" referrerpolicy="no-referrer"></audio>
   <div class="ag-toast" id="siteToast" role="status" aria-live="polite"></div>
 
 <script src="./tools.config.js"></script>
 <script src="./music-data.js"></script>
+<script src="./music-player.config.js"></script>
 <script src="./photos.config.js"></script>
 <script>
 /* ==================== SITE CONTROLLER (SEAMLESS FOCUS-PULL SHOWCASE + STUDY HUB MOTION) ==================== */
@@ -3284,6 +3959,9 @@ function applyScrollProgress(overrideY, forceRender) {
       if (el) el.setAttribute('aria-hidden', showcaseActive ? 'false' : 'true');
     });
   }
+  if (typeof syncEdgePlayerForScroll === 'function') {
+    syncEdgePlayerForScroll(p);
+  }
 }
 
 function scheduleScrollSync() {
@@ -3474,6 +4152,19 @@ window.addEventListener('resize', () => {
 /* Nonlinear Hydraulic-Braking Wheel Physics + Horizontal Wheel Seamless Slide */
 window.addEventListener('wheel', (e) => {
   if (e.ctrlKey || e.metaKey) return;
+  const epCard = document.getElementById('epCard');
+  if (epCard && epCard.contains(e.target)) {
+    const list = document.getElementById('epPlaylist');
+    const inScrollableList = !!(list && !list.hidden && list.contains(e.target) && list.scrollHeight > list.clientHeight + 1);
+    if (!inScrollableList) {
+      e.preventDefault();
+      return;
+    }
+    const atTop = list.scrollTop <= 0;
+    const atBottom = list.scrollTop + list.clientHeight >= list.scrollHeight - 1;
+    if ((e.deltaY < 0 && atTop) || (e.deltaY > 0 && atBottom)) e.preventDefault();
+    return;
+  }
   if (isOverviewOpen) {
     const grid = document.getElementById('toolsOverviewGrid');
     const inScrollableGrid = !!(
@@ -3545,9 +4236,14 @@ window.addEventListener('wheel', (e) => {
   scheduleMagneticSettle(stillInBuffer ? 560 : (isDiscreteWheel ? 180 : 150), sign);
 }, { passive: false });
 
-/* Keyboard Controls: Overview Modal Escape Priority + Fullscreen Showcase */
+/* Keyboard Controls: Overview Modal & Edge Player Escape Priority + Fullscreen Showcase */
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && isOverviewOpen) { e.preventDefault(); closeToolsOverview(); return; }
+  if (e.key === 'Escape' && typeof edgePlayerState === 'object' && edgePlayerState.open) {
+    e.preventDefault();
+    setEdgePlayerOpen(false);
+    return;
+  }
   if (!isShowcaseOpen) return;
   if (e.key === 'Escape') { e.preventDefault(); exitShowcase(); }
   else if (e.key === 'ArrowRight') { e.preventDefault(); slidePhoto(1); }
@@ -4664,12 +5360,577 @@ window.addEventListener('pageshow', (e) => {
   }
 });
 
+/* ==================== RIGHT-EDGE MAGNETIC VINYL MINI PLAYER (PLAN C PROXY + FALLBACK) ==================== */
+const MUSIC_PROMPT_KEY = 'site_music_prompt_v1';
+const MUSIC_VOL_KEY = 'site_music_vol_v1';
+const edgePlayerState = {
+  tracks: [],
+  index: 0,
+  playing: false,
+  loading: false,
+  open: false,
+  listOpen: false,
+  mode: 'list', // 'list' | 'one' | 'shuffle'
+  volume: 0.72,
+  muted: false,
+  reqToken: 0,
+  consecutiveSkips: 0,
+  urlCache: new Map(), // songId -> { url, source, expiresAt }
+  promptShown: false,
+  promptDismissed: false,
+  inShowcaseDim: false,
+};
+
+function getPlayerConfig() {
+  const base = (window.SITE_MUSIC_PLAYER && typeof window.SITE_MUSIC_PLAYER === 'object')
+    ? window.SITE_MUSIC_PLAYER
+    : {};
+  let proxyUrl = String(base.proxyBaseUrl || '').trim().replace(/\/+$/, '');
+  // Localhost QA hook: allow ?musicProxy=http://127.0.0.1:8787 only when running locally
+  if ((location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+    try {
+      const qp = new URLSearchParams(location.search).get('musicProxy');
+      if (qp && /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(qp.trim())) {
+        proxyUrl = qp.trim().replace(/\/+$/, '');
+      }
+    } catch (e) {}
+  }
+  return {
+    proxyBaseUrl: proxyUrl,
+    enableDirectFallback: base.enableDirectFallback !== false,
+    askOnFirstVisit: base.askOnFirstVisit !== false,
+    defaultVolume: (typeof base.defaultVolume === 'number' && base.defaultVolume >= 0 && base.defaultVolume <= 1) ? base.defaultVolume : 0.72,
+  };
+}
+
+function collectPlayerTracks() {
+  const m = window.SITE_MUSIC;
+  if (!m || typeof m !== 'object') return [];
+  const raw = []
+    .concat(Array.isArray(m.recent) ? m.recent : [])
+    .concat(Array.isArray(m.topSongs) ? m.topSongs : [])
+    .concat(Array.isArray(m.daily) ? m.daily : [])
+    .concat(Array.isArray(m.wall) ? m.wall : []);
+  const seen = new Set();
+  const out = [];
+  for (let i = 0; i < raw.length; i += 1) {
+    const t = raw[i];
+    if (!t || !t.id) continue;
+    const id = String(t.id).trim();
+    if (!/^\d+$/.test(id) || seen.has(id)) continue;
+    seen.add(id);
+    out.push({
+      id,
+      name: String(t.name || '未知曲目'),
+      artist: String(t.artist || '未知音乐人'),
+      album: String(t.album || ''),
+      duration: String(t.duration || ''),
+      cover: String(t.cover || ''),
+    });
+  }
+  return out;
+}
+
+function fmtAudioTime(sec) {
+  if (!Number.isFinite(sec) || sec < 0) return '0:00';
+  const s = Math.floor(sec);
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+
+function setEdgePlayerOpen(nextOpen) {
+  const rootEl = document.getElementById('edgePlayer');
+  const earBtn = document.getElementById('epEarBtn');
+  if (!rootEl) return;
+  edgePlayerState.open = Boolean(nextOpen);
+  rootEl.classList.toggle('is-open', edgePlayerState.open);
+  if (earBtn) earBtn.setAttribute('aria-expanded', edgePlayerState.open ? 'true' : 'false');
+}
+
+function hideMusicPrompt(rememberSession) {
+  const el = document.getElementById('musicPrompt');
+  if (el) {
+    el.classList.remove('is-visible');
+    el.setAttribute('aria-hidden', 'true');
+  }
+  if (rememberSession) {
+    edgePlayerState.promptDismissed = true;
+    try { sessionStorage.setItem(MUSIC_PROMPT_KEY, '1'); } catch (e) {}
+  }
+}
+
+function syncEdgePlayerForScroll(p) {
+  const dim = p > 0.16;
+  if (dim && !edgePlayerState.inShowcaseDim) {
+    edgePlayerState.inShowcaseDim = true;
+    hideMusicPrompt(false);
+    if (edgePlayerState.open) setEdgePlayerOpen(false);
+    const rootEl = document.getElementById('edgePlayer');
+    if (rootEl) rootEl.classList.add('is-showcase');
+  } else if (!dim && edgePlayerState.inShowcaseDim) {
+    edgePlayerState.inShowcaseDim = false;
+    const rootEl = document.getElementById('edgePlayer');
+    if (rootEl) rootEl.classList.remove('is-showcase');
+  }
+}
+
+function updateEdgePlayerUI() {
+  const rootEl = document.getElementById('edgePlayer');
+  const track = edgePlayerState.tracks[edgePlayerState.index];
+  if (!rootEl || !track) return;
+
+  rootEl.classList.toggle('is-playing', edgePlayerState.playing);
+  const titleEl = document.getElementById('epTitle');
+  const artistEl = document.getElementById('epArtist');
+  const coverEl = document.getElementById('epCoverImg');
+  const earCoverEl = document.getElementById('epEarCover');
+  const playBtn = document.getElementById('epPlayBtn');
+  const playIco = document.getElementById('epPlayIco');
+  const modeBtn = document.getElementById('epModeBtn');
+  const modeIco = document.getElementById('epModeIco');
+  const muteBtn = document.getElementById('epMuteBtn');
+  const muteIco = document.getElementById('epMuteIco');
+
+  if (titleEl) titleEl.textContent = track.name;
+  if (artistEl) artistEl.textContent = track.artist + (track.album ? (' · ' + track.album) : '');
+  if (coverEl && track.cover && coverEl.src !== track.cover) coverEl.src = track.cover;
+  if (earCoverEl && track.cover && earCoverEl.src !== track.cover) earCoverEl.src = track.cover;
+
+  if (playBtn && playIco) {
+    playBtn.classList.toggle('is-loading', edgePlayerState.loading);
+    if (edgePlayerState.loading) {
+      playIco.setAttribute('fill', 'none');
+      playIco.setAttribute('stroke', 'currentColor');
+      playIco.setAttribute('stroke-width', '2.2');
+      playIco.innerHTML = '<path d="M21 12a9 9 0 1 1-6.219-8.56"/>';
+    } else if (edgePlayerState.playing) {
+      playIco.setAttribute('fill', 'currentColor');
+      playIco.removeAttribute('stroke');
+      playIco.innerHTML = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+    } else {
+      playIco.setAttribute('fill', 'currentColor');
+      playIco.removeAttribute('stroke');
+      playIco.innerHTML = '<polygon points="7 4 20 12 7 20 7 4"/>';
+    }
+  }
+
+  if (modeBtn && modeIco) {
+    const modeTitle = edgePlayerState.mode === 'one'
+      ? '循环模式：单曲循环'
+      : edgePlayerState.mode === 'shuffle'
+        ? '循环模式：随机播放'
+        : '循环模式：顺序循环';
+    modeBtn.title = modeTitle;
+    modeBtn.classList.toggle('is-active', edgePlayerState.mode !== 'list');
+    if (edgePlayerState.mode === 'shuffle') {
+      modeIco.innerHTML = '<polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>';
+    } else if (edgePlayerState.mode === 'one') {
+      modeIco.innerHTML = '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/><path d="M11 10h1v4"/>';
+    } else {
+      modeIco.innerHTML = '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>';
+    }
+  }
+
+  if (muteBtn && muteIco) {
+    const isSilent = edgePlayerState.muted || edgePlayerState.volume <= 0.01;
+    muteBtn.classList.toggle('is-active', isSilent);
+    muteIco.innerHTML = isSilent
+      ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'
+      : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+  }
+
+  const rows = document.querySelectorAll('#epPlaylist .ep-row');
+  rows.forEach((row, idx) => {
+    const active = idx === edgePlayerState.index;
+    row.classList.toggle('active', active);
+    row.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+
+  if ('mediaSession' in navigator && typeof MediaMetadata === 'function') {
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: track.name,
+        artist: track.artist,
+        album: track.album || 'My Favorite',
+        artwork: track.cover ? [{ src: track.cover, sizes: '240x240', type: 'image/jpeg' }] : [],
+      });
+      navigator.mediaSession.playbackState = edgePlayerState.playing ? 'playing' : 'paused';
+    } catch (e) {}
+  }
+}
+
+function setEdgeSourceBadge(label) {
+  const el = document.getElementById('epSourceBadge');
+  if (el) el.textContent = label;
+}
+
+async function resolveTrackStream(track) {
+  const cfg = getPlayerConfig();
+  const now = Date.now();
+  const cached = edgePlayerState.urlCache.get(track.id);
+  if (cached && cached.expiresAt > now) return cached;
+
+  // Tier 1: Plan C Hardened Whitelist Serverless Proxy (VIP-capable, signed HTTPS URLs, 10-min cache)
+  if (cfg.proxyBaseUrl) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5500);
+      const res = await fetch(cfg.proxyBaseUrl + '/api/track?id=' + encodeURIComponent(track.id), {
+        signal: controller.signal,
+        mode: 'cors',
+      });
+      clearTimeout(timer);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.ok && data.url) {
+          const entry = {
+            url: String(data.url),
+            source: data.source === 'proxy' ? 'VIP 代理' : '代理直连',
+            isTrial: Boolean(data.isTrial),
+            expiresAt: Number(data.expiresAt) || (now + 9 * 60 * 1000),
+          };
+          edgePlayerState.urlCache.set(track.id, entry);
+          return entry;
+        }
+      }
+    } catch (e) {
+      // Proxy unreachable (e.g. .workers.dev blocked before custom domain) -> fall through gracefully
+    }
+  }
+
+  // Tier 2: Zero-config seamless public stream fallback (works immediately for free/standard tracks!)
+  if (cfg.enableDirectFallback) {
+    return {
+      url: 'https://music.163.com/song/media/outer/url?id=' + encodeURIComponent(track.id) + '.mp3',
+      source: '在线直连',
+      isTrial: false,
+      expiresAt: now + 5 * 60 * 1000,
+    };
+  }
+  return null;
+}
+
+async function playEdgeTrack(idx, autoStart) {
+  const audio = document.getElementById('siteAudio');
+  const len = edgePlayerState.tracks.length;
+  if (!audio || !len) return;
+
+  const targetIdx = ((Number(idx) || 0) % len + len) % len;
+  edgePlayerState.index = targetIdx;
+  const track = edgePlayerState.tracks[targetIdx];
+  const myToken = ++edgePlayerState.reqToken;
+
+  const durEl = document.getElementById('epDurTime');
+  const curEl = document.getElementById('epCurTime');
+  const fillEl = document.getElementById('epBarFill');
+  if (curEl) curEl.textContent = '0:00';
+  if (durEl) durEl.textContent = track.duration || '0:00';
+  if (fillEl) fillEl.style.width = '0%';
+
+  if (!autoStart) {
+    edgePlayerState.loading = false;
+    edgePlayerState.playing = false;
+    updateEdgePlayerUI();
+    return;
+  }
+
+  edgePlayerState.loading = true;
+  setEdgeSourceBadge('解析中…');
+  updateEdgePlayerUI();
+
+  const stream = await resolveTrackStream(track);
+  if (myToken !== edgePlayerState.reqToken) return;
+  if (!stream || !stream.url) {
+    edgePlayerState.loading = false;
+    edgePlayerState.playing = false;
+    setEdgeSourceBadge('暂不可播');
+    updateEdgePlayerUI();
+    handleTrackPlaybackFailure();
+    return;
+  }
+
+  setEdgeSourceBadge(stream.isTrial ? '试听片段' : stream.source);
+  audio.volume = edgePlayerState.muted ? 0 : edgePlayerState.volume;
+  audio.src = stream.url;
+  try {
+    await audio.play();
+    if (myToken !== edgePlayerState.reqToken) return;
+    edgePlayerState.loading = false;
+    edgePlayerState.playing = true;
+    edgePlayerState.consecutiveSkips = 0;
+    updateEdgePlayerUI();
+  } catch (err) {
+    if (myToken !== edgePlayerState.reqToken) return;
+    edgePlayerState.loading = false;
+    edgePlayerState.playing = false;
+    updateEdgePlayerUI();
+    if (err && err.name === 'NotAllowedError') {
+      setEdgeSourceBadge('点击播放');
+      showToast('浏览器拦截了自动播放，请再点一次播放按钮');
+    } else {
+      handleTrackPlaybackFailure();
+    }
+  }
+}
+
+function getNextEdgeIndex(step) {
+  const len = edgePlayerState.tracks.length;
+  if (len <= 1) return 0;
+  if (edgePlayerState.mode === 'shuffle') {
+    let pick = edgePlayerState.index;
+    for (let tries = 0; tries < 6 && pick === edgePlayerState.index; tries += 1) {
+      pick = Math.floor(Math.random() * len);
+    }
+    return pick;
+  }
+  return (edgePlayerState.index + step + len) % len;
+}
+
+function handleTrackPlaybackFailure() {
+  const len = edgePlayerState.tracks.length;
+  if (len <= 1) return;
+  edgePlayerState.consecutiveSkips += 1;
+  if (edgePlayerState.consecutiveSkips >= Math.min(4, len)) {
+    edgePlayerState.consecutiveSkips = 0;
+    setEdgeSourceBadge('音源受限');
+    showToast('当前曲目暂不可用，请稍后重试或配置代理');
+    return;
+  }
+  const skipped = edgePlayerState.tracks[edgePlayerState.index];
+  showToast('「' + (skipped ? skipped.name : '当前曲目') + '」暂不可直播，已自动切换下一首');
+  playEdgeTrack(getNextEdgeIndex(1), true);
+}
+
+function toggleEdgePlay() {
+  const audio = document.getElementById('siteAudio');
+  if (!audio || !edgePlayerState.tracks.length) return;
+  hideMusicPrompt(true);
+  if (edgePlayerState.loading) return;
+
+  if (edgePlayerState.playing) {
+    audio.pause();
+    edgePlayerState.playing = false;
+    updateEdgePlayerUI();
+    return;
+  }
+  if (audio.src && audio.readyState >= 2) {
+    audio.volume = edgePlayerState.muted ? 0 : edgePlayerState.volume;
+    audio.play().then(() => {
+      edgePlayerState.playing = true;
+      updateEdgePlayerUI();
+    }).catch(() => {
+      playEdgeTrack(edgePlayerState.index, true);
+    });
+  } else {
+    playEdgeTrack(edgePlayerState.index, true);
+  }
+}
+
+function renderEdgePlaylist() {
+  const listEl = document.getElementById('epPlaylist');
+  if (!listEl) return;
+  listEl.innerHTML = '';
+  edgePlayerState.tracks.forEach((t, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ep-row' + (idx === edgePlayerState.index ? ' active' : '');
+    btn.setAttribute('role', 'option');
+    btn.setAttribute('aria-selected', idx === edgePlayerState.index ? 'true' : 'false');
+    btn.innerHTML =
+      '<span class="ep-row-idx">' + String(idx + 1).padStart(2, '0') + '</span>' +
+      '<img class="ep-row-cover" src="' + escapeHtml(t.cover) + '" alt="" loading="lazy" />' +
+      '<span class="ep-row-info"><span class="ep-row-name">' + escapeHtml(t.name) + '</span><span class="ep-row-art">' + escapeHtml(t.artist) + '</span></span>' +
+      '<span class="ep-row-dur">' + escapeHtml(t.duration) + '</span>';
+    btn.onclick = () => {
+      hideMusicPrompt(true);
+      edgePlayerState.consecutiveSkips = 0;
+      playEdgeTrack(idx, true);
+    };
+    listEl.appendChild(btn);
+  });
+}
+
+function initEdgePlayer() {
+  const tracks = collectPlayerTracks();
+  const rootEl = document.getElementById('edgePlayer');
+  const audio = document.getElementById('siteAudio');
+  if (!rootEl || !audio || !tracks.length) return;
+
+  const cfg = getPlayerConfig();
+  edgePlayerState.tracks = tracks;
+  edgePlayerState.volume = cfg.defaultVolume;
+  try {
+    const savedVol = parseFloat(localStorage.getItem(MUSIC_VOL_KEY));
+    if (Number.isFinite(savedVol) && savedVol >= 0 && savedVol <= 1) edgePlayerState.volume = savedVol;
+  } catch (e) {}
+
+  const volSlider = document.getElementById('epVolSlider');
+  if (volSlider) volSlider.value = String(edgePlayerState.volume);
+  audio.volume = edgePlayerState.volume;
+
+  rootEl.hidden = false;
+  setEdgeSourceBadge(cfg.proxyBaseUrl ? '代理就绪' : '点击即播');
+  renderEdgePlaylist();
+  playEdgeTrack(0, false);
+
+  const earBtn = document.getElementById('epEarBtn');
+  const collapseBtn = document.getElementById('epCollapseBtn');
+  const playBtn = document.getElementById('epPlayBtn');
+  const prevBtn = document.getElementById('epPrevBtn');
+  const nextBtn = document.getElementById('epNextBtn');
+  const modeBtn = document.getElementById('epModeBtn');
+  const muteBtn = document.getElementById('epMuteBtn');
+  const listBtn = document.getElementById('epListBtn');
+  const seekBar = document.getElementById('epSeekBar');
+
+  if (earBtn) earBtn.onclick = () => setEdgePlayerOpen(true);
+  if (collapseBtn) collapseBtn.onclick = () => setEdgePlayerOpen(false);
+  if (playBtn) playBtn.onclick = toggleEdgePlay;
+  if (prevBtn) prevBtn.onclick = () => {
+    hideMusicPrompt(true);
+    edgePlayerState.consecutiveSkips = 0;
+    playEdgeTrack(getNextEdgeIndex(-1), true);
+  };
+  if (nextBtn) nextBtn.onclick = () => {
+    hideMusicPrompt(true);
+    edgePlayerState.consecutiveSkips = 0;
+    playEdgeTrack(getNextEdgeIndex(1), true);
+  };
+  if (modeBtn) modeBtn.onclick = () => {
+    edgePlayerState.mode = edgePlayerState.mode === 'list' ? 'shuffle' : edgePlayerState.mode === 'shuffle' ? 'one' : 'list';
+    updateEdgePlayerUI();
+  };
+  if (muteBtn) muteBtn.onclick = () => {
+    edgePlayerState.muted = !edgePlayerState.muted;
+    audio.volume = edgePlayerState.muted ? 0 : edgePlayerState.volume;
+    updateEdgePlayerUI();
+  };
+  if (volSlider) volSlider.oninput = () => {
+    const v = clamp01(parseFloat(volSlider.value));
+    edgePlayerState.volume = v;
+    edgePlayerState.muted = v <= 0.001;
+    audio.volume = v;
+    try { localStorage.setItem(MUSIC_VOL_KEY, String(v)); } catch (e) {}
+    updateEdgePlayerUI();
+  };
+  if (listBtn) listBtn.onclick = () => {
+    const listEl = document.getElementById('epPlaylist');
+    if (!listEl) return;
+    edgePlayerState.listOpen = !edgePlayerState.listOpen;
+    listEl.hidden = !edgePlayerState.listOpen;
+    listBtn.classList.toggle('is-active', edgePlayerState.listOpen);
+    listBtn.setAttribute('aria-expanded', edgePlayerState.listOpen ? 'true' : 'false');
+  };
+
+  if (seekBar) {
+    const seekAt = (clientX) => {
+      if (!audio.duration || !Number.isFinite(audio.duration)) return;
+      const rect = seekBar.getBoundingClientRect();
+      const ratio = clamp01((clientX - rect.left) / Math.max(1, rect.width));
+      audio.currentTime = ratio * audio.duration;
+    };
+    seekBar.addEventListener('pointerdown', (ev) => {
+      seekAt(ev.clientX);
+      const onMove = (m) => seekAt(m.clientX);
+      const onUp = () => {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    });
+  }
+
+  audio.addEventListener('timeupdate', () => {
+    const curEl = document.getElementById('epCurTime');
+    const durEl = document.getElementById('epDurTime');
+    const fillEl = document.getElementById('epBarFill');
+    if (curEl) curEl.textContent = fmtAudioTime(audio.currentTime);
+    if (audio.duration && Number.isFinite(audio.duration)) {
+      if (durEl) durEl.textContent = fmtAudioTime(audio.duration);
+      const pct = clamp01(audio.currentTime / audio.duration) * 100;
+      if (fillEl) fillEl.style.width = pct.toFixed(2) + '%';
+      if (seekBar) seekBar.setAttribute('aria-valuenow', String(Math.round(pct)));
+    }
+  });
+  audio.addEventListener('ended', () => {
+    if (edgePlayerState.mode === 'one') {
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+    } else {
+      playEdgeTrack(getNextEdgeIndex(1), true);
+    }
+  });
+  audio.addEventListener('pause', () => {
+    if (!edgePlayerState.loading && edgePlayerState.playing) {
+      edgePlayerState.playing = false;
+      updateEdgePlayerUI();
+    }
+  });
+  audio.addEventListener('play', () => {
+    edgePlayerState.playing = true;
+    edgePlayerState.loading = false;
+    updateEdgePlayerUI();
+  });
+  audio.addEventListener('error', () => {
+    if (edgePlayerState.playing || edgePlayerState.loading) {
+      edgePlayerState.loading = false;
+      edgePlayerState.playing = false;
+      updateEdgePlayerUI();
+      handleTrackPlaybackFailure();
+    }
+  });
+
+  // Click outside expanded player card -> smoothly dock back to right screen edge
+  document.addEventListener('pointerdown', (e) => {
+    if (!edgePlayerState.open) return;
+    if (rootEl.contains(e.target)) return;
+    setEdgePlayerOpen(false);
+  });
+
+  if ('mediaSession' in navigator) {
+    try {
+      navigator.mediaSession.setActionHandler('play', () => toggleEdgePlay());
+      navigator.mediaSession.setActionHandler('pause', () => toggleEdgePlay());
+      navigator.mediaSession.setActionHandler('previoustrack', () => playEdgeTrack(getNextEdgeIndex(-1), true));
+      navigator.mediaSession.setActionHandler('nexttrack', () => playEdgeTrack(getNextEdgeIndex(1), true));
+    } catch (e) {}
+  }
+
+  // First-visit gentle confirmation prompt (respects browser autoplay gesture policy!)
+  let prompted = false;
+  try { prompted = sessionStorage.getItem(MUSIC_PROMPT_KEY) === '1'; } catch (e) {}
+  if (cfg.askOnFirstVisit && !prompted) {
+    const promptEl = document.getElementById('musicPrompt');
+    const mpCover = document.getElementById('mpCover');
+    const mpSub = document.getElementById('mpSub');
+    const mpCancel = document.getElementById('mpCancelBtn');
+    const mpConfirm = document.getElementById('mpConfirmBtn');
+    const first = tracks[0];
+    if (mpCover && first.cover) mpCover.src = first.cover;
+    if (mpSub) mpSub.textContent = first.name + ' · ' + first.artist;
+    if (mpCancel) mpCancel.onclick = () => hideMusicPrompt(true);
+    if (mpConfirm) mpConfirm.onclick = () => {
+      hideMusicPrompt(true);
+      edgePlayerState.consecutiveSkips = 0;
+      playEdgeTrack(0, true);
+      setEdgePlayerOpen(true);
+    };
+    setTimeout(() => {
+      if (!promptEl || edgePlayerState.promptDismissed || edgePlayerState.playing || scrollProgress > 0.12 || isOverviewOpen) return;
+      edgePlayerState.promptShown = true;
+      promptEl.classList.add('is-visible');
+      promptEl.setAttribute('aria-hidden', 'false');
+    }, 760);
+  }
+}
+
 cacheDomRefs();
 loadThemePref();
 applyTheme(true);
 renderTools();
 renderPhotoPreview();
 initPhotoStage();
+initEdgePlayer();
 recalcScrollMetrics(true);
 applyScrollProgress(undefined, true);
 playPageEntrance();

@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/track", "destination": "/api/track" },
+    { "source": "/api/health", "destination": "/api/health" }
+  ]
+}

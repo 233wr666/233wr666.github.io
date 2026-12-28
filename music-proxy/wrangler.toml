@@ -1,0 +1,13 @@
+name = "233wr-music-proxy"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWLIST_SOURCE_URL = "https://233wr666.github.io/music-data.js"
+ALLOWED_ORIGINS = "https://233wr666.github.io"
+MAX_LEVEL = "exhigh"
+RATE_LIMIT_PER_MIN = "24"
+
+# NEVER put NETEASE_COOKIE here!
+# Always store it as an encrypted Cloudflare Worker Secret:
+#   npx wrangler secret put NETEASE_COOKIE
