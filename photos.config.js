@@ -1,19 +1,19 @@
 /**
- * 照片墙与主页随机背景配置表
- * 以后新增照片可直接运行 scripts/import-photos.ps1 自动压图、读取 EXIF 并追加条目，
- * 或按下方结构手动添加到 window.SITE_PHOTOS。
+ * 我的摄影作品集 & 主页随机背景 / 全屏光影观赏配置表
+ * 以后新增照片可直接运行 scripts/import-photos.ps1 自动压图、提取真实 EXIF 并生成条目。
  *
  * 字段说明：
  * - id:           唯一标识（用于 URL 深链 #photo=<id>）
  * - title:        照片标题
- * - subtitle:     简短说明或拍摄地点（可选）
- * - category:     分类标签（照片墙顶部会自动生成对应筛选按钮）
- * - src:          高清图路径（相对于网站根目录，如 'assets/photos/xxx.jpg'）
- * - thumb:        缩略图路径（相对于网站根目录，加快画廊首屏加载）
- * - w / h:        原图真实像素宽高（等高木桶流用于精确保持原始宽高比、零裁切）
- * - asBackground: 是否参与主页随机背景轮换（true / false）
- * - bgPos:        作为主页背景时的焦点位置（CSS object-position）
- * - exif:         可选器材参数 { camera, lens, focal, aperture, shutter, iso, date }
+ * - subtitle:     简短说明或拍摄场景
+ * - category:     分类标签
+ * - src:          高清图路径（相对站点根目录）
+ * - thumb:        缩略图路径（相对站点根目录）
+ * - w / h:        真实像素宽高
+ * - asBackground: 是否参与主页随机背景与下滑全屏轮播
+ * - bgPos:        全屏铺满时的视觉焦点（CSS object-position）
+ * - exif:         真实拍摄 EXIF 信息（填入任意字段即可自动在全屏观赏栏与灯箱中显示）：
+ *                 { camera, lens, focal, aperture, shutter, iso, location, date }
  */
 window.SITE_PHOTOS = [
   {
@@ -27,7 +27,16 @@ window.SITE_PHOTOS = [
     h: 1280,
     asBackground: true,
     bgPos: '52% 38%',
-    exif: {},
+    exif: {
+      // 示例：填入真实参数后自动显示（未填项自动隐藏，绝不显示空白）
+      // camera: 'SONY A7M4',
+      // lens: 'FE 35mm F1.4 GM',
+      // focal: '35mm',
+      // aperture: 'f/2.0',
+      // shutter: '1/60s',
+      // iso: '800',
+      location: '海口',
+    },
   },
   {
     id: 'stone-leaves',

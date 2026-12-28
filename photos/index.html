@@ -960,7 +960,21 @@ function renderLightboxFrame() {
   if (exifEl) {
     exifEl.innerHTML = '';
     const ex = p.exif || {};
-    const parts = [ex.camera, ex.lens, ex.focal, ex.aperture, ex.shutter, ex.iso ? ('ISO ' + ex.iso) : '', ex.date].filter(Boolean);
+    const ratio = (p.w && p.h) ? (p.w > p.h ? '3:2 横构图' : '2:3 竖构图') : '';
+    const parts = [
+      ex.camera,
+      ex.lens,
+      ex.focal,
+      ex.aperture,
+      ex.shutter,
+      ex.iso ? ('ISO ' + ex.iso) : '',
+      ex.location,
+      ex.date,
+    ].filter(Boolean);
+    if (!parts.length && p.w && p.h) {
+      parts.push(p.w + ' × ' + p.h);
+      if (ratio) parts.push(ratio);
+    }
     parts.forEach((val) => {
       const chip = document.createElement('span');
       chip.className = 'exif-chip';
