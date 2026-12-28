@@ -849,8 +849,10 @@
 
   .tools-stack-shell {
     position: relative;
+    z-index: 6;
     width: 100%;
     padding-bottom: 20px;
+    overflow: visible;
     --stack-card-h: 232px;
     will-change: transform, opacity;
   }
@@ -863,6 +865,19 @@
     width: 100%;
     height: var(--stack-card-h);
     min-height: var(--stack-card-h);
+    overflow: visible;
+  }
+  .tools-stack-shell:not(.is-single) .tools-stack {
+    touch-action: pan-x;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+  .tools-stack-shell:not(.is-single) .tools-stack.is-dragging {
+    cursor: grabbing;
+  }
+  .tools-stack.is-dragging > .tool-card {
+    transition: none !important;
   }
 
   .stack-rail {
@@ -961,18 +976,18 @@
     transform: translate3d(0, 28px, 0) scale(0.88);
     pointer-events: none;
   }
-  .tools-stack-shell .tool-card[data-stack-pos="0"]:hover {
+  .tools-stack-shell .tools-stack:not(.is-dragging):not(.is-swapping) .tool-card[data-stack-pos="0"]:hover {
     border-color: var(--border-strong);
     transform: translate3d(0, -3px, 0) scale(1);
   }
-  .tools-stack-shell .tool-card[data-stack-pos="0"]:active {
+  .tools-stack-shell .tools-stack:not(.is-dragging):not(.is-swapping) .tool-card[data-stack-pos="0"]:active {
     transform: translate3d(0, 0, 0) scale(0.988);
   }
-  .tools-stack-shell .tool-card[data-stack-pos="1"]:hover {
+  .tools-stack-shell .tools-stack:not(.is-dragging):not(.is-swapping) .tool-card[data-stack-pos="1"]:hover {
     opacity: 0.86;
     transform: translate3d(0, 15px, 0) scale(0.962);
   }
-  .tools-stack-shell .tool-card[data-stack-pos="1"]:active {
+  .tools-stack-shell .tools-stack:not(.is-dragging):not(.is-swapping) .tool-card[data-stack-pos="1"]:active {
     opacity: 0.90;
     transform: translate3d(0, 13px, 0) scale(0.955);
   }
@@ -1003,13 +1018,183 @@
       linear-gradient(96deg, rgba(var(--ct-scrim), 0.86) 0%, rgba(var(--ct-scrim), 0.64) 40%, rgba(var(--ct-scrim), 0.16) 66%, rgba(var(--ct-scrim), 0.0) 100%),
       linear-gradient(180deg, rgba(var(--ct-scrim), 0.12) 0%, rgba(var(--ct-scrim), 0.0) 34%, rgba(var(--ct-scrim), 0.62) 74%, rgba(var(--ct-scrim), 0.92) 100%);
   }
-  /* Keep 02 My Favorite title/subtitle/preview crisp even over bright synced album covers */
+  /* 02 My Favorite: rich left-side protective scrim opening into luminous ruby-rose glow on the right */
+  .tool-card.has-cover.is-music-fav .tool-cover-img {
+    opacity: 0.56;
+  }
   .tool-card.has-cover.is-music-fav .tool-cover-scrim,
   .tool-card.is-music-fav .tool-cover-scrim,
   .ov-preview.tool-card.is-music-fav .tool-cover-scrim {
     background:
-      linear-gradient(96deg, rgba(var(--ct-scrim), 0.88) 0%, rgba(var(--ct-scrim), 0.78) 55%, rgba(var(--ct-scrim), 0.62) 82%, rgba(var(--ct-scrim), 0.48) 100%),
-      linear-gradient(180deg, rgba(var(--ct-scrim), 0.42) 0%, rgba(var(--ct-scrim), 0.34) 36%, rgba(var(--ct-scrim), 0.68) 74%, rgba(var(--ct-scrim), 0.90) 100%);
+      radial-gradient(54% 86% at 84% 42%, rgba(244, 63, 94, 0.28) 0%, rgba(225, 29, 72, 0.10) 44%, transparent 76%),
+      linear-gradient(96deg, rgba(24, 8, 16, 0.92) 0%, rgba(24, 8, 16, 0.80) 46%, rgba(26, 9, 18, 0.44) 72%, rgba(24, 8, 16, 0.28) 100%),
+      linear-gradient(180deg, rgba(20, 7, 14, 0.28) 0%, rgba(20, 7, 14, 0.14) 36%, rgba(16, 6, 12, 0.66) 74%, rgba(12, 5, 10, 0.92) 100%);
+  }
+
+  /* Iconic Favorite Music Visual Elements: Badge Pill + Animated Equalizer + Right Vinyl & Album Art Hero */
+  .tool-top-l {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .tool-music-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px 3px 7px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(135deg, rgba(244, 63, 94, 0.30), rgba(225, 29, 72, 0.16));
+    border: 1px solid rgba(253, 164, 175, 0.38);
+    color: #ffe4e6;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    box-shadow: 0 2px 10px rgba(244, 63, 94, 0.22);
+  }
+  .tool-music-tag .tmt-heart {
+    width: 11px;
+    height: 11px;
+    color: #fb7185;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 6px rgba(251, 113, 133, 0.72));
+  }
+  .tm-eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 10px;
+    margin-left: 1px;
+  }
+  .tm-eq i {
+    display: block;
+    width: 2px;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(180deg, #fda4af 0%, #f43f5e 100%);
+    transform-origin: bottom center;
+    transform: scaleY(0.45);
+  }
+  .tools-stack-shell .tool-card[data-stack-pos="0"] .tm-eq i:nth-child(1) { animation: tmEqPulse 1.05s ease-in-out infinite; }
+  .tools-stack-shell .tool-card[data-stack-pos="0"] .tm-eq i:nth-child(2) { animation: tmEqPulse 0.82s ease-in-out -0.35s infinite; }
+  .tools-stack-shell .tool-card[data-stack-pos="0"] .tm-eq i:nth-child(3) { animation: tmEqPulse 1.18s ease-in-out -0.62s infinite; }
+  @keyframes tmEqPulse {
+    0%, 100% { transform: scaleY(0.32); }
+    45% { transform: scaleY(1); }
+    72% { transform: scaleY(0.54); }
+  }
+  @keyframes tmhVinylSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .tool-music-hero {
+    position: absolute;
+    right: 26px;
+    top: 58px;
+    width: 124px;
+    height: 78px;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .tmh-glow {
+    position: absolute;
+    inset: -16px -20px -14px -16px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 52% 48%, rgba(244, 63, 94, 0.44) 0%, rgba(192, 38, 211, 0.16) 46%, transparent 74%);
+    opacity: 0.92;
+  }
+  .tmh-vinyl-wrap {
+    position: absolute;
+    right: 2px;
+    top: 3px;
+    width: 72px;
+    height: 72px;
+    transition: transform 520ms var(--spring-snappy);
+  }
+  .tmh-vinyl {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at center, #0c0710 0 4.5px, #f43f5e 5px 13px, #be123c 13.5px 16px, rgba(255, 255, 255, 0.18) 16.5px 17.5px, transparent 18px),
+      conic-gradient(from 35deg, rgba(255, 255, 255, 0.16) 0deg 26deg, transparent 48deg 178deg, rgba(255, 255, 255, 0.13) 202deg 226deg, transparent 252deg 360deg),
+      repeating-radial-gradient(circle at center, rgba(255, 255, 255, 0.065) 0 1px, transparent 1px 4px),
+      radial-gradient(circle at center, #1b111c 0%, #09070c 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 8px 22px rgba(0, 0, 0, 0.54);
+  }
+  .tools-stack-shell .tool-card[data-stack-pos="0"] .tmh-vinyl {
+    animation: tmhVinylSpin 14s linear infinite;
+  }
+  .tmh-sleeve {
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 74px;
+    height: 74px;
+    border-radius: 12px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 26% 24%, rgba(251, 113, 133, 0.62), rgba(225, 29, 72, 0.28) 48%, rgba(20, 9, 20, 0.96) 100%);
+    border: 1.5px solid rgba(255, 228, 230, 0.46);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.56), 0 0 22px rgba(244, 63, 94, 0.30);
+    transform: rotate(-3.5deg);
+    transition: transform 520ms var(--spring-snappy), box-shadow 320ms var(--ease-emphasized);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 228, 230, 0.90);
+  }
+  .tmh-sleeve-fb {
+    width: 28px;
+    height: 28px;
+    opacity: 0.9;
+  }
+  .tmh-sleeve img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .tmh-sleeve::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.22) 0%, transparent 40%, rgba(0, 0, 0, 0.18) 100%);
+    pointer-events: none;
+  }
+  .tmh-heart {
+    position: absolute;
+    left: -6px;
+    bottom: -4px;
+    z-index: 3;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff4d79 0%, #e11d48 100%);
+    border: 1.5px solid rgba(255, 241, 242, 0.78);
+    box-shadow: 0 4px 14px rgba(244, 63, 94, 0.68), 0 2px 6px rgba(0, 0, 0, 0.45);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    transition: transform 440ms var(--spring-snappy);
+  }
+  .tmh-heart svg { width: 13px; height: 13px; display: block; }
+  .tools-stack-shell .tools-stack:not(.is-dragging):not(.is-swapping) .tool-card[data-stack-pos="0"]:hover .tmh-sleeve {
+    transform: rotate(-1deg) translate3d(-3px, -2px, 0) scale(1.03);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.62), 0 0 28px rgba(244, 63, 94, 0.44);
+  }
+  .tools-stack-shell .tools-stack:not(.is-dragging):not(.is-swapping) .tool-card[data-stack-pos="0"]:hover .tmh-vinyl-wrap {
+    transform: translate3d(7px, 0, 0);
+  }
+  .tools-stack-shell .tools-stack:not(.is-dragging):not(.is-swapping) .tool-card[data-stack-pos="0"]:hover .tmh-heart {
+    transform: scale(1.12) rotate(-6deg);
   }
 
   /* Atmospheric Rose Vinyl Fallback for 02 My Favorite (zero broken images even with empty cover) */
@@ -1068,7 +1253,7 @@
   .tools-stack-shell .tool-card.has-cover[data-stack-pos="0"]:hover .tool-enter { background: rgba(var(--ct-accent), 0.24); border-color: rgba(var(--ct-accent), 0.52); color: #ffffff; }
 
   .tool-copy { max-width: 56%; margin-bottom: 16px; }
-  .tool-card.is-music-fav .tool-copy { max-width: 80%; margin-bottom: 12px; }
+  .tool-card.is-music-fav .tool-copy { max-width: 58%; margin-bottom: 12px; }
   .tool-card:not(.has-cover) .tool-copy { max-width: 100%; }
   .tool-name { margin: 0 0 5px 0; font-size: 23px; font-weight: 700; letter-spacing: -0.026em; line-height: 1.24; color: var(--fg); }
   .tool-card.has-cover .tool-name { color: #ffffff; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65); }
@@ -1127,30 +1312,41 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
+  .tmp-head-l {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tmp-head-l svg {
+    width: 11px;
+    height: 11px;
+    color: #fb7185;
+    flex-shrink: 0;
+  }
   .tmp-item {
     display: flex;
     align-items: center;
     gap: 8px;
     min-width: 0;
     height: 36px;
-    padding: 5px 8px 5px 6px;
+    padding: 4px 8px 4px 5px;
     border-radius: 10px;
-    background: rgba(10, 8, 16, 0.44);
-    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: rgba(16, 8, 16, 0.54);
+    border: 1px solid rgba(253, 164, 175, 0.16);
   }
   .tmp-item:only-child { grid-column: 1 / -1; }
   .tmp-thumb {
     position: relative;
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     flex-shrink: 0;
-    border-radius: 6px;
+    border-radius: 7px;
     overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     background: radial-gradient(circle at 30% 25%, rgba(251, 113, 133, 0.48), rgba(139, 92, 246, 0.24) 72%, rgba(16, 12, 24, 0.92));
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 228, 230, 0.24);
     color: rgba(255, 228, 230, 0.92);
   }
   .tmp-thumb svg { width: 12px; height: 12px; display: block; }
@@ -1349,8 +1545,18 @@
     -webkit-backdrop-filter: none;
   }
   .ov-preview .tool-top { margin-bottom: 10px; }
-  .ov-preview.tool-card .tool-copy,
-  .ov-preview.tool-card.is-music-fav .tool-copy { max-width: 100%; margin-bottom: 10px; }
+  .ov-preview.tool-card .tool-copy { max-width: 100%; margin-bottom: 10px; }
+  .ov-preview.tool-card.is-music-fav .tool-copy { max-width: 62%; margin-bottom: 10px; }
+  .ov-preview .tool-music-hero {
+    right: 16px;
+    top: 48px;
+    width: 96px;
+    height: 62px;
+  }
+  .ov-preview .tmh-vinyl-wrap { width: 58px; height: 58px; top: 2px; right: 0; }
+  .ov-preview .tmh-sleeve { width: 60px; height: 60px; border-radius: 10px; }
+  .ov-preview .tmh-heart { width: 20px; height: 20px; left: -5px; bottom: -4px; }
+  .ov-preview .tmh-heart svg { width: 10px; height: 10px; }
   .ov-preview .tool-name { font-size: 20px; margin-bottom: 4px; }
   .ov-preview.tool-card .tool-sub {
     font-size: 12.5px;
@@ -1682,9 +1888,20 @@
     .ov-preview.tool-card { height: auto; min-height: 210px; }
     .tool-card.is-music-fav .tool-top { margin-bottom: 10px; }
     .tool-copy { max-width: 78%; margin-bottom: 12px; }
-    .tool-card.is-music-fav .tool-copy { max-width: 94%; margin-bottom: 10px; }
-    .ov-preview.tool-card .tool-copy,
-    .ov-preview.tool-card.is-music-fav .tool-copy { max-width: 100%; margin-bottom: 10px; }
+    .tool-card.is-music-fav .tool-copy { max-width: 64%; margin-bottom: 10px; }
+    .ov-preview.tool-card .tool-copy { max-width: 100%; margin-bottom: 10px; }
+    .ov-preview.tool-card.is-music-fav .tool-copy { max-width: 64%; margin-bottom: 10px; }
+    .tool-music-hero {
+      right: 16px;
+      top: 54px;
+      width: 90px;
+      height: 58px;
+    }
+    .tmh-vinyl-wrap { width: 54px; height: 54px; top: 2px; right: 0; }
+    .tmh-sleeve { width: 56px; height: 56px; border-radius: 9px; }
+    .tmh-heart { width: 20px; height: 20px; left: -5px; bottom: -4px; }
+    .tmh-heart svg { width: 10px; height: 10px; }
+    .tool-music-tag { padding: 2.5px 7px 2.5px 6px; font-size: 10.5px; }
     .tool-name { font-size: 21px; }
     .tool-sub { font-size: 12.5px; line-height: 1.44; }
     .tool-music-bg-fallback::before { right: -64px; opacity: 0.72; }
@@ -1711,12 +1928,15 @@
     .tool-card.is-music-fav .tool-cover-scrim,
     .ov-preview.tool-card.is-music-fav .tool-cover-scrim {
       background:
-        linear-gradient(96deg, rgba(var(--ct-scrim), 0.92) 0%, rgba(var(--ct-scrim), 0.82) 55%, rgba(var(--ct-scrim), 0.68) 82%, rgba(var(--ct-scrim), 0.54) 100%),
-        linear-gradient(180deg, rgba(var(--ct-scrim), 0.44) 0%, rgba(var(--ct-scrim), 0.36) 36%, rgba(var(--ct-scrim), 0.72) 76%, rgba(var(--ct-scrim), 0.94) 100%);
+        radial-gradient(54% 86% at 84% 42%, rgba(244, 63, 94, 0.26) 0%, rgba(225, 29, 72, 0.10) 44%, transparent 76%),
+        linear-gradient(96deg, rgba(24, 8, 16, 0.94) 0%, rgba(24, 8, 16, 0.84) 50%, rgba(26, 9, 18, 0.50) 76%, rgba(24, 8, 16, 0.34) 100%),
+        linear-gradient(180deg, rgba(20, 7, 14, 0.30) 0%, rgba(20, 7, 14, 0.16) 36%, rgba(16, 6, 12, 0.70) 76%, rgba(12, 5, 10, 0.94) 100%);
     }
   }
   @media (prefers-reduced-motion: reduce) {
     .scroll-cue .cue-arrow { animation: none; }
+    .tools-stack-shell .tool-card[data-stack-pos="0"] .tmh-vinyl,
+    .tools-stack-shell .tool-card[data-stack-pos="0"] .tm-eq i { animation: none; }
   }
 </style>
 </head>
@@ -1844,7 +2064,7 @@
 
     <!-- ==================== RIGHT: BORDERLESS TOOLS + PHOTO PORTFOLIO ==================== -->
     <div class="right-col">
-      <section class="shelf-group" aria-label="我创建的工具">
+      <section class="shelf-group" id="toolsShelf" style="position:relative;z-index:6;" aria-label="我创建的工具">
         <div class="shelf-head" id="toolsHead">
           <span class="shelf-title">我创建的工具</span>
           <button
@@ -3244,10 +3464,12 @@ let toolsCache = [];
 let toolStackIdx = 0;
 let isOverviewOpen = false;
 let lastStackWheelAt = 0;
-let stackTouchStartX = 0;
-let stackTouchStartY = 0;
-let stackTouchActive = false;
 let stackEventsBound = false;
+let stackSwapToken = 0;
+let stackActiveAnims = [];
+let suppressStackClickUntil = 0;
+let stackDrag = null;
+let stackDragRaf = 0;
 
 function readSavedStackIdx(len) {
   if (len <= 0) return 0;
@@ -3282,6 +3504,7 @@ function renderMusicPreviewHtml() {
   const badgeCls = music.synced ? 'tmp-badge is-synced' : 'tmp-badge';
   const badgeLabel = music.synced ? '已同步' : '示例预览';
   const noteSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+  const heartMiniSvg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
 
   const body = top2.length
     ? '<div class="tmp-list">' + top2.map((tr) => {
@@ -3305,7 +3528,7 @@ function renderMusicPreviewHtml() {
 
   return (
     '<div class="tool-music-preview">' +
-      '<div class="tmp-head"><span>最近播放</span><span class="' + badgeCls + '">' + badgeLabel + '</span></div>' +
+      '<div class="tmp-head"><span class="tmp-head-l">' + heartMiniSvg + '<span>最近播放</span></span><span class="' + badgeCls + '">' + badgeLabel + '</span></div>' +
       body +
     '</div>'
   );
@@ -3324,6 +3547,8 @@ function buildToolCardParts(tool, idx) {
 
   let ctaLabel = tool.cta || '进入';
   let bottomHtml = '';
+  let topLeftExtra = '';
+  let heroHtml = '';
 
   if (tool.metricsType === 'study-hub') {
     const m = readStudyHubMetrics();
@@ -3336,6 +3561,24 @@ function buildToolCardParts(tool, idx) {
       '</div>';
   } else if (isMusicFav) {
     bottomHtml = renderMusicPreviewHtml();
+    const heartFillSvg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+    const noteHeroSvg = '<svg class="tmh-sleeve-fb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+    topLeftExtra =
+      '<span class="tool-music-tag">' +
+        '<span class="tmt-heart">' + heartFillSvg + '</span>' +
+        '<span>我喜欢的音乐</span>' +
+        '<span class="tm-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
+      '</span>';
+    const sleeveImg = musicCover
+      ? '<img src="' + escapeHtml(musicCover) + '" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()" />'
+      : '';
+    heroHtml =
+      '<div class="tool-music-hero" aria-hidden="true">' +
+        '<div class="tmh-glow"></div>' +
+        '<div class="tmh-vinyl-wrap"><div class="tmh-vinyl"></div></div>' +
+        '<div class="tmh-sleeve">' + noteHeroSvg + sleeveImg + '</div>' +
+        '<span class="tmh-heart">' + heartFillSvg + '</span>' +
+      '</div>';
   } else if (Array.isArray(tool.tags) && tool.tags.length) {
     bottomHtml = '<div class="tool-tags">' + tool.tags.slice(0, 4).map((t) => '<span class="tool-tag">' + escapeHtml(t) + '</span>').join('') + '</div>';
   }
@@ -3353,7 +3596,30 @@ function buildToolCardParts(tool, idx) {
     ? '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>'
     : '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
 
-  return { code, isMusicFav, hasCover, themeCls, isExternal, ctaLabel, bottomHtml, coverHtml, arrowSvg };
+  return { code, isMusicFav, hasCover, themeCls, isExternal, ctaLabel, bottomHtml, topLeftExtra, heroHtml, coverHtml, arrowSvg };
+}
+
+function getStackPose(pos) {
+  if (pos === '0') return { y: 0, scale: 1, opacity: 1, z: 4 };
+  if (pos === '1') return { y: 12, scale: 0.955, opacity: 0.72, z: 3 };
+  if (pos === '2') return { y: 22, scale: 0.91, opacity: 0.42, z: 2 };
+  return { y: 28, scale: 0.88, opacity: 0, z: 1 };
+}
+
+function cancelStackAnims() {
+  if (stackActiveAnims.length) {
+    stackActiveAnims.forEach((a) => { try { a.cancel(); } catch (e) {} });
+    stackActiveAnims = [];
+  }
+  const stackEl = document.getElementById('toolsStack');
+  if (stackEl) {
+    stackEl.classList.remove('is-swapping');
+    stackEl.querySelectorAll(':scope > .tool-card').forEach((c) => {
+      c.style.transform = '';
+      c.style.opacity = '';
+      c.style.zIndex = '';
+    });
+  }
 }
 
 function syncToolStackUI() {
@@ -3395,21 +3661,156 @@ function syncToolStackUI() {
   }
 }
 
-function selectToolIndex(idx) {
+/* Complete Two-Phase Nonlinear Physical Card Replacement (Compositor WAAPI — runs at full native display refresh rate) */
+function animateToolStackSwap(targetIdx, slideSign, dragCtx) {
   const len = toolsCache.length;
   if (len <= 0) return;
-  toolStackIdx = ((Number(idx) || 0) % len + len) % len;
+  const oldIdx = toolStackIdx;
+  const nextIdx = ((Number(targetIdx) || 0) % len + len) % len;
+  if (nextIdx === oldIdx && !dragCtx) return;
+
+  cancelStackAnims();
+  toolStackIdx = nextIdx;
+  try { sessionStorage.setItem(TOOL_STACK_KEY, String(toolStackIdx)); } catch (e) {}
+  syncToolStackUI();
+  if (isOverviewOpen) syncToolsOverviewActiveState();
+
+  const reduced = REDUCED_MOTION_MQ && REDUCED_MOTION_MQ.matches;
+  const stackEl = document.getElementById('toolsStack');
+  if (reduced || !stackEl || len <= 1 || nextIdx === oldIdx) return;
+
+  const cards = stackEl.querySelectorAll(':scope > .tool-card');
+  const oldCard = cards[oldIdx];
+  const newCard = cards[nextIdx];
+  if (!oldCard || !newCard || typeof oldCard.animate !== 'function') return;
+
+  const cardH = stackEl.offsetHeight || 232;
+  const sign = slideSign < 0 ? -1 : 1; // -1 = card glides UP off deck; +1 = card glides DOWN off deck
+  const peakY = Math.round(cardH * 0.52) * sign;
+  const destPose = getStackPose(oldCard.getAttribute('data-stack-pos'));
+  const startY = dragCtx ? dragCtx.startY : 0;
+  const startScale = dragCtx ? dragCtx.startScale : 1;
+  const startOpacity = dragCtx ? dragCtx.startOpacity : 1;
+  const inStartY = dragCtx ? dragCtx.inStartY : 12;
+  const inStartScale = dragCtx ? dragCtx.inStartScale : 0.955;
+  const inStartOpacity = dragCtx ? dragCtx.inStartOpacity : 0.72;
+
+  const dur = dragCtx ? 520 : 580;
+  const token = ++stackSwapToken;
+  stackEl.classList.add('is-swapping');
+
+  // Outgoing card: glides out along vertical swipe direction -> drops z-index at apex -> tucks smoothly behind stack
+  const outAnim = oldCard.animate([
+    {
+      offset: 0,
+      transform: 'translate3d(0, ' + startY.toFixed(1) + 'px, 0) scale(' + startScale.toFixed(4) + ')',
+      opacity: startOpacity,
+      zIndex: 6,
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    },
+    {
+      offset: 0.44,
+      transform: 'translate3d(0, ' + peakY + 'px, 0) scale(0.905)',
+      opacity: 0.88,
+      zIndex: 6,
+      easing: 'cubic-bezier(0.32, 0, 0.22, 1)',
+    },
+    {
+      offset: 0.47,
+      transform: 'translate3d(0, ' + Math.round(peakY * 0.98) + 'px, 0) scale(0.896)',
+      opacity: 0.80,
+      zIndex: 2,
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    },
+    {
+      offset: 1,
+      transform: 'translate3d(0, ' + destPose.y + 'px, 0) scale(' + destPose.scale + ')',
+      opacity: destPose.opacity,
+      zIndex: destPose.z,
+    },
+  ], { duration: dur, fill: 'none' });
+
+  // Incoming behind card: rises out from under the peeling front card -> overtakes z-order -> gentle elastic crest -> settles in front
+  const inAnim = newCard.animate([
+    {
+      offset: 0,
+      transform: 'translate3d(0, ' + inStartY.toFixed(1) + 'px, 0) scale(' + inStartScale.toFixed(4) + ')',
+      opacity: inStartOpacity,
+      zIndex: 3,
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+    },
+    {
+      offset: 0.43,
+      transform: 'translate3d(0, ' + (-sign * 8) + 'px, 0) scale(0.984)',
+      opacity: 0.95,
+      zIndex: 3,
+      easing: 'linear',
+    },
+    {
+      offset: 0.46,
+      transform: 'translate3d(0, ' + (-sign * 10) + 'px, 0) scale(0.988)',
+      opacity: 0.98,
+      zIndex: 5,
+      easing: 'cubic-bezier(0.2, 0.9, 0.28, 1.04)',
+    },
+    {
+      offset: 0.78,
+      transform: 'translate3d(0, ' + (-sign * 2.5) + 'px, 0) scale(1.008)',
+      opacity: 1,
+      zIndex: 5,
+      easing: 'cubic-bezier(0.2, 0, 0, 1)',
+    },
+    {
+      offset: 1,
+      transform: 'translate3d(0, 0, 0) scale(1)',
+      opacity: 1,
+      zIndex: 4,
+    },
+  ], { duration: dur, fill: 'none' });
+
+  stackActiveAnims = [outAnim, inAnim];
+  const cleanup = () => {
+    if (token !== stackSwapToken) return;
+    stackActiveAnims = [];
+    stackEl.classList.remove('is-swapping');
+  };
+  outAnim.onfinish = cleanup;
+  outAnim.oncancel = cleanup;
+}
+
+function selectToolIndex(idx, animate) {
+  const len = toolsCache.length;
+  if (len <= 0) return;
+  const nextIdx = ((Number(idx) || 0) % len + len) % len;
+  if (animate && nextIdx !== toolStackIdx && !isOverviewOpen) {
+    const forwardDist = (nextIdx - toolStackIdx + len) % len;
+    const slideSign = forwardDist <= len / 2 ? -1 : 1;
+    animateToolStackSwap(nextIdx, slideSign, null);
+    return;
+  }
+  cancelStackAnims();
+  toolStackIdx = nextIdx;
   try { sessionStorage.setItem(TOOL_STACK_KEY, String(toolStackIdx)); } catch (e) {}
   syncToolStackUI();
   if (isOverviewOpen) syncToolsOverviewActiveState();
 }
 
-function stepToolStack(delta) {
-  if (toolsCache.length <= 1) return;
-  selectToolIndex(toolStackIdx + (Number(delta) || 0));
+function stepToolStack(delta, dragCtx) {
+  const len = toolsCache.length;
+  if (len <= 1) return;
+  const d = Number(delta) || 0;
+  if (!d) return;
+  // delta > 0 (scroll down / swipe up) -> front card glides UP (-1); delta < 0 (scroll up / swipe down) -> front card glides DOWN (+1)
+  const slideSign = d > 0 ? -1 : 1;
+  animateToolStackSwap(toolStackIdx + d, slideSign, dragCtx || null);
 }
 
 function handleStackedToolClick(e, el, idx) {
+  if (Date.now() < suppressStackClickUntil) {
+    e.preventDefault();
+    e.stopPropagation();
+    return;
+  }
   const pos = el.getAttribute('data-stack-pos');
   if (pos === '1') {
     e.preventDefault();
@@ -3429,6 +3830,62 @@ function handleStackedToolClick(e, el, idx) {
   handleCardNav(e, el, tool.title || '');
 }
 
+function applyLiveStackDrag(stackEl, drag) {
+  const cards = stackEl.querySelectorAll(':scope > .tool-card');
+  const len = cards.length;
+  if (len <= 1) return;
+  const h = drag.cardH || 232;
+  const dy = drag.dy;
+  const absDy = Math.abs(dy);
+  const sign = dy < 0 ? -1 : 1;
+  // Nonlinear rubber resistance curve so the dragged card feels weighty and elastic
+  const dampedY = sign * (absDy / (1 + absDy / (h * 0.92)));
+  const prog = Math.min(1, absDy / (h * 0.56));
+  const frontScale = 1 - prog * 0.068;
+  const frontOpacity = 1 - prog * 0.12;
+
+  const targetDelta = dy < 0 ? 1 : -1;
+  const incomingIdx = (toolStackIdx + targetDelta + len) % len;
+  const inY = 12 * (1 - prog * 0.72);
+  const inScale = 0.955 + prog * 0.036;
+  const inOpacity = 0.72 + prog * 0.25;
+
+  drag.lastPose = {
+    startY: dampedY,
+    startScale: frontScale,
+    startOpacity: frontOpacity,
+    inStartY: inY,
+    inStartScale: inScale,
+    inStartOpacity: inOpacity,
+  };
+
+  cards.forEach((card, i) => {
+    if (i === toolStackIdx) {
+      card.style.transform = 'translate3d(0, ' + dampedY.toFixed(1) + 'px, 0) scale(' + frontScale.toFixed(4) + ')';
+      card.style.opacity = frontOpacity.toFixed(3);
+      card.style.zIndex = '6';
+    } else if (i === incomingIdx) {
+      card.style.transform = 'translate3d(0, ' + inY.toFixed(1) + 'px, 0) scale(' + inScale.toFixed(4) + ')';
+      card.style.opacity = inOpacity.toFixed(3);
+      card.style.zIndex = '3';
+    } else {
+      card.style.transform = '';
+      card.style.opacity = '';
+      card.style.zIndex = '';
+    }
+  });
+}
+
+function clearLiveStackDrag(stackEl) {
+  if (stackDragRaf) { cancelAnimationFrame(stackDragRaf); stackDragRaf = 0; }
+  stackEl.classList.remove('is-dragging');
+  stackEl.querySelectorAll(':scope > .tool-card').forEach((c) => {
+    c.style.transform = '';
+    c.style.opacity = '';
+    c.style.zIndex = '';
+  });
+}
+
 function bindToolStackEvents() {
   if (stackEventsBound) return;
   const stackEl = document.getElementById('toolsStack');
@@ -3436,6 +3893,8 @@ function bindToolStackEvents() {
   stackEventsBound = true;
 
   if (stackEl) {
+    stackEl.addEventListener('dragstart', (e) => { e.preventDefault(); });
+
     stackEl.addEventListener('wheel', (e) => {
       if (e.ctrlKey || e.metaKey) return;
       if (toolsCache.length <= 1 || isShowcaseOpen || isOverviewOpen) return;
@@ -3444,32 +3903,89 @@ function bindToolStackEvents() {
         e.stopPropagation();
         if (Math.abs(e.deltaY) <= 6) return;
         const now = Date.now();
-        if (now - lastStackWheelAt < 340) return;
+        if (now - lastStackWheelAt < 400) return;
         lastStackWheelAt = now;
         stepToolStack(e.deltaY > 0 ? 1 : -1);
       }
     }, { passive: false });
 
-    stackEl.addEventListener('touchstart', (e) => {
-      if (!e.touches || e.touches.length !== 1 || toolsCache.length <= 1 || isShowcaseOpen || isOverviewOpen) {
-        stackTouchActive = false;
-        return;
-      }
-      stackTouchStartX = e.touches[0].clientX;
-      stackTouchStartY = e.touches[0].clientY;
-      stackTouchActive = true;
-    }, { passive: true });
+    /* Unified Pointer Vertical Swipe (Touch + Mouse Drag — native refresh-rate rAF tracking, zero global touchmove block) */
+    stackEl.addEventListener('pointerdown', (e) => {
+      if (toolsCache.length <= 1 || isShowcaseOpen || isOverviewOpen) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      stackDrag = {
+        id: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        lastY: e.clientY,
+        lastT: performance.now(),
+        dy: 0,
+        velY: 0,
+        axis: '',
+        cardH: stackEl.offsetHeight || 232,
+        captured: false,
+        lastPose: null,
+      };
+    });
 
-    stackEl.addEventListener('touchend', (e) => {
-      if (!stackTouchActive) return;
-      stackTouchActive = false;
-      if (!e.changedTouches || !e.changedTouches.length || toolsCache.length <= 1 || isShowcaseOpen || isOverviewOpen) return;
-      const dx = e.changedTouches[0].clientX - stackTouchStartX;
-      const dy = e.changedTouches[0].clientY - stackTouchStartY;
-      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        stepToolStack(dx < 0 ? 1 : -1);
+    stackEl.addEventListener('pointermove', (e) => {
+      if (!stackDrag || e.pointerId !== stackDrag.id) return;
+      const dx = e.clientX - stackDrag.startX;
+      const dy = e.clientY - stackDrag.startY;
+
+      if (!stackDrag.axis) {
+        if (Math.abs(dy) < 7 && Math.abs(dx) < 7) return;
+        if (Math.abs(dy) >= Math.abs(dx) * 1.1) {
+          stackDrag.axis = 'y';
+          cancelStackAnims();
+          stackEl.classList.add('is-dragging');
+          try { stackEl.setPointerCapture(e.pointerId); stackDrag.captured = true; } catch (err) {}
+        } else {
+          stackDrag.axis = 'x';
+          return;
+        }
       }
-    }, { passive: true });
+      if (stackDrag.axis !== 'y') return;
+
+      const now = performance.now();
+      const dt = Math.max(1, now - stackDrag.lastT);
+      const instVel = (e.clientY - stackDrag.lastY) / dt;
+      stackDrag.velY = stackDrag.velY * 0.55 + instVel * 0.45;
+      stackDrag.lastY = e.clientY;
+      stackDrag.lastT = now;
+      stackDrag.dy = dy;
+
+      if (!stackDragRaf) {
+        stackDragRaf = requestAnimationFrame(() => {
+          stackDragRaf = 0;
+          if (stackDrag && stackDrag.axis === 'y') applyLiveStackDrag(stackEl, stackDrag);
+        });
+      }
+    });
+
+    const finishPointerDrag = (e, cancelled) => {
+      if (!stackDrag || e.pointerId !== stackDrag.id) return;
+      const drag = stackDrag;
+      stackDrag = null;
+      if (drag.captured) {
+        try { stackEl.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      if (drag.axis !== 'y') return;
+
+      suppressStackClickUntil = Date.now() + 320;
+      const dy = drag.dy;
+      const committed = !cancelled && (Math.abs(dy) >= 38 || (Math.abs(drag.velY) >= 0.36 && Math.abs(dy) >= 16));
+      const pose = drag.lastPose;
+      clearLiveStackDrag(stackEl);
+
+      if (committed) {
+        // Swiped UP (dy < 0) -> front card glides UP (-1) and next card replaces it; Swiped DOWN (dy > 0) -> front card glides DOWN (+1)
+        stepToolStack(dy < 0 ? 1 : -1, pose);
+      }
+    };
+
+    stackEl.addEventListener('pointerup', (e) => finishPointerDrag(e, false));
+    stackEl.addEventListener('pointercancel', (e) => finishPointerDrag(e, true));
   }
 
   if (overviewEl) {
@@ -3492,10 +4008,11 @@ function renderTools() {
     const extAttrs = p.isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
     const cls = 'tool-card' + (p.hasCover ? ' has-cover' : '') + (p.isMusicFav ? ' is-music-fav' : '') + p.themeCls;
     return (
-      '<a class="' + cls + '" data-tool-id="' + escapeHtml(tool.id || p.code) + '" data-stack-pos="hidden" href="' + escapeHtml(tool.href || '#') + '"' + extAttrs + ' onclick="handleStackedToolClick(event, this, ' + idx + ')">' +
+      '<a class="' + cls + '" draggable="false" data-tool-id="' + escapeHtml(tool.id || p.code) + '" data-stack-pos="hidden" href="' + escapeHtml(tool.href || '#') + '"' + extAttrs + ' onclick="handleStackedToolClick(event, this, ' + idx + ')">' +
         p.coverHtml +
+        p.heroHtml +
         '<div class="tool-content">' +
-          '<div class="tool-top"><span class="tool-idx">' + p.code + '</span><span class="tool-enter"><span>' + escapeHtml(p.ctaLabel) + '</span>' + p.arrowSvg + '</span></div>' +
+          '<div class="tool-top"><div class="tool-top-l"><span class="tool-idx">' + p.code + '</span>' + p.topLeftExtra + '</div><span class="tool-enter"><span>' + escapeHtml(p.ctaLabel) + '</span>' + p.arrowSvg + '</span></div>' +
           '<div class="tool-copy"><h2 class="tool-name">' + escapeHtml(tool.title) + '</h2>' + (tool.subtitle ? '<p class="tool-sub">' + escapeHtml(tool.subtitle) + '</p>' : '') + '</div>' +
           p.bottomHtml +
         '</div>' +
@@ -3506,7 +4023,7 @@ function renderTools() {
   if (railEl) {
     railEl.innerHTML = toolsCache.length > 1
       ? toolsCache.map((tool, idx) =>
-          '<button type="button" class="stack-rail-dot" onclick="selectToolIndex(' + idx + ')" aria-label="切换到第 ' + (idx + 1) + ' 张：' + escapeHtml(tool.title || '') + '" title="' + escapeHtml(tool.title || '') + '"></button>'
+          '<button type="button" class="stack-rail-dot" onclick="selectToolIndex(' + idx + ', true)" aria-label="切换到第 ' + (idx + 1) + ' 张：' + escapeHtml(tool.title || '') + '" title="' + escapeHtml(tool.title || '') + '"></button>'
         ).join('')
       : '';
   }
@@ -3537,8 +4054,9 @@ function renderToolsOverview() {
       '<article class="ov-item' + (isActive ? ' is-active' : '') + '" data-ov-idx="' + idx + '">' +
         '<div class="' + prevCls + '">' +
           p.coverHtml +
+          p.heroHtml +
           '<div class="tool-content">' +
-            '<div class="tool-top"><span class="tool-idx">' + p.code + '</span>' + (isActive ? '<span class="ov-pin-pill">当前置顶</span>' : '') + '</div>' +
+            '<div class="tool-top"><div class="tool-top-l"><span class="tool-idx">' + p.code + '</span>' + p.topLeftExtra + '</div>' + (isActive ? '<span class="ov-pin-pill">当前置顶</span>' : '') + '</div>' +
             '<div class="tool-copy"><h3 class="tool-name">' + escapeHtml(tool.title) + '</h3>' + (tool.subtitle ? '<p class="tool-sub">' + escapeHtml(tool.subtitle) + '</p>' : '') + '</div>' +
             p.bottomHtml +
           '</div>' +
