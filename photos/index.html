@@ -680,6 +680,8 @@ const ALL_PHOTOS = Array.isArray(window.SITE_PHOTOS) ? window.SITE_PHOTOS : [];
 let activeCategory = '全部';
 let filteredPhotos = ALL_PHOTOS.slice();
 let lbIdx = -1;
+let lbReqId = 0;
+const lbDecodedSet = new Set();
 let toastTimer = null;
 let activeThemeVT = null;
 let activeThemeVeilAnim = null;
@@ -957,6 +959,14 @@ function formatAspectLabel(w, h) {
   return ratioTxt + (r > 1.05 ? ' 横构图' : r < 0.95 ? ' 竖构图' : ' 方构图');
 }
 
+function preloadLbUrl(url) {
+  if (!url || lbDecodedSet.has(url)) return;
+  const pre = new Image();
+  pre.decoding = 'async';
+  pre.onload = () => { lbDecodedSet.add(url); };
+  pre.src = url;
+}
+
 function renderLightboxFrame() {
   const p = filteredPhotos[lbIdx];
   if (!p) return;
@@ -968,10 +978,37 @@ function renderLightboxFrame() {
   const setBgBtn = document.getElementById('lbSetBgBtn');
 
   if (img) {
-    img.style.opacity = '0.35';
-    img.onload = () => { img.style.opacity = '1'; };
-    img.src = assetUrl(p.src);
+    const targetUrl = assetUrl(p.src);
+    const myReq = ++lbReqId;
     img.alt = p.title || '';
+    if (img.dataset.loadedSrc === targetUrl) {
+      img.style.opacity = '1';
+    } else if (lbDecodedSet.has(targetUrl)) {
+      img.src = targetUrl;
+      img.dataset.loadedSrc = targetUrl;
+      img.style.opacity = '1';
+    } else {
+      img.style.opacity = '0';
+      const loader = new Image();
+      loader.decoding = 'async';
+      loader.onload = () => {
+        const done = () => {
+          lbDecodedSet.add(targetUrl);
+          if (lbReqId !== myReq) return;
+          img.src = targetUrl;
+          img.dataset.loadedSrc = targetUrl;
+          img.style.opacity = '1';
+        };
+        if (typeof loader.decode === 'function') loader.decode().then(done, done);
+        else done();
+      };
+      loader.src = targetUrl;
+    }
+    // Preload adjacent lightbox images for instant stepping
+    if (filteredPhotos.length > 1) {
+      preloadLbUrl(assetUrl(filteredPhotos[(lbIdx + 1) % filteredPhotos.length].src));
+      preloadLbUrl(assetUrl(filteredPhotos[(lbIdx - 1 + filteredPhotos.length) % filteredPhotos.length].src));
+    }
   }
   if (idxEl) idxEl.textContent = (lbIdx + 1) + ' / ' + filteredPhotos.length;
   if (titleEl) titleEl.textContent = p.title || '';

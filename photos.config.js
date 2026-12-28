@@ -11,6 +11,7 @@
  * - w / h:        真实像素宽高
  * - asBackground: 是否参与主页随机背景与下滑渐进观赏轮播
  * - bgPos:        全屏铺满时的视觉焦点（CSS object-position）
+ * - glow:         完整展示模式下四周零开销 CSS 氛围色调
  * - exif:         真实拍摄 EXIF 信息（填入任意字段即可自动在全屏观赏栏与灯箱中显示）：
  *                 { camera, lens, focal, aperture, shutter, iso, location, date }
  */
@@ -25,6 +26,7 @@ window.SITE_PHOTOS = [
     h: 1333,
     asBackground: true,
     bgPos: '52% 38%',
+    glow: 'rgba(138, 44, 58, 0.42)',
     exif: { location: '海口' },
   },
   {
@@ -38,6 +40,7 @@ window.SITE_PHOTOS = [
     asBackground: true,
     preferDarkInit: true,
     bgPos: '56% 42%',
+    glow: 'rgba(54, 62, 108, 0.44)',
     exif: {},
   },
   {
@@ -50,6 +53,7 @@ window.SITE_PHOTOS = [
     h: 1124,
     asBackground: true,
     bgPos: '60% 54%',
+    glow: 'rgba(72, 92, 138, 0.44)',
     exif: { location: '三亚' },
   },
   {
@@ -62,6 +66,7 @@ window.SITE_PHOTOS = [
     h: 2000,
     asBackground: true,
     bgPos: '46% 62%',
+    glow: 'rgba(84, 68, 128, 0.46)',
     exif: { location: '海口' },
   },
   {
@@ -74,6 +79,7 @@ window.SITE_PHOTOS = [
     h: 857,
     asBackground: true,
     bgPos: '58% 58%',
+    glow: 'rgba(136, 86, 48, 0.44)',
     exif: { location: '海口' },
   },
   {
@@ -86,6 +92,7 @@ window.SITE_PHOTOS = [
     h: 2000,
     asBackground: true,
     bgPos: '48% 54%',
+    glow: 'rgba(28, 118, 146, 0.44)',
     exif: {},
   },
   {
@@ -98,6 +105,7 @@ window.SITE_PHOTOS = [
     h: 1333,
     asBackground: true,
     bgPos: '58% 48%',
+    glow: 'rgba(54, 110, 142, 0.40)',
     exif: {},
   },
   {
@@ -110,6 +118,7 @@ window.SITE_PHOTOS = [
     h: 660,
     asBackground: true,
     bgPos: '50% 62%',
+    glow: 'rgba(56, 88, 132, 0.44)',
     exif: { location: '三亚' },
   },
   {
@@ -122,6 +131,7 @@ window.SITE_PHOTOS = [
     h: 2000,
     asBackground: true,
     bgPos: '52% 48%',
+    glow: 'rgba(84, 96, 112, 0.40)',
     exif: { location: '广州' },
   },
   {
@@ -134,6 +144,7 @@ window.SITE_PHOTOS = [
     h: 2000,
     asBackground: true,
     bgPos: '50% 62%',
+    glow: 'rgba(82, 74, 52, 0.42)',
     exif: {},
   },
   {
@@ -146,6 +157,7 @@ window.SITE_PHOTOS = [
     h: 857,
     asBackground: true,
     bgPos: '46% 52%',
+    glow: 'rgba(42, 102, 144, 0.44)',
     exif: { location: '海口' },
   },
   {
@@ -158,6 +170,7 @@ window.SITE_PHOTOS = [
     h: 2000,
     asBackground: true,
     bgPos: '52% 46%',
+    glow: 'rgba(56, 106, 134, 0.42)',
     exif: { location: '上海' },
   },
   {
@@ -171,6 +184,7 @@ window.SITE_PHOTOS = [
     asBackground: true,
     preferDarkInit: true,
     bgPos: '62% 54%',
+    glow: 'rgba(136, 70, 32, 0.44)',
     exif: {},
   },
   {
@@ -183,6 +197,7 @@ window.SITE_PHOTOS = [
     h: 2000,
     asBackground: true,
     bgPos: '52% 60%',
+    glow: 'rgba(52, 104, 118, 0.40)',
     exif: { location: '海口' },
   },
   {
@@ -195,6 +210,7 @@ window.SITE_PHOTOS = [
     h: 1333,
     asBackground: true,
     bgPos: '64% 44%',
+    glow: 'rgba(52, 66, 92, 0.42)',
     exif: {},
   },
   {
@@ -207,6 +223,7 @@ window.SITE_PHOTOS = [
     h: 2000,
     asBackground: true,
     bgPos: '48% 48%',
+    glow: 'rgba(72, 104, 134, 0.40)',
     exif: {},
   },
   {
@@ -219,6 +236,7 @@ window.SITE_PHOTOS = [
     h: 2000,
     asBackground: true,
     bgPos: '44% 52%',
+    glow: 'rgba(42, 106, 118, 0.42)',
     exif: {},
   },
 ];

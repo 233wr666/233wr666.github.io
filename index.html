@@ -189,6 +189,7 @@
   .cinema-track {
     position: absolute;
     inset: 0;
+    z-index: 1;
     display: flex;
     width: 300%;
     height: 100%;
@@ -196,7 +197,7 @@
     will-change: transform;
   }
   .cinema-track.is-sliding {
-    transition: transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .cinema-slide {
@@ -205,45 +206,81 @@
     height: 100%;
     flex: 0 0 33.333333%;
     overflow: hidden;
-    background: #06070c;
+    background: radial-gradient(ellipse 84% 72% at 50% 47%, var(--slide-glow, rgba(36, 52, 82, 0.42)) 0%, #06070c 78%);
     display: flex;
     align-items: center;
     justify-content: center;
     user-select: none;
+    contain: layout style paint;
   }
-  /* Soft ambient photo glow revealed cleanly behind letterbox margins as photo pulls back to full uncropped frame */
-  .slide-ambient {
+  .cinema-slide.is-loading::after {
+    content: "";
     position: absolute;
-    inset: 0;
     z-index: 1;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: blur(44px) saturate(1.22) brightness(0.38);
-    transform: scale3d(1.16, 1.16, 1);
-    pointer-events: none;
-    -webkit-user-drag: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    border-top-color: rgba(255, 255, 255, 0.72);
+    animation: slideSpin 720ms linear infinite;
   }
+  @keyframes slideSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Sharp hero photo: ZERO live filter -> pure GPU matrix transform (60/120fps on mobile!) */
   .slide-photo {
     position: relative;
     z-index: 2;
-    width: var(--sp-w, 100vw);
-    height: var(--sp-h, 100vh);
+    width: var(--sp-w, 100%);
+    height: var(--sp-h, 100%);
     max-width: none;
     max-height: none;
     flex-shrink: 0;
-    object-fit: fill;
+    object-fit: contain;
     display: block;
-    border-radius: var(--sc-frame-r, 0px);
-    box-shadow: 0 24px 76px rgba(0, 0, 0, var(--sc-frame-sh, 0));
-    /* Continuously morphed from full-bleed cover (p=0) -> 100% uncropped complete frame (p=1) */
+    border-radius: 10px;
     transform: translate3d(var(--sp-x, 0px), var(--sp-y, 0px), 0) scale3d(var(--sp-s, 1), var(--sp-s, 1), 1);
-    filter: var(--sc-img-filter, blur(8px) saturate(1.06));
-    will-change: filter, transform;
+    transition: opacity 200ms var(--ease-decel);
+    will-change: transform;
     -webkit-user-drag: none;
   }
+  html[data-showcase="true"] .slide-photo {
+    box-shadow: 0 20px 64px rgba(0, 0, 0, 0.56);
+  }
+  html[data-fill="true"] .slide-photo {
+    border-radius: 0;
+    box-shadow: none;
+  }
   html[data-fit-anim="true"] .slide-photo {
-    transition: transform 420ms var(--ease-decel), border-radius 320ms var(--ease-decel), box-shadow 320ms var(--ease-decel);
+    transition: transform 400ms var(--ease-decel), opacity 200ms var(--ease-decel);
+  }
+
+  /* Single GPU-cached STATIC blur veil: blur radius NEVER mutates during scroll, only pure GPU opacity fades 1 -> 0 */
+  .bg-blur-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: var(--sc-blur-op, 1);
+    will-change: opacity;
+  }
+  html[data-blur-off="true"] .bg-blur-layer {
+    visibility: hidden;
+  }
+  .bg-blur-layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: blur(10px) saturate(1.08);
+    transform: scale3d(1.06, 1.06, 1);
+    transition: opacity 260ms var(--ease-decel);
+    -webkit-user-drag: none;
+  }
+  [data-theme="light"] .bg-blur-layer img {
+    filter: blur(10px) brightness(1.12) saturate(1.18);
   }
 
   /* Optical Scrim above photos (dissolves smoothly with scroll progress) */
@@ -1020,8 +1057,10 @@
     .sc-dots { justify-content: flex-start; gap: 4.5px; max-width: 72vw; }
     .sc-dot { width: 5.5px; height: 5.5px; }
     .sc-dot.active { width: 16px; }
-    .sc-arrow { width: 40px; height: 40px; }
+    .sc-arrow { width: 40px; height: 40px; backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(10, 11, 16, 0.66); }
     .sc-arrow .ico { width: 18px; height: 18px; }
+    .sc-pill, .sc-exif-chip { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(10, 11, 16, 0.68); }
+    .cinema-track.is-sliding { transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1); }
     .tool-card.has-cover .tool-cover-scrim {
       background:
         linear-gradient(96deg, rgba(var(--ct-scrim), 0.92) 0%, rgba(var(--ct-scrim), 0.78) 54%, rgba(var(--ct-scrim), 0.30) 86%, rgba(var(--ct-scrim), 0.12) 100%),
@@ -1034,13 +1073,14 @@
 </style>
 </head>
 <body>
-  <!-- Unified 3-Slot Seamless Infinite Photo Stage (Serves BOTH full-bleed background & complete uncropped showcase) -->
+  <!-- Unified 3-Slot Seamless Infinite Photo Stage (Zero live blur re-rasterization, 60/120fps GPU transforms) -->
   <div class="bg-photo-stage" id="bgPhotoStage" aria-hidden="true">
     <div class="cinema-track" id="cinemaTrack">
-      <div class="cinema-slide"><img class="slide-ambient" alt="" decoding="async" aria-hidden="true" /><img class="slide-photo" alt="" decoding="async" /></div>
-      <div class="cinema-slide"><img class="slide-ambient" alt="" decoding="async" aria-hidden="true" /><img class="slide-photo" alt="" decoding="async" /></div>
-      <div class="cinema-slide"><img class="slide-ambient" alt="" decoding="async" aria-hidden="true" /><img class="slide-photo" alt="" decoding="async" /></div>
+      <div class="cinema-slide"><img class="slide-photo" alt="" decoding="async" /></div>
+      <div class="cinema-slide"><img class="slide-photo" alt="" decoding="async" /></div>
+      <div class="cinema-slide"><img class="slide-photo" alt="" decoding="async" /></div>
     </div>
+    <div class="bg-blur-layer" id="bgBlurLayer"><img id="bgBlurImg" alt="" decoding="async" /></div>
     <div class="bg-photo-scrim"></div>
     <div class="showcase-vignette"></div>
   </div>
@@ -1237,13 +1277,20 @@ let isSliding = false;
 let lastHorizWheelAt = 0;
 let slideDoneTimer = null;
 let activeSlideEndHandler = null;
+let activeTrackFinish = null;
+let snapBackTimer = null;
 let scrollProgress = 0;
 let homeScrollRoom = 0;
 let runwayHeight = 760;
+let lastLayoutVw = 0;
+let lastLayoutVh = 0;
 let scrollRafId = 0;
 let scrollAnimId = 0;
 let showcaseFillMode = false;
 let fitAnimTimer = null;
+const decodedSrcSet = new Set();
+const preloadingSrcSet = new Set();
+let blurReqId = 0;
 
 /* Critically-Damped Hydraulic Braking Scroll Physics State */
 let springActive = false;
@@ -1386,17 +1433,10 @@ function parseFocalPos(posStr) {
   return { fx: parseAxis(parts[0], 0.5), fy: parseAxis(parts[1], 0.5) };
 }
 
-function applySlideGeometry(slideEl, photo, p, fillMode) {
-  if (!slideEl || !photo) return;
-  const img = slideEl.querySelector('.slide-photo');
-  if (!img) return;
-
-  const vw = document.documentElement.clientWidth || window.innerWidth || 1280;
-  const vh = window.innerHeight || 720;
-  const w = photo.w || img.naturalWidth || 1920;
-  const h = photo.h || img.naturalHeight || 1080;
+function computeSlideGeom(photo, vw, vh) {
+  const w = photo.w || 1920;
+  const h = photo.h || 1080;
   const { fx, fy } = parseFocalPos(photo.bgPos);
-
   const isMobile = vw <= 640;
   const padX = isMobile ? 12 : Math.max(28, Math.min(72, Math.round(vw * 0.04)));
   const padTop = isMobile ? 64 : 68;
@@ -1405,54 +1445,168 @@ function applySlideGeometry(slideEl, photo, p, fillMode) {
   const safeH = Math.max(120, vh - padTop - padBottom);
   const dy1 = (padTop - padBottom) / 2;
 
-  // Exact 100% uncropped complete-frame box (W1 x H1) at p = 1
   const kContain = Math.min(safeW / w, safeH / h);
   const w1 = w * kContain;
   const h1 = h * kContain;
-
-  // Exact full-bleed cover ratio relative to (W1 x H1) at p = 0
   const kCover = Math.max(vw / w, vh / h);
   const sFill = kCover / kContain;
-  const sCoverHome = sFill * 1.055; // subtle overscan so 8px blur never leaks borders
+  const sCoverHome = sFill * 1.055;
+  return { vw, vh, w1, h1, sFill, sCoverHome, fx, fy, dy1 };
+}
+
+function updateSlideBoxMetrics(slideEl) {
+  if (!slideEl || !slideEl._photo) return;
+  const img = slideEl.querySelector('.slide-photo');
+  if (!img) return;
+  const vw = document.documentElement.clientWidth || window.innerWidth || 1280;
+  const vh = window.innerHeight || 720;
+  const g = computeSlideGeom(slideEl._photo, vw, vh);
+  slideEl._geom = g;
+  // Write layout dimensions ONLY when photo or viewport changes (never inside scroll loop!)
+  img.style.setProperty('--sp-w', g.w1.toFixed(2) + 'px');
+  img.style.setProperty('--sp-h', g.h1.toFixed(2) + 'px');
+}
+
+function applySlideTransformOnly(slideEl, p, fillMode) {
+  if (!slideEl || !slideEl._photo) return;
+  const img = slideEl.querySelector('.slide-photo');
+  if (!img) return;
+  if (!slideEl._geom) updateSlideBoxMetrics(slideEl);
+  const g = slideEl._geom;
 
   let s, dx, dy;
   if (fillMode && p >= 0.72) {
-    s = sFill;
-    const curW = w1 * s;
-    const curH = h1 * s;
-    dx = (0.5 - fx) * Math.max(0, curW - vw);
-    dy = (0.5 - fy) * Math.max(0, curH - vh);
+    s = g.sFill;
+    dx = (0.5 - g.fx) * Math.max(0, g.w1 * s - g.vw);
+    dy = (0.5 - g.fy) * Math.max(0, g.h1 * s - g.vh);
   } else {
     const t = smoothstep(0, 1, p);
-    // Constant-velocity geometric zoom from full-bleed cover (p=0) -> 100% complete frame (p=1)
-    s = Math.pow(sCoverHome, 1 - t);
-    const curW = w1 * s;
-    const curH = h1 * s;
-    dx = (0.5 - fx) * Math.max(0, curW - vw);
-    dy = (0.5 - fy) * Math.max(0, curH - vh) * (1 - t) + dy1 * t;
+    s = Math.pow(g.sCoverHome, 1 - t);
+    dx = (0.5 - g.fx) * Math.max(0, g.w1 * s - g.vw);
+    dy = (0.5 - g.fy) * Math.max(0, g.h1 * s - g.vh) * (1 - t) + g.dy1 * t;
   }
 
-  img.style.setProperty('--sp-w', w1.toFixed(2) + 'px');
-  img.style.setProperty('--sp-h', h1.toFixed(2) + 'px');
   img.style.setProperty('--sp-s', s.toFixed(4));
   img.style.setProperty('--sp-x', dx.toFixed(2) + 'px');
   img.style.setProperty('--sp-y', dy.toFixed(2) + 'px');
 }
 
+function preloadPhotoUrl(src) {
+  if (!src || decodedSrcSet.has(src) || preloadingSrcSet.has(src)) return;
+  preloadingSrcSet.add(src);
+  const pre = new Image();
+  pre.decoding = 'async';
+  pre.onload = () => {
+    const done = () => { decodedSrcSet.add(src); preloadingSrcSet.delete(src); };
+    if (typeof pre.decode === 'function') pre.decode().then(done, done);
+    else done();
+  };
+  pre.onerror = () => { preloadingSrcSet.delete(src); };
+  pre.src = src;
+}
+
+function preloadNeighbors() {
+  if (!photoPool.length) return;
+  [-2, -1, 1, 2].forEach((offset) => {
+    const p = photoPool[wrapIdx(curPhotoIdx + offset)];
+    if (p && p.src) preloadPhotoUrl(p.src);
+  });
+}
+
+function syncBlurLayerPhoto(photo) {
+  const blurImg = document.getElementById('bgBlurImg');
+  if (!blurImg || !photo || !photo.src) return;
+  blurImg.style.objectPosition = photo.bgPos || '50% 50%';
+  if (blurImg.dataset.loadedSrc === photo.src) return;
+
+  const myReq = ++blurReqId;
+  if (decodedSrcSet.has(photo.src)) {
+    blurImg.src = photo.src;
+    blurImg.dataset.loadedSrc = photo.src;
+    blurImg.style.opacity = '1';
+    return;
+  }
+
+  // Never flash an unrelated old photo while loading
+  blurImg.style.opacity = '0';
+  const loader = new Image();
+  loader.decoding = 'async';
+  loader.onload = () => {
+    const apply = () => {
+      decodedSrcSet.add(photo.src);
+      if (blurReqId !== myReq) return;
+      blurImg.src = photo.src;
+      blurImg.dataset.loadedSrc = photo.src;
+      blurImg.style.opacity = '1';
+    };
+    if (typeof loader.decode === 'function') loader.decode().then(apply, apply);
+    else apply();
+  };
+  loader.src = photo.src;
+}
+
 function setSlidePhoto(slideEl, photo) {
   if (!slideEl || !photo) return;
   slideEl._photo = photo;
+  slideEl.style.setProperty('--slide-glow', photo.glow || 'rgba(36, 52, 82, 0.42)');
+  updateSlideBoxMetrics(slideEl);
+  applySlideTransformOnly(slideEl, scrollProgress, showcaseFillMode);
+
   const img = slideEl.querySelector('.slide-photo');
-  const amb = slideEl.querySelector('.slide-ambient');
-  if (amb) {
-    if (amb.getAttribute('src') !== photo.src) amb.src = photo.src;
-    amb.style.objectPosition = photo.bgPos || '50% 50%';
+  if (!img) return;
+  img.alt = photo.title || '';
+
+  // Already showing this exact decoded image -> zero DOM churn, zero flicker
+  if (img.dataset.loadedSrc === photo.src) {
+    slideEl.classList.remove('is-loading');
+    img.style.opacity = '1';
+    return;
   }
-  if (img) {
-    if (img.getAttribute('src') !== photo.src) img.src = photo.src;
-    img.alt = photo.title || '';
+
+  const reqId = (slideEl._reqId = (slideEl._reqId || 0) + 1);
+
+  // Instant swap if already decoded in memory cache
+  if (decodedSrcSet.has(photo.src)) {
+    slideEl.classList.remove('is-loading');
+    img.src = photo.src;
+    img.dataset.loadedSrc = photo.src;
+    img.style.opacity = '1';
+    return;
   }
-  applySlideGeometry(slideEl, photo, scrollProgress, showcaseFillMode);
+
+  // CRITICAL: Hide stale recycled bitmap immediately so the wrong image can NEVER appear while downloading!
+  img.style.opacity = '0';
+  img.dataset.loadedSrc = '';
+  slideEl.classList.add('is-loading');
+
+  const loader = new Image();
+  loader.decoding = 'async';
+  loader.onload = () => {
+    const commit = () => {
+      decodedSrcSet.add(photo.src);
+      if (slideEl._reqId !== reqId) return; // stale async response discarded!
+      img.src = photo.src;
+      img.dataset.loadedSrc = photo.src;
+      slideEl.classList.remove('is-loading');
+      img.style.opacity = '1';
+    };
+    if (typeof loader.decode === 'function') loader.decode().then(commit, commit);
+    else commit();
+  };
+  loader.onerror = () => {
+    if (slideEl._reqId !== reqId) return;
+    slideEl.classList.remove('is-loading');
+  };
+  loader.src = photo.src;
+}
+
+function syncAllSlideMetrics() {
+  const track = document.getElementById('cinemaTrack');
+  if (!track) return;
+  for (let i = 0; i < track.children.length; i++) {
+    updateSlideBoxMetrics(track.children[i]);
+    applySlideTransformOnly(track.children[i], scrollProgress, showcaseFillMode);
+  }
 }
 
 function syncThreeSlots() {
@@ -1463,6 +1617,8 @@ function syncThreeSlots() {
   setSlidePhoto(slides[0], photoPool[wrapIdx(curPhotoIdx - 1)]);
   setSlidePhoto(slides[1], photoPool[wrapIdx(curPhotoIdx)]);
   setSlidePhoto(slides[2], photoPool[wrapIdx(curPhotoIdx + 1)]);
+  syncBlurLayerPhoto(photoPool[curPhotoIdx]);
+  preloadNeighbors();
   syncPhotoMetadataUI();
 }
 
@@ -1593,28 +1749,38 @@ function initPhotoStage() {
   syncThreeSlots();
 
   const stage = document.getElementById('bgPhotoStage');
-  const centerImg = document.querySelector('#cinemaTrack .cinema-slide:nth-child(2) .slide-photo');
   const revealStage = () => { if (stage) stage.classList.add('ready'); };
-  if (centerImg && centerImg.complete && centerImg.naturalWidth > 0) {
+  const curSrc = photoPool[curPhotoIdx] && photoPool[curPhotoIdx].src;
+  if (!curSrc || decodedSrcSet.has(curSrc)) {
     requestAnimationFrame(revealStage);
-  } else if (centerImg) {
-    centerImg.addEventListener('load', revealStage, { once: true });
-    setTimeout(revealStage, 700);
   } else {
-    revealStage();
+    const probe = new Image();
+    probe.onload = () => { decodedSrcSet.add(curSrc); revealStage(); };
+    probe.onerror = revealStage;
+    probe.src = curSrc;
+    setTimeout(revealStage, 550);
   }
 }
 
-/* Seamless Infinite Horizontal Slide (DOM node rotation = ZERO image flicker!) */
+/* Seamless Infinite Horizontal Slide (DOM node rotation + rapid-click finish + zero stale image!) */
 function runTrackSlide(dir, targetIdx, restageAllNeighbors) {
   const track = document.getElementById('cinemaTrack');
   if (!track || photoPool.length <= 1) return;
 
+  if (snapBackTimer) { clearTimeout(snapBackTimer); snapBackTimer = null; }
+  // If a slide is already mid-flight, commit it cleanly first so rapid clicks/swipes NEVER drop or desync!
+  if (isSliding && typeof activeTrackFinish === 'function') {
+    activeTrackFinish();
+  }
   if (slideDoneTimer) { clearTimeout(slideDoneTimer); slideDoneTimer = null; }
   if (activeSlideEndHandler) {
     track.removeEventListener('transitionend', activeSlideEndHandler);
     activeSlideEndHandler = null;
   }
+
+  // Ensure incoming slide has up-to-date transform matching current scroll progress before sliding in
+  const incomingSlot = dir > 0 ? track.children[2] : track.children[0];
+  if (incomingSlot) applySlideTransformOnly(incomingSlot, scrollProgress, showcaseFillMode);
 
   isSliding = true;
   try { sessionStorage.removeItem(PINNED_BG_KEY); } catch (e) {}
@@ -1624,6 +1790,7 @@ function runTrackSlide(dir, targetIdx, restageAllNeighbors) {
   const finish = () => {
     if (finished) return;
     finished = true;
+    activeTrackFinish = null;
     if (slideDoneTimer) { clearTimeout(slideDoneTimer); slideDoneTimer = null; }
     if (activeSlideEndHandler) {
       track.removeEventListener('transitionend', activeSlideEndHandler);
@@ -1652,9 +1819,12 @@ function runTrackSlide(dir, targetIdx, restageAllNeighbors) {
       setSlidePhoto(track.firstElementChild, photoPool[wrapIdx(curPhotoIdx - 1)]);
     }
 
+    syncBlurLayerPhoto(photoPool[curPhotoIdx]);
+    preloadNeighbors();
     syncPhotoMetadataUI();
     isSliding = false;
   };
+  activeTrackFinish = finish;
 
   if (reduced) {
     finish();
@@ -1668,18 +1838,21 @@ function runTrackSlide(dir, targetIdx, restageAllNeighbors) {
   track.addEventListener('transitionend', activeSlideEndHandler);
   track.classList.add('is-sliding');
   track.style.transform = dir > 0 ? 'translate3d(-66.666667%, 0, 0)' : 'translate3d(0%, 0, 0)';
-  slideDoneTimer = setTimeout(finish, 720);
+  slideDoneTimer = setTimeout(finish, 520);
 }
 
 function slidePhoto(dir) {
-  if (isSliding || photoPool.length <= 1) return;
+  if (photoPool.length <= 1) return;
+  if (isSliding && typeof activeTrackFinish === 'function') activeTrackFinish();
   const step = dir > 0 ? 1 : -1;
   runTrackSlide(step, wrapIdx(curPhotoIdx + step), false);
 }
 
 function jumpToPhoto(targetIdx) {
   targetIdx = wrapIdx(targetIdx);
-  if (targetIdx === curPhotoIdx || isSliding || photoPool.length <= 1) return;
+  if (photoPool.length <= 1) return;
+  if (isSliding && typeof activeTrackFinish === 'function') activeTrackFinish();
+  if (targetIdx === curPhotoIdx) return;
   const track = document.getElementById('cinemaTrack');
   if (!track) return;
   const n = photoPool.length;
@@ -1687,7 +1860,7 @@ function jumpToPhoto(targetIdx) {
   const bwdSteps = (curPhotoIdx - targetIdx + n) % n;
   const dir = fwdSteps <= bwdSteps ? 1 : -1;
 
-  // Pre-stage target photo into the adjacent slot so even multi-step dot jumps slide seamlessly!
+  // Stage target photo into the adjacent slot (stale old bitmap hidden immediately if still fetching!)
   const targetSlot = dir > 0 ? track.children[2] : track.children[0];
   setSlidePhoto(targetSlot, photoPool[targetIdx]);
   runTrackSlide(dir, targetIdx, true);
@@ -1698,6 +1871,12 @@ function shuffleBgPhoto() {
   const candidates = [];
   for (let i = 0; i < photoPool.length; i++) if (i !== curPhotoIdx) candidates.push(i);
   const pick = candidates[Math.floor(Math.random() * candidates.length)];
+  if (scrollProgress < 0.72) {
+    // On homepage blurred state, update blur layer & slots cleanly without redundant behind-blur slide
+    curPhotoIdx = pick;
+    syncThreeSlots();
+    return;
+  }
   jumpToPhoto(pick);
 }
 
@@ -1708,14 +1887,22 @@ function smoothstep(edge0, edge1, x) {
   return t * t * (3 - 2 * t);
 }
 
-function recalcScrollMetrics() {
+function recalcScrollMetrics(force) {
+  const vw = document.documentElement.clientWidth || window.innerWidth || 1280;
+  const vh = window.innerHeight || 800;
+  // On mobile, ignore minor browser URL-bar collapse height jitter (<140px) while width is unchanged
+  if (!force && vw <= 640 && vw === lastLayoutVw && Math.abs(vh - lastLayoutVh) < 140) {
+    return;
+  }
+  lastLayoutVw = vw;
+  lastLayoutVh = vh;
   const wrap = document.getElementById('homeStickyWrap');
   const runway = document.getElementById('focusRunway');
-  const vh = window.innerHeight || 800;
   const homeH = wrap ? wrap.offsetHeight : vh;
   homeScrollRoom = Math.max(0, homeH - vh);
   runwayHeight = Math.max(240, runway ? runway.offsetHeight : Math.round(vh * 0.88));
   if (wrap) wrap.style.setProperty('--home-sticky-top', (-homeScrollRoom) + 'px');
+  syncAllSlideMetrics();
 }
 
 function getMaxScrollY() {
@@ -1745,40 +1932,29 @@ function applyScrollProgress(overrideY) {
 
   const reduced = REDUCED_MOTION_MQ && REDUCED_MOTION_MQ.matches;
 
-  // 1. Continuous optical lens focus rack across full [0, 1]
-  const focusT = Math.pow(p, 0.92);
-  const blurPx = (1 - focusT) * 8;
-  const isLight = siteState.resolvedTheme === 'light';
-  let filterVal = 'none';
-  if (p < 0.992) {
-    if (isLight) {
-      const bright = 1 + (1 - focusT) * 0.12;
-      const sat = 1 + (1 - focusT) * 0.16;
-      filterVal = 'blur(' + blurPx.toFixed(2) + 'px) brightness(' + bright.toFixed(3) + ') saturate(' + sat.toFixed(3) + ')';
-    } else {
-      const sat = 1 + (1 - focusT) * 0.06;
-      filterVal = 'blur(' + blurPx.toFixed(2) + 'px) saturate(' + sat.toFixed(3) + ')';
-    }
-  }
+  // 1. Static-blur veil pure-GPU opacity fade (ZERO live blur re-rasterization!)
+  const blurOp = 1 - smoothstep(0.0, 0.78, p);
+  const blurOff = p >= 0.82;
 
   // 2. Auto-clear manual fill toggle when scrolling back toward homepage
   if (p < 0.62 && showcaseFillMode) {
     showcaseFillMode = false;
+    root.removeAttribute('data-fill');
     const fitBtn = document.getElementById('scFitBtn');
     const fitLbl = document.getElementById('scFitLbl');
     if (fitBtn) fitBtn.classList.remove('active');
     if (fitLbl) fitLbl.textContent = '铺满全屏';
   }
 
-  // 3. Per-slide continuous geometry morph: full-bleed cover (p=0) <-> 100% uncropped complete frame (p=1)
+  // 3. Hot-path GPU transform update on ONLY the visible center slide (neighbors synced on settle/slide)
   const track = document.getElementById('cinemaTrack');
-  if (track) {
-    for (let i = 0; i < track.children.length; i++) {
-      const slide = track.children[i];
-      if (slide && slide._photo) applySlideGeometry(slide, slide._photo, p, showcaseFillMode);
+  if (track && track.children[1]) {
+    applySlideTransformOnly(track.children[1], p, showcaseFillMode);
+    if (p >= 0.72) {
+      if (track.children[0]) applySlideTransformOnly(track.children[0], p, showcaseFillMode);
+      if (track.children[2]) applySlideTransformOnly(track.children[2], p, showcaseFillMode);
     }
   }
-  const frameT = (showcaseFillMode && p >= 0.72) ? 0 : smoothstep(0.45, 0.96, p);
 
   // 4. Scrim dissolution & showcase cinema vignette
   const scrimOp = 1 - smoothstep(0.02, 0.84, p);
@@ -1793,9 +1969,7 @@ function applyScrollProgress(overrideY) {
   const uiIn = smoothstep(0.60, 1.0, p);
   const arrowIn = smoothstep(0.70, 1.0, p);
 
-  root.style.setProperty('--sc-img-filter', filterVal);
-  root.style.setProperty('--sc-frame-r', (frameT * 10).toFixed(1) + 'px');
-  root.style.setProperty('--sc-frame-sh', (frameT * 0.62).toFixed(3));
+  root.style.setProperty('--sc-blur-op', blurOp.toFixed(3));
   root.style.setProperty('--sc-scrim-op', scrimOp.toFixed(3));
   root.style.setProperty('--sc-vig-op', vigOp.toFixed(3));
   root.style.setProperty('--sc-home-op', (1 - homeFade).toFixed(3));
@@ -1808,6 +1982,9 @@ function applyScrollProgress(overrideY) {
   root.style.setProperty('--sc-ui-op', uiIn.toFixed(3));
   root.style.setProperty('--sc-ui-y', reduced ? '0px' : (((1 - uiIn) * 16).toFixed(1) + 'px'));
   root.style.setProperty('--sc-arrow-op', arrowIn.toFixed(3));
+
+  if (blurOff) root.setAttribute('data-blur-off', 'true');
+  else root.removeAttribute('data-blur-off');
 
   // 7. Crisp non-overlapping hit-test boundaries
   const homeInert = p > 0.38;
@@ -1953,18 +2130,21 @@ function exitShowcase() {
 
 function toggleShowcaseFit() {
   showcaseFillMode = !showcaseFillMode;
+  const root = document.documentElement;
+  if (showcaseFillMode) root.setAttribute('data-fill', 'true');
+  else root.removeAttribute('data-fill');
   const btn = document.getElementById('scFitBtn');
   const lbl = document.getElementById('scFitLbl');
   if (btn) btn.classList.toggle('active', showcaseFillMode);
   if (lbl) lbl.textContent = showcaseFillMode ? '完整展示' : '铺满全屏';
 
-  document.documentElement.setAttribute('data-fit-anim', 'true');
+  root.setAttribute('data-fit-anim', 'true');
   if (fitAnimTimer) clearTimeout(fitAnimTimer);
   applyScrollProgress(springActive ? springVisualY : undefined);
   fitAnimTimer = setTimeout(() => {
-    document.documentElement.removeAttribute('data-fit-anim');
+    root.removeAttribute('data-fit-anim');
     fitAnimTimer = null;
-  }, 520);
+  }, 460);
 
   if (scrollProgress < 0.98) enterShowcase();
 }
@@ -1984,12 +2164,13 @@ window.addEventListener('scroll', () => {
   scheduleScrollSync();
 
   if (!touchActive && touchDir !== 0 && curY > homeScrollRoom + 1 && curY < getMaxScrollY() - 1) {
-    scheduleMagneticSettle(200, touchDir);
+    // Wait until native OS touch momentum genuinely stops (280ms quiet) so we never fight OS scroll!
+    scheduleMagneticSettle(280, touchDir);
   }
 }, { passive: true });
 
 window.addEventListener('resize', () => {
-  recalcScrollMetrics();
+  recalcScrollMetrics(false);
   scheduleScrollSync();
 }, { passive: true });
 
@@ -2053,11 +2234,12 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowLeft') { e.preventDefault(); slidePhoto(-1); }
 });
 
-/* Touch Gestures: Native vertical drag + soft magnetic settle on release; Horizontal drag follows finger 1:1 */
+/* Touch Gestures: Lock horizontal swipe axis cleanly (zero vertical jitter!) + native vertical scroll with rest settle */
 let tStartX = 0, tStartY = 0, tAxis = '';
 window.addEventListener('touchstart', (e) => {
   touchActive = true;
   touchDir = 0;
+  if (snapBackTimer) { clearTimeout(snapBackTimer); snapBackTimer = null; }
   cancelProgrammaticScroll();
   if (!e.touches || e.touches.length !== 1) return;
   tStartX = e.touches[0].clientX;
@@ -2066,20 +2248,24 @@ window.addEventListener('touchstart', (e) => {
 }, { passive: true });
 
 window.addEventListener('touchmove', (e) => {
-  if (!isShowcaseOpen || isSliding || !e.touches || e.touches.length !== 1) return;
+  if (!isShowcaseOpen || !e.touches || e.touches.length !== 1) return;
   const dx = e.touches[0].clientX - tStartX;
   const dy = e.touches[0].clientY - tStartY;
-  if (!tAxis && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+  if (!tAxis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
     tAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (tAxis === 'x' && isSliding && typeof activeTrackFinish === 'function') {
+      activeTrackFinish();
+    }
   }
   if (tAxis === 'x') {
+    e.preventDefault(); // lock horizontal swipe cleanly without accidental vertical scroll fighting!
     const track = document.getElementById('cinemaTrack');
     if (track) {
       track.classList.remove('is-sliding');
       track.style.transform = 'translate3d(calc(-33.333333% + ' + dx + 'px), 0, 0)';
     }
   }
-}, { passive: true });
+}, { passive: false });
 
 window.addEventListener('touchend', (e) => {
   touchActive = false;
@@ -2088,14 +2274,17 @@ window.addEventListener('touchend', (e) => {
   const dy = e.changedTouches[0].clientY - tStartY;
 
   if (isShowcaseOpen && tAxis === 'x') {
-    if (Math.abs(dx) > 48) {
+    if (Math.abs(dx) > 42) {
       slidePhoto(dx < 0 ? 1 : -1);
     } else {
       const track = document.getElementById('cinemaTrack');
       if (track) {
         track.classList.add('is-sliding');
         track.style.transform = 'translate3d(-33.333333%, 0, 0)';
-        setTimeout(() => track.classList.remove('is-sliding'), 580);
+        snapBackTimer = setTimeout(() => {
+          track.classList.remove('is-sliding');
+          snapBackTimer = null;
+        }, 380);
       }
     }
     return;
@@ -2103,7 +2292,7 @@ window.addEventListener('touchend', (e) => {
 
   if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) {
     touchDir = dy < 0 ? 1 : -1;
-    scheduleMagneticSettle(220, touchDir);
+    scheduleMagneticSettle(280, touchDir);
   }
 }, { passive: true });
 
@@ -2361,7 +2550,7 @@ window.addEventListener('pageshow', (e) => {
     renderTools();
     renderPhotoPreview();
     initPhotoStage();
-    recalcScrollMetrics();
+    recalcScrollMetrics(true);
     applyScrollProgress();
   }
 });
@@ -2371,16 +2560,21 @@ applyTheme(true);
 renderTools();
 renderPhotoPreview();
 initPhotoStage();
-recalcScrollMetrics();
+recalcScrollMetrics(true);
 applyScrollProgress();
 playPageEntrance();
 
 if (typeof ResizeObserver === 'function') {
   const wrap = document.getElementById('homeStickyWrap');
+  let lastWrapH = wrap ? wrap.offsetHeight : 0;
   if (wrap) {
     new ResizeObserver(() => {
-      recalcScrollMetrics();
-      scheduleScrollSync();
+      const h = wrap.offsetHeight;
+      if (Math.abs(h - lastWrapH) >= 2) {
+        lastWrapH = h;
+        recalcScrollMetrics(true);
+        scheduleScrollSync();
+      }
     }).observe(wrap);
   }
 }
