@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light dark" />
+<title>个人网站</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='4' y1='4' x2='28' y2='28' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23818cf8'/%3E%3Cstop offset='55%25' stop-color='%2360a5fa'/%3E%3Cstop offset='100%25' stop-color='%23fbbf24'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0f'/%3E%3Cpath d='M16 5.2C16.75 11.45 20.55 15.25 26.8 16C20.55 16.75 16.75 20.55 16 26.8C15.25 20.55 11.45 16.75 5.2 16C11.45 15.25 15.25 11.45 16 5.2Z' fill='url(%23g)'/%3E%3C/svg%3E" />
+<script>
+(function () {
+  try {
+    var mode = localStorage.getItem('hub_theme_mode_v1');
+    if (mode !== 'light' && mode !== 'dark' && mode !== 'system') mode = 'system';
+    var resolved = mode === 'system'
+      ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : mode;
+    document.documentElement.setAttribute('data-theme', resolved);
+    document.documentElement.setAttribute('data-theme-mode', mode);
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root {
+    --font-sans: "Google Sans", "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, "Noto Sans SC", monospace;
+
+    --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    --ease-decel: cubic-bezier(0.16, 1, 0.3, 1);
+    --spring-snappy: linear(0.0000, 0.0367, 0.1261, 0.2431, 0.3700, 0.4944, 0.6088, 0.7090, 0.7931, 0.8612, 0.9144, 0.9544, 0.9832, 1.0028, 1.0152, 1.0221, 1.0250, 1.0252, 1.0236, 1.0209, 1.0178, 1.0146, 1.0115, 1.0088, 1.0064, 1.0044, 1.0000);
+
+    --bg: #ffffff;
+    --bg-glow: radial-gradient(62% 320px at 50% 0%, rgba(99, 102, 241, 0.065), rgba(26, 115, 232, 0.032) 48%, transparent 100%);
+    --grid-dot: rgba(24, 24, 27, 0.085);
+    --surface: #ffffff;
+    --surface-subtle: #f7f8fa;
+    --surface-muted: #f3f4f6;
+    --surface-hover: rgba(24, 24, 27, 0.04);
+    --border: rgba(24, 24, 27, 0.085);
+    --border-strong: rgba(24, 24, 27, 0.16);
+    --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.035), 0 6px 20px rgba(15, 23, 42, 0.03);
+    --card-shadow-hover: 0 10px 32px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+
+    --fg: #18181b;
+    --fg-secondary: #52525b;
+    --fg-muted: #71717a;
+    --primary: #1a73e8;
+    --primary-fg: #ffffff;
+    --primary-soft: rgba(26, 115, 232, 0.09);
+    --indigo: #6366f1;
+    --indigo-soft: rgba(99, 102, 241, 0.10);
+    --amber: #d97706;
+    --amber-soft: rgba(245, 158, 11, 0.12);
+    --teal: #0f766e;
+    --teal-soft: rgba(15, 118, 110, 0.10);
+
+    --radius-xs: 9px;
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --radius-pill: 999px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #000000;
+      --bg-glow: radial-gradient(60% 340px at 50% 0%, rgba(129, 140, 248, 0.11), rgba(96, 165, 250, 0.045) 48%, transparent 100%);
+      --grid-dot: rgba(255, 255, 255, 0.095);
+      --surface: #141418;
+      --surface-subtle: #101014;
+      --surface-muted: #1e1e24;
+      --surface-hover: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 4px 20px rgba(0, 0, 0, 0.45);
+      --card-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.11), 0 14px 40px rgba(0, 0, 0, 0.65);
+
+      --fg: #f0f1f5;
+      --fg-secondary: #a4a8b5;
+      --fg-muted: #787c8a;
+      --primary: #8ab4f8;
+      --primary-fg: #080a0f;
+      --primary-soft: rgba(138, 180, 248, 0.14);
+      --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --teal: #5eead4;
+      --teal-soft: rgba(94, 234, 212, 0.12);
+    }
+  }
+
+  [data-theme="dark"] {
+    --bg: #000000;
+    --bg-glow: radial-gradient(60% 340px at 50% 0%, rgba(129, 140, 248, 0.11), rgba(96, 165, 250, 0.045) 48%, transparent 100%);
+    --grid-dot: rgba(255, 255, 255, 0.095);
+    --surface: #141418;
+    --surface-subtle: #101014;
+    --surface-muted: #1e1e24;
+    --surface-hover: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 4px 20px rgba(0, 0, 0, 0.45);
+    --card-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.11), 0 14px 40px rgba(0, 0, 0, 0.65);
+
+    --fg: #f0f1f5;
+    --fg-secondary: #a4a8b5;
+    --fg-muted: #787c8a;
+    --primary: #8ab4f8;
+    --primary-fg: #080a0f;
+    --primary-soft: rgba(138, 180, 248, 0.14);
+    --indigo: #818cf8;
+    --indigo-soft: rgba(129, 140, 248, 0.16);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251, 191, 36, 0.14);
+    --teal: #5eead4;
+    --teal-soft: rgba(94, 234, 212, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    min-height: 100%;
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
+  }
+
+  body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    background-image: var(--bg-glow);
+    background-repeat: no-repeat;
+    overflow-x: hidden;
+  }
+
+  /* Subtle dot-grid backdrop fading organically near the hero */
+  .bg-dots {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(75% 420px at 50% 8%, #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+    -webkit-mask-image: radial-gradient(75% 420px at 50% 8%, #000 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+  }
+
+  /* Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: 62px;
+    padding: 0 clamp(18px, 4vw, 36px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--fg);
+    user-select: none;
+  }
+  .brand-star {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 8px rgba(138, 180, 248, 0.28));
+    transition: transform 520ms var(--spring-snappy), filter 240ms var(--ease-emphasized);
+  }
+  .brand:hover .brand-star {
+    transform: rotate(45deg) scale(1.08);
+    filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.38));
+  }
+  .brand-title {
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  /* Segmented Theme Switcher (synced with study hub) */
+  .theme-seg {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    padding: 3px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    --seg-n: 3;
+    --seg-idx: 0;
+    --seg-p: 3px;
+    --seg-g: 3px;
+  }
+  .seg-glider {
+    position: absolute;
+    top: var(--seg-p);
+    bottom: var(--seg-p);
+    left: var(--seg-p);
+    width: calc((100% - var(--seg-p) * 2 - var(--seg-g) * (var(--seg-n) - 1)) / var(--seg-n));
+    border-radius: var(--radius-xs);
+    background: var(--surface);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10);
+    pointer-events: none;
+    z-index: 0;
+    transform: translate3d(calc(var(--seg-idx) * 100% + var(--seg-idx) * var(--seg-g)), 0, 0);
+    transition: transform 460ms var(--spring-snappy);
+  }
+  .seg-glider.no-anim { transition: none !important; }
+  .theme-opt {
+    position: relative;
+    z-index: 1;
+    height: 28px;
+    padding: 0 10px;
+    border: none;
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: var(--fg-secondary);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: color 180ms var(--ease-emphasized);
+  }
+  .theme-opt:hover { color: var(--fg); }
+  .theme-opt.active { color: var(--fg); font-weight: 600; }
+  .theme-opt .ico { width: 13px; height: 13px; flex-shrink: 0; }
+
+  /* Main Container */
+  .page-main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: clamp(56px, 10vh, 108px) clamp(18px, 4vw, 32px) 64px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* Hero */
+  .hero {
+    margin-bottom: clamp(40px, 6.5vh, 60px);
+    animation: fadeUp 540ms var(--ease-decel) both;
+  }
+
+  .hero-name {
+    font-size: clamp(48px, 8.5vw, 76px);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+    color: var(--fg);
+  }
+
+  .hero-rule {
+    width: 44px;
+    height: 3px;
+    margin-top: 22px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, #818cf8 0%, #60a5fa 55%, #fbbf24 100%);
+    opacity: 0.9;
+  }
+
+  /* Section Header */
+  .section-wrap {
+    animation: fadeUp 620ms var(--ease-decel) 70ms both;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--fg-muted);
+  }
+
+  /* Featured Public Study Hub Card */
+  .hub-shell {
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: border-color 240ms var(--ease-emphasized), box-shadow 260ms var(--ease-emphasized);
+  }
+  .hub-shell:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .hub-hero-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 26px 28px;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+    transition: background-color 220ms var(--ease-emphasized);
+  }
+  .hub-hero-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(460px 180px at 0% 0%, rgba(129, 140, 248, 0.11), transparent 70%);
+    opacity: 0.7;
+    pointer-events: none;
+    transition: opacity 260ms var(--ease-emphasized);
+  }
+  .hub-hero-link:hover::before { opacity: 1; }
+  .hub-hero-link:hover { background: var(--surface-hover); }
+
+  .hub-left {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .hub-icon-box {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: var(--primary-soft);
+    border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    transition: transform 420ms var(--spring-snappy);
+  }
+  .hub-hero-link:hover .hub-icon-box {
+    transform: scale(1.06) rotate(-3deg);
+  }
+  .hub-icon-box svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .hub-meta {
+    min-width: 0;
+  }
+  .hub-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 5px;
+  }
+  .hub-title {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    line-height: 1.25;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 9px;
+    border-radius: var(--radius-pill);
+    background: var(--teal-soft);
+    color: var(--teal);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .hub-desc {
+    font-size: 13.5px;
+    color: var(--fg-secondary);
+    line-height: 1.5;
+  }
+
+  .hub-cta {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: var(--radius-pill);
+    background: var(--primary);
+    color: var(--primary-fg);
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    transition: transform 400ms var(--spring-snappy), filter 180ms var(--ease-emphasized);
+  }
+  .hub-hero-link:hover .hub-cta {
+    filter: brightness(1.06);
+    transform: translate3d(2px, 0, 0);
+  }
+  .hub-cta svg {
+    width: 15px;
+    height: 15px;
+    transition: transform 320ms var(--spring-snappy);
+  }
+  .hub-hero-link:hover .hub-cta svg {
+    transform: translate3d(2px, 0, 0);
+  }
+
+  /* Quick Subject Strip inside the card */
+  .subject-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--border);
+    background: var(--surface-subtle);
+  }
+
+  .subj-quick {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 24px;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 180ms var(--ease-emphasized);
+  }
+  .subj-quick + .subj-quick {
+    border-left: 1px solid var(--border);
+  }
+  .subj-quick:hover {
+    background: var(--surface-hover);
+  }
+
+  .sq-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  .sq-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .sq-dot.indigo {
+    background: var(--indigo);
+    box-shadow: 0 0 0 4px var(--indigo-soft);
+  }
+  .sq-dot.amber {
+    background: var(--amber);
+    box-shadow: 0 0 0 4px var(--amber-soft);
+  }
+  .sq-text {
+    min-width: 0;
+  }
+  .sq-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--fg);
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sq-sub {
+    font-size: 12px;
+    color: var(--fg-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sq-arrow {
+    width: 15px;
+    height: 15px;
+    color: var(--fg-muted);
+    flex-shrink: 0;
+    transition: transform 320ms var(--spring-snappy), color 180ms var(--ease-emphasized);
+  }
+  .subj-quick:hover .sq-arrow {
+    color: var(--fg);
+    transform: translate3d(3px, 0, 0);
+  }
+
+  /* Footer */
+  .site-footer {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 20px clamp(18px, 4vw, 32px) 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--fg-muted);
+    border-top: 1px solid var(--border);
+  }
+  .footer-mono {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    opacity: 0.85;
+  }
+
+  /* Focus accessibility */
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translate3d(0, 12px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .theme-opt span { display: none; }
+    .theme-opt { padding: 0 9px; }
+    .hub-hero-link {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 22px 20px;
+    }
+    .hub-cta { width: 100%; justify-content: center; }
+    .subject-strip { grid-template-columns: 1fr; }
+    .subj-quick { padding: 14px 20px; }
+    .subj-quick + .subj-quick {
+      border-left: none;
+      border-top: 1px solid var(--border);
+    }
+    .site-footer { flex-direction: column; align-items: flex-start; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg-dots" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="个人网站首页">
+      <svg class="brand-star" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="siteStarGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#818cf8" />
+            <stop offset="52%" stop-color="#60a5fa" />
+            <stop offset="100%" stop-color="#fbbf24" />
+          </linearGradient>
+        </defs>
+        <path d="M12 1.8C12.7 7.6 16.4 11.3 22.2 12C16.4 12.7 12.7 16.4 12 22.2C11.3 16.4 7.6 12.7 1.8 12C7.6 11.3 11.3 7.6 12 1.8Z" fill="url(#siteStarGrad)" />
+      </svg>
+      <span class="brand-title">个人网站</span>
+    </a>
+
+    <div class="theme-seg" id="themeSeg" role="radiogroup" aria-label="明暗模式">
+      <span class="seg-glider no-anim" id="themeGlider" aria-hidden="true"></span>
+      <button type="button" class="theme-opt" data-mode="system" aria-label="跟随系统" title="跟随系统">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span>系统</span>
+      </button>
+      <button type="button" class="theme-opt" data-mode="light" aria-label="浅色模式" title="浅色模式">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span>浅色</span>
+      </button>
+      <button type="button" class="theme-opt" data-mode="dark" aria-label="深色模式" title="深色模式">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span>深色</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="hero" aria-label="个人署名">
+      <h1 class="hero-name">233wr</h1>
+      <div class="hero-rule" aria-hidden="true"></div>
+    </section>
+
+    <section class="section-wrap" aria-label="公开入口">
+      <div class="section-label">
+        <span>公开入口</span>
+      </div>
+
+      <div class="hub-shell">
+        <a class="hub-hero-link" href="./study/">
+          <div class="hub-left">
+            <div class="hub-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                <path d="M9 7h6M9 11h6" />
+              </svg>
+            </div>
+            <div class="hub-meta">
+              <div class="hub-title-row">
+                <span class="hub-title">课程复习题库</span>
+                <span class="status-pill" id="studySummaryPill">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span id="studySummaryText">2 门学科 · 78 题</span>
+                </span>
+              </div>
+              <p class="hub-desc">交互式习题与公式复习工作台，支持离线公式渲染、进度记录与自定义扩展学科。</p>
+            </div>
+          </div>
+
+          <span class="hub-cta">
+            <span>进入题库</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <div class="subject-strip" aria-label="学科快捷入口">
+          <a class="subj-quick" href="./study/qm.html">
+            <div class="sq-left">
+              <span class="sq-dot indigo" aria-hidden="true"></span>
+              <div class="sq-text">
+                <div class="sq-name">量子力学</div>
+                <div class="sq-sub" id="qmMeta">10 章 · 10 物理演示 · 44 题</div>
+              </div>
+            </div>
+            <svg class="sq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </a>
+
+          <a class="subj-quick" href="./study/digital.html">
+            <div class="sq-left">
+              <span class="sq-dot amber" aria-hidden="true"></span>
+              <div class="sq-text">
+                <div class="sq-name">数字电子技术</div>
+                <div class="sq-sub" id="deMeta">7 章 · 7 电路演示 · 34 题</div>
+              </div>
+            </div>
+            <svg class="sq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>个人网站</span>
+    <span class="footer-mono">233wr</span>
+  </footer>
+
+<script>
+(function () {
+  var THEME_KEY = 'hub_theme_mode_v1';
+  var MODES = ['system', 'light', 'dark'];
+  var sysMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var seg = document.getElementById('themeSeg');
+  var glider = document.getElementById('themeGlider');
+  var opts = Array.prototype.slice.call(document.querySelectorAll('.theme-opt'));
+  var currentMode = 'system';
+
+  function resolveTheme(mode) {
+    if (mode === 'light' || mode === 'dark') return mode;
+    return sysMedia && sysMedia.matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(mode, animate) {
+    if (MODES.indexOf(mode) === -1) mode = 'system';
+    currentMode = mode;
+    var resolved = resolveTheme(mode);
+    document.documentElement.setAttribute('data-theme', resolved);
+    document.documentElement.setAttribute('data-theme-mode', mode);
+
+    var idx = MODES.indexOf(mode);
+    if (glider && !animate) glider.classList.add('no-anim');
+    if (seg) seg.style.setProperty('--seg-idx', String(idx));
+    opts.forEach(function (btn) {
+      var active = btn.getAttribute('data-mode') === mode;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-checked', active ? 'true' : 'false');
+    });
+    if (glider && !animate) {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { glider.classList.remove('no-anim'); });
+      });
+    }
+  }
+
+  function initTheme() {
+    var saved = 'system';
+    try {
+      var v = localStorage.getItem(THEME_KEY);
+      if (MODES.indexOf(v) !== -1) saved = v;
+    } catch (e) {}
+    applyTheme(saved, false);
+  }
+
+  opts.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var mode = btn.getAttribute('data-mode');
+      try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+      applyTheme(mode, true);
+    });
+  });
+
+  if (sysMedia) {
+    var onSysChange = function () {
+      if (currentMode === 'system') applyTheme('system', false);
+    };
+    if (sysMedia.addEventListener) sysMedia.addEventListener('change', onSysChange);
+    else if (sysMedia.addListener) sysMedia.addListener(onSysChange);
+  }
+
+  function readCount(storeKey, legacyKey, customKey, baseCount) {
+    var mastered = 0;
+    var custom = 0;
+    try {
+      if (customKey) {
+        var cRaw = localStorage.getItem(customKey);
+        if (cRaw) {
+          var arr = JSON.parse(cRaw);
+          if (Array.isArray(arr)) custom = arr.length;
+        }
+      }
+      var raw = (storeKey && localStorage.getItem(storeKey)) || (legacyKey && localStorage.getItem(legacyKey)) || '';
+      if (raw) {
+        var obj = JSON.parse(raw);
+        if (obj && obj.mastered && typeof obj.mastered === 'object') {
+          mastered = Object.keys(obj.mastered).filter(function (k) { return !!obj.mastered[k]; }).length;
+        }
+      }
+    } catch (e) {}
+    return { mastered: mastered, total: baseCount + custom };
+  }
+
+  function refreshStudySummary() {
+    var qm = readCount('qm_review_state_v2', 'qm_review_state_v1', 'qm_custom_questions_v1', 44);
+    var de = readCount('de_review_state_v1', '', 'de_custom_questions_v1', 34);
+    var extraSubjects = 0;
+    var extraMastered = 0;
+    var extraTotal = 0;
+    try {
+      var rawCustom = localStorage.getItem('hub_custom_subjects_v1');
+      if (rawCustom) {
+        var list = JSON.parse(rawCustom);
+        if (Array.isArray(list)) {
+          extraSubjects = list.length;
+          list.forEach(function (s) {
+            var r = readCount(s && s.storeKey, '', s && s.customQKey, Number(s && s.baseQuestions) || 0);
+            extraMastered += r.mastered;
+            extraTotal += r.total;
+          });
+        }
+      }
+    } catch (e) {}
+
+    var subjCount = 2 + extraSubjects;
+    var totalMastered = qm.mastered + de.mastered + extraMastered;
+    var totalQuestions = qm.total + de.total + extraTotal;
+
+    var summaryEl = document.getElementById('studySummaryText');
+    if (summaryEl) {
+      summaryEl.textContent = totalMastered > 0
+        ? (subjCount + ' 门学科 · 已掌握 ' + totalMastered + ' / ' + totalQuestions)
+        : (subjCount + ' 门学科 · ' + totalQuestions + ' 题');
+    }
+
+    var qmEl = document.getElementById('qmMeta');
+    if (qmEl && qm.mastered > 0) {
+      qmEl.textContent = '10 章 · 已掌握 ' + qm.mastered + ' / ' + qm.total;
+    }
+    var deEl = document.getElementById('deMeta');
+    if (deEl && de.mastered > 0) {
+      deEl.textContent = '7 章 · 已掌握 ' + de.mastered + ' / ' + de.total;
+    }
+  }
+
+  window.addEventListener('storage', function (e) {
+    if (e.key === THEME_KEY) initTheme();
+    refreshStudySummary();
+  });
+
+  initTheme();
+  refreshStudySummary();
+})();
+</script>
+</body>
+</html>
