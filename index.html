@@ -172,6 +172,7 @@
     letter-spacing: -0.008em;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
+    touch-action: pan-y;
   }
 
   /* ==================== UNIFIED SEAMLESS 3-SLOT PHOTO STAGE (CONTINUOUS SCROLL-SCRUBBED) ==================== */
@@ -228,7 +229,7 @@
     to { transform: rotate(360deg); }
   }
 
-  /* Sharp hero photo: ZERO live filter -> pure GPU matrix transform (60/120fps on mobile!) */
+  /* Sharp hero photo: ZERO live filter & ZERO mid-scroll box-shadow paint toggles (60/120fps both directions!) */
   .slide-photo {
     position: relative;
     z-index: 2;
@@ -244,8 +245,10 @@
     will-change: transform;
     -webkit-user-drag: none;
   }
-  html[data-showcase="true"] .slide-photo {
-    box-shadow: 0 20px 64px rgba(0, 0, 0, 0.56);
+  @media (min-width: 641px) and (pointer: fine) {
+    .slide-photo {
+      box-shadow: 0 20px 64px rgba(0, 0, 0, 0.56);
+    }
   }
   html[data-fill="true"] .slide-photo {
     border-radius: 0;
@@ -255,7 +258,7 @@
     transition: transform 400ms var(--ease-decel), opacity 200ms var(--ease-decel);
   }
 
-  /* Pre-baked 128px tiny canvas bokeh veil: ZERO CSS filter anywhere during scroll, pure GPU opacity fade! */
+  /* Pre-baked 128px tiny canvas bokeh veil: stays warm in VRAM (never visibility-evicted -> zero upward-scroll hitch!) */
   .bg-blur-layer {
     position: absolute;
     inset: 0;
@@ -263,9 +266,6 @@
     pointer-events: none;
     overflow: hidden;
     will-change: opacity;
-  }
-  html[data-blur-off="true"] .bg-blur-layer {
-    visibility: hidden;
   }
   .bg-blur-layer canvas {
     width: 100%;
@@ -309,18 +309,16 @@
     pointer-events: none;
   }
 
-  /* Hit-test guards during continuous crossfade (zero occlusion in either direction) */
+  /* Hit-test guards during continuous crossfade (keep GPU layers warm in VRAM -> zero visibility-eviction hitch!) */
   html[data-home-inert="true"] .topbar,
+  html[data-home-inert="true"] .topbar *,
   html[data-home-inert="true"] .split-stage,
+  html[data-home-inert="true"] .split-stage *,
   html[data-home-inert="true"] .scroll-cue,
-  html[data-home-inert="true"] .bg-hud {
+  html[data-home-inert="true"] .scroll-cue *,
+  html[data-home-inert="true"] .bg-hud,
+  html[data-home-inert="true"] .bg-hud * {
     pointer-events: none !important;
-  }
-  html[data-home-hidden="true"] .topbar,
-  html[data-home-hidden="true"] .split-stage,
-  html[data-home-hidden="true"] .scroll-cue,
-  html[data-home-hidden="true"] .bg-hud {
-    visibility: hidden;
   }
 
   /* ==================== FULLSCREEN SHOWCASE OVERLAY UI (DIRECT GPU COMPOSITED) ==================== */
@@ -1316,12 +1314,10 @@ let lastBlurPhoto = null;
 let lastBlurImg = null;
 let lastRenderedP = -1;
 let stateHomeInert = false;
-let stateHomeHidden = false;
 let stateShowcaseVis = false;
-let stateBlurOff = false;
-let showcaseTouchLockBound = false;
 const domRefs = {};
 const COARSE_POINTER_MQ = window.matchMedia ? window.matchMedia('(pointer: coarse)') : null;
+const HAS_SCROLLEND = 'onscrollend' in window;
 
 /* Critically-Damped Hydraulic Braking Scroll Physics State */
 let springActive = false;
@@ -2073,14 +2069,10 @@ function applyScrollProgress(overrideY, forceRender) {
     if (fitLbl) fitLbl.textContent = '铺满全屏';
   }
 
-  // 2. Direct GPU transform on visible center slide (neighbors updated at >= 0.72)
+  // 2. Direct GPU transform on ONLY the single visible center slide (neighbors synced on slide/touchstart!)
   const track = domRefs.track;
   if (track && track.children[1]) {
     applySlideTransformOnly(track.children[1], p, showcaseFillMode);
-    if (p >= 0.72) {
-      if (track.children[0]) applySlideTransformOnly(track.children[0], p, showcaseFillMode);
-      if (track.children[2]) applySlideTransformOnly(track.children[2], p, showcaseFillMode);
-    }
   }
 
   // 3. Direct inline compositor-only writes (ZERO root CSS-variable cascade style recalc!)
@@ -2092,6 +2084,7 @@ function applyScrollProgress(overrideY, forceRender) {
   const hudFade = smoothstep(0.0, 0.34, p);
   const uiIn = smoothstep(0.60, 1.0, p);
   const arrowIn = smoothstep(0.70, 1.0, p);
+  const isMobileLike = lastLayoutVw <= 640 || (COARSE_POINTER_MQ && COARSE_POINTER_MQ.matches);
 
   if (domRefs.blurLayer) domRefs.blurLayer.style.opacity = blurOp.toFixed(3);
   if (domRefs.scrim) domRefs.scrim.style.opacity = scrimOp.toFixed(3);
@@ -2099,9 +2092,14 @@ function applyScrollProgress(overrideY, forceRender) {
 
   if (domRefs.splitStage) {
     domRefs.splitStage.style.opacity = (1 - homeFade).toFixed(3);
-    domRefs.splitStage.style.transform = reduced
-      ? 'none'
-      : ('translate3d(0,' + (-homeFade * 36).toFixed(1) + 'px,0) scale(' + (1 - homeFade * 0.024).toFixed(4) + ')');
+    // Avoid scale() on mobile text container so returning to scale=1 never triggers crisp-text re-rasterization snap!
+    if (reduced) {
+      domRefs.splitStage.style.transform = 'none';
+    } else if (isMobileLike) {
+      domRefs.splitStage.style.transform = 'translate3d(0,' + (-homeFade * 24).toFixed(1) + 'px,0)';
+    } else {
+      domRefs.splitStage.style.transform = 'translate3d(0,' + (-homeFade * 36).toFixed(1) + 'px,0) scale(' + (1 - homeFade * 0.024).toFixed(4) + ')';
+    }
   }
   if (domRefs.topbar) {
     domRefs.topbar.style.opacity = (1 - topFade).toFixed(3);
@@ -2127,27 +2125,15 @@ function applyScrollProgress(overrideY, forceRender) {
   if (domRefs.prevBtn) domRefs.prevBtn.style.opacity = arrowOpStr;
   if (domRefs.nextBtn) domRefs.nextBtn.style.opacity = arrowOpStr;
 
-  // 4. Boolean-diffed attribute toggles (fire ONLY on actual threshold crossings, never per frame!)
-  const blurOff = p >= 0.82;
+  // 4. Minimal boolean-diffed attribute toggles (NEVER evict homepage GPU layers via visibility:hidden!)
   const homeInert = p > 0.38;
-  const homeHidden = p >= 0.72;
   const showcaseVis = p > 0.60;
   const showcaseActive = p >= 0.72;
 
-  if (blurOff !== stateBlurOff) {
-    stateBlurOff = blurOff;
-    if (blurOff) root.setAttribute('data-blur-off', 'true');
-    else root.removeAttribute('data-blur-off');
-  }
   if (homeInert !== stateHomeInert) {
     stateHomeInert = homeInert;
     if (homeInert) root.setAttribute('data-home-inert', 'true');
     else root.removeAttribute('data-home-inert');
-  }
-  if (homeHidden !== stateHomeHidden) {
-    stateHomeHidden = homeHidden;
-    if (homeHidden) root.setAttribute('data-home-hidden', 'true');
-    else root.removeAttribute('data-home-hidden');
   }
   if (showcaseVis !== stateShowcaseVis) {
     stateShowcaseVis = showcaseVis;
@@ -2161,7 +2147,6 @@ function applyScrollProgress(overrideY, forceRender) {
     [domRefs.showcaseUi, domRefs.prevBtn, domRefs.nextBtn].forEach((el) => {
       if (el) el.setAttribute('aria-hidden', showcaseActive ? 'false' : 'true');
     });
-    syncShowcaseTouchListener(showcaseActive);
   }
 }
 
@@ -2319,12 +2304,13 @@ window.addEventListener('scroll', () => {
   springTargetY = curY;
   scheduleScrollSync();
 
-  if (!touchActive && touchDir !== 0 && curY > homeScrollRoom + 1 && curY < getMaxScrollY() - 1) {
-    scheduleMagneticSettle(340, touchDir, true);
+  // Only use fallback quiet timer on browsers without native scrollend (never compete with OS momentum!)
+  if (!HAS_SCROLLEND && !touchActive && touchDir !== 0 && curY > homeScrollRoom + 1 && curY < getMaxScrollY() - 1) {
+    scheduleMagneticSettle(420, touchDir, true);
   }
 }, { passive: true });
 
-if ('onscrollend' in window) {
+if (HAS_SCROLLEND) {
   window.addEventListener('scrollend', () => {
     if (!touchActive && touchDir !== 0) {
       clearSettleTimer();
@@ -2398,37 +2384,8 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowLeft') { e.preventDefault(); slidePhoto(-1); }
 });
 
-/* Touch Gestures: ZERO non-passive touchmove while scrolling homepage -> 100% compositor-thread mobile scrolling! */
+/* Touch Gestures: 100% passive listeners + CSS touch-action:pan-y -> ZERO main-thread scroll blocking in BOTH directions! */
 let tStartX = 0, tStartY = 0, tAxis = '';
-function onShowcaseTouchMove(e) {
-  if (!isShowcaseOpen || !e.touches || e.touches.length !== 1) return;
-  const dx = e.touches[0].clientX - tStartX;
-  const dy = e.touches[0].clientY - tStartY;
-  if (!tAxis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
-    tAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-    if (tAxis === 'x' && isSliding && typeof activeTrackFinish === 'function') {
-      activeTrackFinish();
-    }
-  }
-  if (tAxis === 'x') {
-    e.preventDefault();
-    const track = domRefs.track;
-    if (track) {
-      track.classList.remove('is-sliding');
-      track.style.transform = 'translate3d(calc(-33.333333% + ' + dx + 'px), 0, 0)';
-    }
-  }
-}
-
-function syncShowcaseTouchListener(enable) {
-  if (enable && !showcaseTouchLockBound) {
-    window.addEventListener('touchmove', onShowcaseTouchMove, { passive: false });
-    showcaseTouchLockBound = true;
-  } else if (!enable && showcaseTouchLockBound) {
-    window.removeEventListener('touchmove', onShowcaseTouchMove);
-    showcaseTouchLockBound = false;
-  }
-}
 
 window.addEventListener('touchstart', (e) => {
   touchActive = true;
@@ -2439,6 +2396,29 @@ window.addEventListener('touchstart', (e) => {
   tStartX = e.touches[0].clientX;
   tStartY = e.touches[0].clientY;
   tAxis = '';
+  if (isShowcaseOpen && domRefs.track) {
+    if (domRefs.track.children[0]) applySlideTransformOnly(domRefs.track.children[0], scrollProgress, showcaseFillMode);
+    if (domRefs.track.children[2]) applySlideTransformOnly(domRefs.track.children[2], scrollProgress, showcaseFillMode);
+  }
+}, { passive: true });
+
+window.addEventListener('touchmove', (e) => {
+  if (!isShowcaseOpen || !e.touches || e.touches.length !== 1) return;
+  const dx = e.touches[0].clientX - tStartX;
+  const dy = e.touches[0].clientY - tStartY;
+  if (!tAxis && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+    tAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (tAxis === 'x' && isSliding && typeof activeTrackFinish === 'function') {
+      activeTrackFinish();
+    }
+  }
+  if (tAxis === 'x') {
+    const track = domRefs.track;
+    if (track) {
+      track.classList.remove('is-sliding');
+      track.style.transform = 'translate3d(calc(-33.333333% + ' + dx + 'px), 0, 0)';
+    }
+  }
 }, { passive: true });
 
 window.addEventListener('touchend', (e) => {
@@ -2466,7 +2446,7 @@ window.addEventListener('touchend', (e) => {
 
   if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) {
     touchDir = dy < 0 ? 1 : -1;
-    scheduleMagneticSettle(360, touchDir, true);
+    if (!HAS_SCROLLEND) scheduleMagneticSettle(420, touchDir, true);
   }
 }, { passive: true });
 
