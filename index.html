@@ -162,7 +162,7 @@
 
   body {
     margin: 0;
-    min-height: 100dvh;
+    min-height: 100svh;
     background: var(--bg);
     color: var(--fg);
     font-family: var(--font-sans);
@@ -240,7 +240,6 @@
     object-fit: contain;
     display: block;
     border-radius: 10px;
-    transform: translate3d(var(--sp-x, 0px), var(--sp-y, 0px), 0) scale3d(var(--sp-s, 1), var(--sp-s, 1), 1);
     transition: opacity 200ms var(--ease-decel);
     will-change: transform;
     -webkit-user-drag: none;
@@ -256,41 +255,32 @@
     transition: transform 400ms var(--ease-decel), opacity 200ms var(--ease-decel);
   }
 
-  /* Single GPU-cached STATIC blur veil: blur radius NEVER mutates during scroll, only pure GPU opacity fades 1 -> 0 */
+  /* Pre-baked 128px tiny canvas bokeh veil: ZERO CSS filter anywhere during scroll, pure GPU opacity fade! */
   .bg-blur-layer {
     position: absolute;
     inset: 0;
     z-index: 2;
     pointer-events: none;
     overflow: hidden;
-    opacity: var(--sc-blur-op, 1);
     will-change: opacity;
   }
   html[data-blur-off="true"] .bg-blur-layer {
     visibility: hidden;
   }
-  .bg-blur-layer img {
+  .bg-blur-layer canvas {
     width: 100%;
     height: 100%;
-    object-fit: cover;
     display: block;
-    filter: blur(10px) saturate(1.08);
-    transform: scale3d(1.06, 1.06, 1);
-    transition: opacity 260ms var(--ease-decel);
-    -webkit-user-drag: none;
-  }
-  [data-theme="light"] .bg-blur-layer img {
-    filter: blur(10px) brightness(1.12) saturate(1.18);
+    transition: opacity 240ms var(--ease-decel);
   }
 
-  /* Optical Scrim above photos (dissolves smoothly with scroll progress) */
+  /* Optical Scrim above photos (direct inline opacity updated only when scroll progress changes) */
   .bg-photo-scrim {
     position: absolute;
     inset: 0;
     z-index: 3;
     pointer-events: none;
     background: var(--photo-scrim);
-    opacity: var(--sc-scrim-op, 1);
     will-change: opacity;
   }
 
@@ -300,7 +290,7 @@
     inset: 0;
     z-index: 4;
     pointer-events: none;
-    opacity: var(--sc-vig-op, 0);
+    opacity: 0;
     background:
       linear-gradient(180deg, rgba(4, 5, 8, 0.42) 0%, transparent 18%, transparent 66%, rgba(4, 5, 8, 0.78) 100%);
     will-change: opacity;
@@ -312,10 +302,10 @@
     top: var(--home-sticky-top, 0px);
     z-index: 2;
     padding-top: 64px;
-    min-height: 100dvh;
+    min-height: 100svh;
   }
   .focus-runway {
-    height: clamp(580px, 95vh, 920px);
+    height: clamp(580px, 95svh, 920px);
     pointer-events: none;
   }
 
@@ -333,7 +323,7 @@
     visibility: hidden;
   }
 
-  /* ==================== FULLSCREEN SHOWCASE OVERLAY UI (CONTINUOUSLY SCRUBBED) ==================== */
+  /* ==================== FULLSCREEN SHOWCASE OVERLAY UI (DIRECT GPU COMPOSITED) ==================== */
   .showcase-ui {
     position: fixed;
     inset: 0;
@@ -343,8 +333,8 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    opacity: var(--sc-ui-op, 0);
-    transform: translate3d(0, var(--sc-ui-y, 16px), 0);
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
     will-change: opacity, transform;
     color: #f4f5f8;
   }
@@ -416,7 +406,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    opacity: var(--sc-arrow-op, 0);
+    opacity: 0;
     transition: background-color 180ms var(--ease-emphasized), border-color 180ms var(--ease-emphasized), transform 380ms var(--spring-snappy);
   }
   html[data-showcase-vis="true"] .sc-arrow { visibility: visible; }
@@ -569,8 +559,6 @@
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
-    opacity: var(--sc-top-op, 1);
-    transform: translate3d(0, var(--sc-top-y, 0px), 0);
     will-change: opacity, transform;
   }
   .topbar-brand {
@@ -658,15 +646,13 @@
     z-index: 2;
     width: 100%;
     max-width: 1640px;
-    min-height: calc(100dvh - 64px);
+    min-height: calc(100svh - 64px);
     margin: 0 auto;
     padding: clamp(32px, 5vh, 56px) var(--stage-px) clamp(64px, 8vh, 88px);
     display: grid;
     grid-template-columns: minmax(0, 1.06fr) minmax(0, 1.02fr);
     align-items: center;
     gap: clamp(44px, 5.5vw, 96px);
-    opacity: var(--sc-home-op, 1);
-    transform: translate3d(0, var(--sc-home-y, 0px), 0) scale(var(--sc-home-scale, 1));
     will-change: opacity, transform;
   }
 
@@ -923,8 +909,7 @@
     position: fixed;
     left: 50%;
     bottom: 20px;
-    transform: translate3d(-50%, var(--sc-hud-y, 0px), 0);
-    opacity: var(--sc-hud-op, 1);
+    transform: translate3d(-50%, 0, 0);
     z-index: 35;
     height: 34px;
     padding: 0 14px;
@@ -957,8 +942,6 @@
     position: fixed;
     right: var(--stage-px);
     bottom: 20px;
-    transform: translate3d(0, var(--sc-hud-y, 0px), 0);
-    opacity: var(--sc-hud-op, 1);
     z-index: 40;
     height: 34px;
     padding: 0 6px 0 12px;
@@ -1015,7 +998,45 @@
     }
     .topbar { padding: 0 var(--sp-6); }
     .bg-hud { right: var(--sp-6); bottom: 16px; }
-    .scroll-cue { left: var(--sp-6); bottom: 16px; transform: translate3d(0, var(--sc-hud-y, 0px), 0); }
+    .scroll-cue { left: var(--sp-6); bottom: 16px; transform: none; }
+  }
+  /* Mobile & coarse touch GPU fast path: eliminate ALL stacked backdrop-filter readbacks & excess VRAM layers */
+  @media (max-width: 640px), (pointer: coarse) {
+    .topbar,
+    .contact-item,
+    .tool-card,
+    .tool-card.has-cover .tool-idx,
+    .tool-card.has-cover .tool-enter,
+    .pe-cta,
+    .scroll-cue,
+    .bg-hud,
+    .sc-pill,
+    .sc-arrow,
+    .sc-exif-chip,
+    .sc-cat,
+    [data-theme="light"] .shelf-title,
+    [data-theme="light"] .shelf-count {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .topbar { background: rgba(255, 255, 255, 0.90); }
+    [data-theme="dark"] .topbar { background: rgba(8, 9, 14, 0.86); }
+    .contact-item,
+    .scroll-cue,
+    .bg-hud { background: rgba(255, 255, 255, 0.88); }
+    [data-theme="dark"] .contact-item,
+    [data-theme="dark"] .scroll-cue,
+    [data-theme="dark"] .bg-hud { background: rgba(18, 19, 25, 0.84); }
+    [data-theme="light"] .shelf-title,
+    [data-theme="light"] .shelf-count { background: rgba(255, 255, 255, 0.86); }
+    .sc-pill, .sc-exif-chip, .sc-arrow { background: rgba(10, 11, 16, 0.72); }
+    .avatar-circle,
+    .tool-card,
+    .tool-cover-img,
+    .photo-entry-card,
+    .photo-strip-cell img {
+      will-change: auto;
+    }
   }
   @media (max-width: 640px) {
     .topbar { padding: 0 var(--sp-4); }
@@ -1026,7 +1047,7 @@
       left: auto;
       right: auto;
       bottom: auto;
-      transform: translate3d(0, var(--sc-hud-y, 0px), 0);
+      transform: none;
     }
     .mobile-bottom-dock {
       position: relative;
@@ -1038,7 +1059,7 @@
       padding: 0 var(--sp-4) 28px;
     }
     .focus-runway {
-      height: clamp(480px, 85vh, 760px);
+      height: clamp(460px, 82svh, 720px);
     }
     .avatar-circle { width: 100px; height: 100px; margin-bottom: 20px; }
     .intro-name { font-size: 40px; }
@@ -1057,10 +1078,9 @@
     .sc-dots { justify-content: flex-start; gap: 4.5px; max-width: 72vw; }
     .sc-dot { width: 5.5px; height: 5.5px; }
     .sc-dot.active { width: 16px; }
-    .sc-arrow { width: 40px; height: 40px; backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(10, 11, 16, 0.66); }
+    .sc-arrow { width: 40px; height: 40px; }
     .sc-arrow .ico { width: 18px; height: 18px; }
-    .sc-pill, .sc-exif-chip { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(10, 11, 16, 0.68); }
-    .cinema-track.is-sliding { transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .cinema-track.is-sliding { transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
     .tool-card.has-cover .tool-cover-scrim {
       background:
         linear-gradient(96deg, rgba(var(--ct-scrim), 0.92) 0%, rgba(var(--ct-scrim), 0.78) 54%, rgba(var(--ct-scrim), 0.30) 86%, rgba(var(--ct-scrim), 0.12) 100%),
@@ -1073,16 +1093,16 @@
 </style>
 </head>
 <body>
-  <!-- Unified 3-Slot Seamless Infinite Photo Stage (Zero live blur re-rasterization, 60/120fps GPU transforms) -->
+  <!-- Unified 3-Slot Seamless Infinite Photo Stage (Zero CSS filter, pre-baked 128px canvas blur, 60/120fps mobile GPU) -->
   <div class="bg-photo-stage" id="bgPhotoStage" aria-hidden="true">
     <div class="cinema-track" id="cinemaTrack">
       <div class="cinema-slide"><img class="slide-photo" alt="" decoding="async" /></div>
       <div class="cinema-slide"><img class="slide-photo" alt="" decoding="async" /></div>
       <div class="cinema-slide"><img class="slide-photo" alt="" decoding="async" /></div>
     </div>
-    <div class="bg-blur-layer" id="bgBlurLayer"><img id="bgBlurImg" alt="" decoding="async" /></div>
-    <div class="bg-photo-scrim"></div>
-    <div class="showcase-vignette"></div>
+    <div class="bg-blur-layer" id="bgBlurLayer"><canvas id="bgBlurCanvas" aria-hidden="true"></canvas></div>
+    <div class="bg-photo-scrim" id="bgPhotoScrim"></div>
+    <div class="showcase-vignette" id="showcaseVignette"></div>
   </div>
 
   <!-- Fullscreen Photo Showcase UI (Appears smoothly on scroll-down) -->
@@ -1290,7 +1310,18 @@ let showcaseFillMode = false;
 let fitAnimTimer = null;
 const decodedSrcSet = new Set();
 const preloadingSrcSet = new Set();
+const decodedImageCache = new Map();
 let blurReqId = 0;
+let lastBlurPhoto = null;
+let lastBlurImg = null;
+let lastRenderedP = -1;
+let stateHomeInert = false;
+let stateHomeHidden = false;
+let stateShowcaseVis = false;
+let stateBlurOff = false;
+let showcaseTouchLockBound = false;
+const domRefs = {};
+const COARSE_POINTER_MQ = window.matchMedia ? window.matchMedia('(pointer: coarse)') : null;
 
 /* Critically-Damped Hydraulic Braking Scroll Physics State */
 let springActive = false;
@@ -1350,7 +1381,8 @@ function applyTheme(immediateGlider) {
     btn.setAttribute('aria-checked', active ? 'true' : 'false');
   });
   syncGlider(document.getElementById('themeSeg'), immediateGlider);
-  if (photoPool.length) applyScrollProgress();
+  if (lastBlurImg && lastBlurPhoto) paintBlurCanvas(lastBlurImg, lastBlurPhoto);
+  if (photoPool.length) applyScrollProgress(undefined, true);
 }
 
 function runEyeComfortThemeTransition(prevTheme, nextTheme, applyFn) {
@@ -1456,7 +1488,7 @@ function computeSlideGeom(photo, vw, vh) {
 
 function updateSlideBoxMetrics(slideEl) {
   if (!slideEl || !slideEl._photo) return;
-  const img = slideEl.querySelector('.slide-photo');
+  const img = slideEl._img || (slideEl._img = slideEl.querySelector('.slide-photo'));
   if (!img) return;
   const vw = document.documentElement.clientWidth || window.innerWidth || 1280;
   const vh = window.innerHeight || 720;
@@ -1469,7 +1501,7 @@ function updateSlideBoxMetrics(slideEl) {
 
 function applySlideTransformOnly(slideEl, p, fillMode) {
   if (!slideEl || !slideEl._photo) return;
-  const img = slideEl.querySelector('.slide-photo');
+  const img = slideEl._img || (slideEl._img = slideEl.querySelector('.slide-photo'));
   if (!img) return;
   if (!slideEl._geom) updateSlideBoxMetrics(slideEl);
   const g = slideEl._geom;
@@ -1486,9 +1518,8 @@ function applySlideTransformOnly(slideEl, p, fillMode) {
     dy = (0.5 - g.fy) * Math.max(0, g.h1 * s - g.vh) * (1 - t) + g.dy1 * t;
   }
 
-  img.style.setProperty('--sp-s', s.toFixed(4));
-  img.style.setProperty('--sp-x', dx.toFixed(2) + 'px');
-  img.style.setProperty('--sp-y', dy.toFixed(2) + 'px');
+  // Direct inline GPU transform (zero CSS variable recalculation!)
+  img.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0) scale3d(' + s.toFixed(4) + ',' + s.toFixed(4) + ',1)';
 }
 
 function preloadPhotoUrl(src) {
@@ -1497,7 +1528,7 @@ function preloadPhotoUrl(src) {
   const pre = new Image();
   pre.decoding = 'async';
   pre.onload = () => {
-    const done = () => { decodedSrcSet.add(src); preloadingSrcSet.delete(src); };
+    const done = () => { decodedSrcSet.add(src); decodedImageCache.set(src, pre); preloadingSrcSet.delete(src); };
     if (typeof pre.decode === 'function') pre.decode().then(done, done);
     else done();
   };
@@ -1513,31 +1544,113 @@ function preloadNeighbors() {
   });
 }
 
+/* Fast 2-pass separable box blur on tiny 128px buffer (< 0.4ms ONCE per photo -> ZERO CSS filter during scroll!) */
+function blurRgbaBuffer(data, w, h, radius, applyTone, isLight) {
+  const tmp = new Uint8ClampedArray(data.length);
+  const diam = radius * 2 + 1;
+  for (let y = 0; y < h; y++) {
+    const row = y * w;
+    for (let x = 0; x < w; x++) {
+      let r = 0, g = 0, b = 0;
+      for (let k = -radius; k <= radius; k++) {
+        const sx = x + k < 0 ? 0 : (x + k >= w ? w - 1 : x + k);
+        const idx = (row + sx) * 4;
+        r += data[idx]; g += data[idx + 1]; b += data[idx + 2];
+      }
+      const o = (row + x) * 4;
+      tmp[o] = r / diam; tmp[o + 1] = g / diam; tmp[o + 2] = b / diam; tmp[o + 3] = 255;
+    }
+  }
+  const brightGain = applyTone ? (isLight ? 1.12 : 1.0) : 1.0;
+  const satGain = applyTone ? (isLight ? 1.16 : 1.06) : 1.0;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let r = 0, g = 0, b = 0;
+      for (let k = -radius; k <= radius; k++) {
+        const sy = y + k < 0 ? 0 : (y + k >= h ? h - 1 : y + k);
+        const idx = (sy * w + x) * 4;
+        r += tmp[idx]; g += tmp[idx + 1]; b += tmp[idx + 2];
+      }
+      r = (r / diam) * brightGain;
+      g = (g / diam) * brightGain;
+      b = (b / diam) * brightGain;
+      const o = (y * w + x) * 4;
+      if (applyTone) {
+        const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+        data[o]     = Math.max(0, Math.min(255, luma + (r - luma) * satGain));
+        data[o + 1] = Math.max(0, Math.min(255, luma + (g - luma) * satGain));
+        data[o + 2] = Math.max(0, Math.min(255, luma + (b - luma) * satGain));
+      } else {
+        data[o] = r; data[o + 1] = g; data[o + 2] = b;
+      }
+      data[o + 3] = 255;
+    }
+  }
+}
+
+function paintBlurCanvas(imgEl, photo) {
+  const cvs = domRefs.blurCanvas || document.getElementById('bgBlurCanvas');
+  if (!cvs || !imgEl || !photo) return;
+  const vw = document.documentElement.clientWidth || window.innerWidth || 1280;
+  const vh = window.innerHeight || 720;
+  const aspect = vw / Math.max(1, vh);
+  const cw = aspect >= 1 ? 128 : Math.max(56, Math.round(128 * aspect));
+  const ch = aspect >= 1 ? Math.max(56, Math.round(128 / aspect)) : 128;
+  if (cvs.width !== cw || cvs.height !== ch) { cvs.width = cw; cvs.height = ch; }
+
+  const ctx = cvs.getContext('2d', { alpha: false });
+  if (!ctx) return;
+
+  const iw = imgEl.naturalWidth || photo.w || 1920;
+  const ih = imgEl.naturalHeight || photo.h || 1080;
+  const { fx, fy } = parseFocalPos(photo.bgPos);
+  const scale = Math.max(cw / iw, ch / ih) * 1.055;
+  const dw = iw * scale;
+  const dh = ih * scale;
+  const dx = (cw - dw) * fx;
+  const dy = (ch - dh) * fy;
+
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.fillStyle = '#06070c';
+  ctx.fillRect(0, 0, cw, ch);
+  ctx.drawImage(imgEl, dx, dy, dw, dh);
+
+  try {
+    const imgData = ctx.getImageData(0, 0, cw, ch);
+    const isLight = siteState.resolvedTheme === 'light';
+    blurRgbaBuffer(imgData.data, cw, ch, 1, false, isLight);
+    blurRgbaBuffer(imgData.data, cw, ch, 1, true, isLight);
+    ctx.putImageData(imgData, 0, 0);
+  } catch (e) {}
+
+  cvs.dataset.loadedSrc = photo.src;
+  cvs.style.opacity = '1';
+  lastBlurImg = imgEl;
+  lastBlurPhoto = photo;
+}
+
 function syncBlurLayerPhoto(photo) {
-  const blurImg = document.getElementById('bgBlurImg');
-  if (!blurImg || !photo || !photo.src) return;
-  blurImg.style.objectPosition = photo.bgPos || '50% 50%';
-  if (blurImg.dataset.loadedSrc === photo.src) return;
+  const cvs = domRefs.blurCanvas || document.getElementById('bgBlurCanvas');
+  if (!cvs || !photo || !photo.src) return;
+  if (cvs.dataset.loadedSrc === photo.src && lastBlurPhoto === photo) return;
 
   const myReq = ++blurReqId;
-  if (decodedSrcSet.has(photo.src)) {
-    blurImg.src = photo.src;
-    blurImg.dataset.loadedSrc = photo.src;
-    blurImg.style.opacity = '1';
+  const cached = decodedImageCache.get(photo.src);
+  if (cached && cached.complete && cached.naturalWidth > 0) {
+    paintBlurCanvas(cached, photo);
     return;
   }
 
-  // Never flash an unrelated old photo while loading
-  blurImg.style.opacity = '0';
+  cvs.style.opacity = '0';
   const loader = new Image();
   loader.decoding = 'async';
   loader.onload = () => {
     const apply = () => {
       decodedSrcSet.add(photo.src);
+      decodedImageCache.set(photo.src, loader);
       if (blurReqId !== myReq) return;
-      blurImg.src = photo.src;
-      blurImg.dataset.loadedSrc = photo.src;
-      blurImg.style.opacity = '1';
+      paintBlurCanvas(loader, photo);
     };
     if (typeof loader.decode === 'function') loader.decode().then(apply, apply);
     else apply();
@@ -1552,11 +1665,10 @@ function setSlidePhoto(slideEl, photo) {
   updateSlideBoxMetrics(slideEl);
   applySlideTransformOnly(slideEl, scrollProgress, showcaseFillMode);
 
-  const img = slideEl.querySelector('.slide-photo');
+  const img = slideEl._img || (slideEl._img = slideEl.querySelector('.slide-photo'));
   if (!img) return;
   img.alt = photo.title || '';
 
-  // Already showing this exact decoded image -> zero DOM churn, zero flicker
   if (img.dataset.loadedSrc === photo.src) {
     slideEl.classList.remove('is-loading');
     img.style.opacity = '1';
@@ -1565,7 +1677,6 @@ function setSlidePhoto(slideEl, photo) {
 
   const reqId = (slideEl._reqId = (slideEl._reqId || 0) + 1);
 
-  // Instant swap if already decoded in memory cache
   if (decodedSrcSet.has(photo.src)) {
     slideEl.classList.remove('is-loading');
     img.src = photo.src;
@@ -1574,7 +1685,6 @@ function setSlidePhoto(slideEl, photo) {
     return;
   }
 
-  // CRITICAL: Hide stale recycled bitmap immediately so the wrong image can NEVER appear while downloading!
   img.style.opacity = '0';
   img.dataset.loadedSrc = '';
   slideEl.classList.add('is-loading');
@@ -1584,7 +1694,8 @@ function setSlidePhoto(slideEl, photo) {
   loader.onload = () => {
     const commit = () => {
       decodedSrcSet.add(photo.src);
-      if (slideEl._reqId !== reqId) return; // stale async response discarded!
+      decodedImageCache.set(photo.src, loader);
+      if (slideEl._reqId !== reqId) return;
       img.src = photo.src;
       img.dataset.loadedSrc = photo.src;
       slideEl.classList.remove('is-loading');
@@ -1887,10 +1998,24 @@ function smoothstep(edge0, edge1, x) {
   return t * t * (3 - 2 * t);
 }
 
+function cacheDomRefs() {
+  domRefs.track = document.getElementById('cinemaTrack');
+  domRefs.blurLayer = document.getElementById('bgBlurLayer');
+  domRefs.blurCanvas = document.getElementById('bgBlurCanvas');
+  domRefs.scrim = document.getElementById('bgPhotoScrim');
+  domRefs.vignette = document.getElementById('showcaseVignette');
+  domRefs.topbar = document.querySelector('.topbar');
+  domRefs.splitStage = document.getElementById('splitStage');
+  domRefs.scrollCue = document.getElementById('scrollCue');
+  domRefs.bgHud = document.getElementById('bgHud');
+  domRefs.showcaseUi = document.getElementById('showcaseUi');
+  domRefs.prevBtn = document.getElementById('scPrevBtn');
+  domRefs.nextBtn = document.getElementById('scNextBtn');
+}
+
 function recalcScrollMetrics(force) {
   const vw = document.documentElement.clientWidth || window.innerWidth || 1280;
   const vh = window.innerHeight || 800;
-  // On mobile, ignore minor browser URL-bar collapse height jitter (<140px) while width is unchanged
   if (!force && vw <= 640 && vw === lastLayoutVw && Math.abs(vh - lastLayoutVh) < 140) {
     return;
   }
@@ -1903,6 +2028,8 @@ function recalcScrollMetrics(force) {
   runwayHeight = Math.max(240, runway ? runway.offsetHeight : Math.round(vh * 0.88));
   if (wrap) wrap.style.setProperty('--home-sticky-top', (-homeScrollRoom) + 'px');
   syncAllSlideMetrics();
+  if (lastBlurImg && lastBlurPhoto) paintBlurCanvas(lastBlurImg, lastBlurPhoto);
+  lastRenderedP = -1;
 }
 
 function getMaxScrollY() {
@@ -1921,22 +2048,22 @@ function clearSettleTimer() {
   if (settleIdleTimer) { clearTimeout(settleIdleTimer); settleIdleTimer = null; }
 }
 
-function applyScrollProgress(overrideY) {
+function applyScrollProgress(overrideY, forceRender) {
   scrollRafId = 0;
-  const root = document.documentElement;
   const y = (typeof overrideY === 'number' && !isNaN(overrideY))
     ? overrideY
     : (window.scrollY || window.pageYOffset || 0);
   const p = clamp01((y - homeScrollRoom) / Math.max(1, runwayHeight));
   scrollProgress = p;
 
+  // ZERO DOM writes when progress hasn't moved (e.g. while reading homepage cards on mobile at p === 0!)
+  if (!forceRender && Math.abs(p - lastRenderedP) < 0.0004) return;
+  lastRenderedP = p;
+
+  const root = document.documentElement;
   const reduced = REDUCED_MOTION_MQ && REDUCED_MOTION_MQ.matches;
 
-  // 1. Static-blur veil pure-GPU opacity fade (ZERO live blur re-rasterization!)
-  const blurOp = 1 - smoothstep(0.0, 0.78, p);
-  const blurOff = p >= 0.82;
-
-  // 2. Auto-clear manual fill toggle when scrolling back toward homepage
+  // 1. Auto-clear manual fill toggle when scrolling back toward homepage
   if (p < 0.62 && showcaseFillMode) {
     showcaseFillMode = false;
     root.removeAttribute('data-fill');
@@ -1946,8 +2073,8 @@ function applyScrollProgress(overrideY) {
     if (fitLbl) fitLbl.textContent = '铺满全屏';
   }
 
-  // 3. Hot-path GPU transform update on ONLY the visible center slide (neighbors synced on settle/slide)
-  const track = document.getElementById('cinemaTrack');
+  // 2. Direct GPU transform on visible center slide (neighbors updated at >= 0.72)
+  const track = domRefs.track;
   if (track && track.children[1]) {
     applySlideTransformOnly(track.children[1], p, showcaseFillMode);
     if (p >= 0.72) {
@@ -1956,59 +2083,85 @@ function applyScrollProgress(overrideY) {
     }
   }
 
-  // 4. Scrim dissolution & showcase cinema vignette
+  // 3. Direct inline compositor-only writes (ZERO root CSS-variable cascade style recalc!)
+  const blurOp = 1 - smoothstep(0.0, 0.78, p);
   const scrimOp = 1 - smoothstep(0.02, 0.84, p);
   const vigOp = smoothstep(0.45, 1.0, p);
-
-  // 5. Homepage foreground progressive fade & lift
   const homeFade = smoothstep(0.0, 0.66, p);
   const topFade = smoothstep(0.0, 0.52, p);
   const hudFade = smoothstep(0.0, 0.34, p);
-
-  // 6. Fullscreen Showcase UI progressive emergence
   const uiIn = smoothstep(0.60, 1.0, p);
   const arrowIn = smoothstep(0.70, 1.0, p);
 
-  root.style.setProperty('--sc-blur-op', blurOp.toFixed(3));
-  root.style.setProperty('--sc-scrim-op', scrimOp.toFixed(3));
-  root.style.setProperty('--sc-vig-op', vigOp.toFixed(3));
-  root.style.setProperty('--sc-home-op', (1 - homeFade).toFixed(3));
-  root.style.setProperty('--sc-home-y', reduced ? '0px' : ((-homeFade * 36).toFixed(1) + 'px'));
-  root.style.setProperty('--sc-home-scale', reduced ? '1' : (1 - homeFade * 0.024).toFixed(4));
-  root.style.setProperty('--sc-top-op', (1 - topFade).toFixed(3));
-  root.style.setProperty('--sc-top-y', reduced ? '0px' : ((-topFade * 16).toFixed(1) + 'px'));
-  root.style.setProperty('--sc-hud-op', (1 - hudFade).toFixed(3));
-  root.style.setProperty('--sc-hud-y', reduced ? '0px' : ((hudFade * 12).toFixed(1) + 'px'));
-  root.style.setProperty('--sc-ui-op', uiIn.toFixed(3));
-  root.style.setProperty('--sc-ui-y', reduced ? '0px' : (((1 - uiIn) * 16).toFixed(1) + 'px'));
-  root.style.setProperty('--sc-arrow-op', arrowIn.toFixed(3));
+  if (domRefs.blurLayer) domRefs.blurLayer.style.opacity = blurOp.toFixed(3);
+  if (domRefs.scrim) domRefs.scrim.style.opacity = scrimOp.toFixed(3);
+  if (domRefs.vignette) domRefs.vignette.style.opacity = vigOp.toFixed(3);
 
-  if (blurOff) root.setAttribute('data-blur-off', 'true');
-  else root.removeAttribute('data-blur-off');
+  if (domRefs.splitStage) {
+    domRefs.splitStage.style.opacity = (1 - homeFade).toFixed(3);
+    domRefs.splitStage.style.transform = reduced
+      ? 'none'
+      : ('translate3d(0,' + (-homeFade * 36).toFixed(1) + 'px,0) scale(' + (1 - homeFade * 0.024).toFixed(4) + ')');
+  }
+  if (domRefs.topbar) {
+    domRefs.topbar.style.opacity = (1 - topFade).toFixed(3);
+    domRefs.topbar.style.transform = reduced ? 'none' : ('translate3d(0,' + (-topFade * 16).toFixed(1) + 'px,0)');
+  }
+  const hudOpStr = (1 - hudFade).toFixed(3);
+  const hudY = reduced ? 0 : (hudFade * 12);
+  if (domRefs.scrollCue) {
+    domRefs.scrollCue.style.opacity = hudOpStr;
+    domRefs.scrollCue.style.transform = lastLayoutVw > 960
+      ? ('translate3d(-50%,' + hudY.toFixed(1) + 'px,0)')
+      : ('translate3d(0,' + hudY.toFixed(1) + 'px,0)');
+  }
+  if (domRefs.bgHud) {
+    domRefs.bgHud.style.opacity = hudOpStr;
+    domRefs.bgHud.style.transform = 'translate3d(0,' + hudY.toFixed(1) + 'px,0)';
+  }
+  if (domRefs.showcaseUi) {
+    domRefs.showcaseUi.style.opacity = uiIn.toFixed(3);
+    domRefs.showcaseUi.style.transform = reduced ? 'none' : ('translate3d(0,' + ((1 - uiIn) * 16).toFixed(1) + 'px,0)');
+  }
+  const arrowOpStr = arrowIn.toFixed(3);
+  if (domRefs.prevBtn) domRefs.prevBtn.style.opacity = arrowOpStr;
+  if (domRefs.nextBtn) domRefs.nextBtn.style.opacity = arrowOpStr;
 
-  // 7. Crisp non-overlapping hit-test boundaries
+  // 4. Boolean-diffed attribute toggles (fire ONLY on actual threshold crossings, never per frame!)
+  const blurOff = p >= 0.82;
   const homeInert = p > 0.38;
   const homeHidden = p >= 0.72;
   const showcaseVis = p > 0.60;
   const showcaseActive = p >= 0.72;
 
-  if (homeInert) root.setAttribute('data-home-inert', 'true');
-  else root.removeAttribute('data-home-inert');
-
-  if (homeHidden) root.setAttribute('data-home-hidden', 'true');
-  else root.removeAttribute('data-home-hidden');
-
-  if (showcaseVis) root.setAttribute('data-showcase-vis', 'true');
-  else root.removeAttribute('data-showcase-vis');
-
+  if (blurOff !== stateBlurOff) {
+    stateBlurOff = blurOff;
+    if (blurOff) root.setAttribute('data-blur-off', 'true');
+    else root.removeAttribute('data-blur-off');
+  }
+  if (homeInert !== stateHomeInert) {
+    stateHomeInert = homeInert;
+    if (homeInert) root.setAttribute('data-home-inert', 'true');
+    else root.removeAttribute('data-home-inert');
+  }
+  if (homeHidden !== stateHomeHidden) {
+    stateHomeHidden = homeHidden;
+    if (homeHidden) root.setAttribute('data-home-hidden', 'true');
+    else root.removeAttribute('data-home-hidden');
+  }
+  if (showcaseVis !== stateShowcaseVis) {
+    stateShowcaseVis = showcaseVis;
+    if (showcaseVis) root.setAttribute('data-showcase-vis', 'true');
+    else root.removeAttribute('data-showcase-vis');
+  }
   if (showcaseActive !== isShowcaseOpen) {
     isShowcaseOpen = showcaseActive;
     if (showcaseActive) root.setAttribute('data-showcase', 'true');
     else root.removeAttribute('data-showcase');
-    ['showcaseUi', 'scPrevBtn', 'scNextBtn'].forEach((id) => {
-      const el = document.getElementById(id);
+    [domRefs.showcaseUi, domRefs.prevBtn, domRefs.nextBtn].forEach((el) => {
       if (el) el.setAttribute('aria-hidden', showcaseActive ? 'false' : 'true');
     });
+    syncShowcaseTouchListener(showcaseActive);
   }
 }
 
@@ -2061,7 +2214,7 @@ function startSpringLoop() {
   scrollAnimId = requestAnimationFrame(tick);
 }
 
-function glideToY(targetY, omega) {
+function glideToY(targetY, omega, preferNativeSmooth) {
   clearSettleTimer();
   const maxY = getMaxScrollY();
   const endY = Math.max(0, Math.min(maxY, targetY));
@@ -2071,7 +2224,13 @@ function glideToY(targetY, omega) {
     springVisualY = springTargetY = endY;
     lastWrittenScrollY = Math.round(endY);
     window.scrollTo(0, lastWrittenScrollY);
-    applyScrollProgress(endY);
+    applyScrollProgress(endY, true);
+    return;
+  }
+  // On touch/coarse mobile devices, use native OS hardware smooth scrolling (zero main-thread scrollTo fight!)
+  if (preferNativeSmooth || (COARSE_POINTER_MQ && COARSE_POINTER_MQ.matches)) {
+    cancelProgrammaticScroll();
+    window.scrollTo({ top: Math.round(endY), behavior: 'smooth' });
     return;
   }
   if (!springActive) {
@@ -2083,48 +2242,46 @@ function glideToY(targetY, omega) {
   startSpringLoop();
 }
 
+function runMagneticSettle(dirHint, preferNativeSmooth) {
+  if (touchActive) return;
+  const maxY = getMaxScrollY();
+  const refY = springActive ? springTargetY : (window.scrollY || window.pageYOffset || 0);
+  if (refY <= homeScrollRoom + 1 || refY >= maxY - 1) return;
+
+  const p = clamp01((refY - homeScrollRoom) / Math.max(1, runwayHeight));
+  let destY = null;
+
+  if (dirHint > 0 && p >= 0.54) destY = maxY;
+  else if (dirHint < 0 && p <= 0.46) destY = homeScrollRoom;
+  else if (p >= 0.78) destY = maxY;
+  else if (p <= 0.18) destY = homeScrollRoom;
+
+  if (destY !== null) {
+    touchDir = 0;
+    glideToY(destY, 6.4, preferNativeSmooth);
+  }
+}
+
 /* Soft Magnetic Auto-Settle: when nearly arrived, softly feather the brakes right into 0% or 100% */
-function scheduleMagneticSettle(delayMs, dirHint) {
+function scheduleMagneticSettle(delayMs, dirHint, preferNativeSmooth) {
   clearSettleTimer();
   const reduced = REDUCED_MOTION_MQ && REDUCED_MOTION_MQ.matches;
   if (reduced) return;
 
   settleIdleTimer = setTimeout(() => {
     settleIdleTimer = null;
-    if (touchActive) return;
-    const maxY = getMaxScrollY();
-    const refY = springActive ? springTargetY : (window.scrollY || window.pageYOffset || 0);
-    // Only settle inside the focus-pull runway (never disturb normal card scrolling above homeScrollRoom)
-    if (refY <= homeScrollRoom + 1 || refY >= maxY - 1) return;
-
-    const p = clamp01((refY - homeScrollRoom) / Math.max(1, runwayHeight));
-    let destY = null;
-
-    if (dirHint > 0 && p >= 0.54) {
-      destY = maxY;
-    } else if (dirHint < 0 && p <= 0.46) {
-      destY = homeScrollRoom;
-    } else if (p >= 0.78) {
-      destY = maxY;
-    } else if (p <= 0.18) {
-      destY = homeScrollRoom;
-    }
-
-    if (destY !== null) {
-      touchDir = 0;
-      glideToY(destY, 6.4);
-    }
+    runMagneticSettle(dirHint, preferNativeSmooth);
   }, delayMs);
 }
 
 function enterShowcase() {
   if (!photoPool.length) return;
-  recalcScrollMetrics();
+  recalcScrollMetrics(false);
   glideToY(homeScrollRoom + runwayHeight, 7.2);
 }
 
 function exitShowcase() {
-  recalcScrollMetrics();
+  recalcScrollMetrics(false);
   glideToY(homeScrollRoom, 7.2);
 }
 
@@ -2140,7 +2297,7 @@ function toggleShowcaseFit() {
 
   root.setAttribute('data-fit-anim', 'true');
   if (fitAnimTimer) clearTimeout(fitAnimTimer);
-  applyScrollProgress(springActive ? springVisualY : undefined);
+  applyScrollProgress(springActive ? springVisualY : undefined, true);
   fitAnimTimer = setTimeout(() => {
     root.removeAttribute('data-fit-anim');
     fitAnimTimer = null;
@@ -2152,7 +2309,6 @@ function toggleShowcaseFit() {
 window.addEventListener('scroll', () => {
   const curY = window.scrollY || window.pageYOffset || 0;
   if (springActive && Math.abs(curY - lastWrittenScrollY) <= 3) return;
-  // External scroll (scrollbar drag, touch scroll, keyboard, or JS scrollTo)
   clearSettleTimer();
   if (springActive) {
     springActive = false;
@@ -2164,10 +2320,18 @@ window.addEventListener('scroll', () => {
   scheduleScrollSync();
 
   if (!touchActive && touchDir !== 0 && curY > homeScrollRoom + 1 && curY < getMaxScrollY() - 1) {
-    // Wait until native OS touch momentum genuinely stops (280ms quiet) so we never fight OS scroll!
-    scheduleMagneticSettle(280, touchDir);
+    scheduleMagneticSettle(340, touchDir, true);
   }
 }, { passive: true });
+
+if ('onscrollend' in window) {
+  window.addEventListener('scrollend', () => {
+    if (!touchActive && touchDir !== 0) {
+      clearSettleTimer();
+      runMagneticSettle(touchDir, true);
+    }
+  }, { passive: true });
+}
 
 window.addEventListener('resize', () => {
   recalcScrollMetrics(false);
@@ -2234,8 +2398,38 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowLeft') { e.preventDefault(); slidePhoto(-1); }
 });
 
-/* Touch Gestures: Lock horizontal swipe axis cleanly (zero vertical jitter!) + native vertical scroll with rest settle */
+/* Touch Gestures: ZERO non-passive touchmove while scrolling homepage -> 100% compositor-thread mobile scrolling! */
 let tStartX = 0, tStartY = 0, tAxis = '';
+function onShowcaseTouchMove(e) {
+  if (!isShowcaseOpen || !e.touches || e.touches.length !== 1) return;
+  const dx = e.touches[0].clientX - tStartX;
+  const dy = e.touches[0].clientY - tStartY;
+  if (!tAxis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+    tAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (tAxis === 'x' && isSliding && typeof activeTrackFinish === 'function') {
+      activeTrackFinish();
+    }
+  }
+  if (tAxis === 'x') {
+    e.preventDefault();
+    const track = domRefs.track;
+    if (track) {
+      track.classList.remove('is-sliding');
+      track.style.transform = 'translate3d(calc(-33.333333% + ' + dx + 'px), 0, 0)';
+    }
+  }
+}
+
+function syncShowcaseTouchListener(enable) {
+  if (enable && !showcaseTouchLockBound) {
+    window.addEventListener('touchmove', onShowcaseTouchMove, { passive: false });
+    showcaseTouchLockBound = true;
+  } else if (!enable && showcaseTouchLockBound) {
+    window.removeEventListener('touchmove', onShowcaseTouchMove);
+    showcaseTouchLockBound = false;
+  }
+}
+
 window.addEventListener('touchstart', (e) => {
   touchActive = true;
   touchDir = 0;
@@ -2247,26 +2441,6 @@ window.addEventListener('touchstart', (e) => {
   tAxis = '';
 }, { passive: true });
 
-window.addEventListener('touchmove', (e) => {
-  if (!isShowcaseOpen || !e.touches || e.touches.length !== 1) return;
-  const dx = e.touches[0].clientX - tStartX;
-  const dy = e.touches[0].clientY - tStartY;
-  if (!tAxis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
-    tAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-    if (tAxis === 'x' && isSliding && typeof activeTrackFinish === 'function') {
-      activeTrackFinish();
-    }
-  }
-  if (tAxis === 'x') {
-    e.preventDefault(); // lock horizontal swipe cleanly without accidental vertical scroll fighting!
-    const track = document.getElementById('cinemaTrack');
-    if (track) {
-      track.classList.remove('is-sliding');
-      track.style.transform = 'translate3d(calc(-33.333333% + ' + dx + 'px), 0, 0)';
-    }
-  }
-}, { passive: false });
-
 window.addEventListener('touchend', (e) => {
   touchActive = false;
   if (!e.changedTouches || !e.changedTouches.length) return;
@@ -2277,14 +2451,14 @@ window.addEventListener('touchend', (e) => {
     if (Math.abs(dx) > 42) {
       slidePhoto(dx < 0 ? 1 : -1);
     } else {
-      const track = document.getElementById('cinemaTrack');
+      const track = domRefs.track;
       if (track) {
         track.classList.add('is-sliding');
         track.style.transform = 'translate3d(-33.333333%, 0, 0)';
         snapBackTimer = setTimeout(() => {
           track.classList.remove('is-sliding');
           snapBackTimer = null;
-        }, 380);
+        }, 340);
       }
     }
     return;
@@ -2292,7 +2466,7 @@ window.addEventListener('touchend', (e) => {
 
   if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) {
     touchDir = dy < 0 ? 1 : -1;
-    scheduleMagneticSettle(280, touchDir);
+    scheduleMagneticSettle(360, touchDir, true);
   }
 }, { passive: true });
 
@@ -2551,17 +2725,18 @@ window.addEventListener('pageshow', (e) => {
     renderPhotoPreview();
     initPhotoStage();
     recalcScrollMetrics(true);
-    applyScrollProgress();
+    applyScrollProgress(undefined, true);
   }
 });
 
+cacheDomRefs();
 loadThemePref();
 applyTheme(true);
 renderTools();
 renderPhotoPreview();
 initPhotoStage();
 recalcScrollMetrics(true);
-applyScrollProgress();
+applyScrollProgress(undefined, true);
 playPageEntrance();
 
 if (typeof ResizeObserver === 'function') {
