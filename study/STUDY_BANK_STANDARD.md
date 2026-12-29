@@ -60,11 +60,11 @@
 
 | 维度 | A 类 · 理工推导型（如量子力学、数电） | B 类 · 思政 / 文科背诵型（如习思想概论、马原） | C 类 · 混合实验型（如大物实验、专业选修） |
 |---|---|---|---|
-| **顶栏分段视图 (`--seg-n`)** | 3 栏：`分章刷题` · `公式总表` · `交互演示` | 2 栏：`分章刷题` · `要点速背`（须同时设置 `.seg-nav.seg-2` 的 `grid-template-columns: repeat(2, 1fr)` 与 `--seg-n: 2`） | 3 栏（`stem-code` 如数字图像处理）：`分章刷题` · `考点与公式` · `MATLAB 代码库` |
-| **章节导语区 (`details.ch-thought`)** | 本章核心公式（标签 + KaTeX 列表） | 本章核心命题（可点击筛题的命题标签） | 本章核心公式 + 可直达代码库的已学脚本标签 |
-| **题卡披露面板 (`ACTIVE_PANELS`)** | `答案 (ans)` · `详解 (sol)` · `知识点 (kp)` · `公式 (fml)` · `问 AI` · `[演示]` | `参考答案 (ans)` · `核心要点 (kp)` · `问 AI`（**不设详解与公式面板**） | `答案 (ans)` · `详解 (sol)` · `知识点 (kp)` · `MATLAB 代码 (code)` · `问 AI`（题内知识点↔代码一一对照 + 双向跳转代码库） |
-| **顶栏批量按钮** | `自测` · `答案` · `详解` · `知识点` · `+ 加题` | `自测` · `参考答案` · `核心要点` · `+ 加题` | `自测` · `答案` · `详解` · `知识点` · `MATLAB` · `+ 加题` |
-| **筛选药丸** | 6 枚（3×2 网格）：全部 / 未掌握 / 收藏 / 教材 / 选做 / 自建 | 4 枚（`.filter-pills.filter-4` 4×1 单行网格）：全部 / 未掌握 / 收藏 / 自建 | 6 枚（3×2 网格）：全部 / 未掌握 / 收藏 / 高频必考 / 已学代码 / 自建 |
+| **顶栏分段视图 (`--seg-n`)** | 3 栏：`分章刷题` · `公式总表` · `交互演示` | 2 栏：`分章刷题` · `要点速背`（须同时设置 `.seg-nav.seg-2` 的 `grid-template-columns: repeat(2, 1fr)` 与 `--seg-n: 2`） | 3 栏（`stem-code` 如数字图像处理）：`分章刷题` · `考点与公式` · `MATLAB 示例库`（含语法对照卡 + 实跑对比图） |
+| **章节导语区 (`details.ch-thought`)** | 本章核心公式（标签 + KaTeX 列表） | 本章核心命题（可点击筛题的命题标签） | 本章核心公式 + 中文主题示例直达标签（默认折叠防冗长） |
+| **题卡披露面板 (`ACTIVE_PANELS`)** | `答案 (ans)` · `详解 (sol)` · `知识点 (kp)` · `公式 (fml)` · `问 AI` · `[演示]` | `参考答案 (ans)` · `核心要点 (kp)` · `问 AI`（**不设详解与公式面板**） | `答案 (ans)` · `解析 (sol)` · `知识点 (kp)` · 可选 `MATLAB 代码 (code)`（仅知识点直接匹配时出现）· `问 AI` |
+| **顶栏批量按钮** | `自测` · `答案` · `详解` · `知识点` · `+ 加题` | `自测` · `参考答案` · `核心要点` · `+ 加题` | `自测` · `答案` · `解析` · `知识点` · `代码` · `+ 加题` |
+| **筛选药丸** | 6 枚（3×2 网格）：全部 / 未掌握 / 收藏 / 教材 / 选做 / 自建 | 4 枚（`.filter-pills.filter-4` 4×1 单行网格）：全部 / 未掌握 / 收藏 / 自建 | 9 枚（3×3 网格）：全部 / 未掌握 / 收藏 / 选择题 / 填空题 / 判断题 / 简答题 / 计算题 / 自建 |
 | **KaTeX 数学引擎** | 启用（离线嵌入或共享外链） | 关闭（`typesetMathIn` 静默空操作，极速轻量） | 启用共享离线包（`../assets/katex.min.css` + `../assets/katex-bundle.min.js`，零外网依赖） |
 | **总览第二视图 (`#view-cheatsheet`)** | 公式总表（必考/高频/速查/线代筛选 + 复制 LaTeX） | 要点速背总览（按章列出全书题干与编号要点骨架 + 一键复制本章要点 + 点击题号直达原题 + 打印） | 考点与公式速查表（`全部` / `必背公式` / `概念辨析` / `MATLAB 避坑` 滑块筛选 + 跳转刷题/代码） |
 | **AI 助教与加题提示词** | 严谨推导、检验量纲与边界条件 | 紧扣教材规范表述，提炼得分要点与背诵口诀，不做冗余展开 | 结合教材公式与已学 MATLAB 函数/避坑点逐行讲透 |
@@ -131,7 +131,11 @@ uv run python "D:\opencode output\项目\233wr-site\scripts\build-subject-from-q
      - `HUB_FONT_KEY = 'hub_font_size_v1'`（跨页字号同步）
      - `HUB_NAV_TRANSITION_KEY = 'hub_nav_transition_v1'`（跨页空间转场）
 2. **全局悬浮音乐播放器**：页面 `</body>` 前必须挂载 `<script src="../assets/site-music-player.js" defer></script>`。
-3. **题库主页登记**（[`study/index.html`](./index.html)）：在 `BUILT_IN_SUBJECTS` 数组中追加课程对象（`id`、`code`、`name`、`subtitle`、`href`、`chapters`、`baseQuestions`、`storeKey`、`customQKey`、`tags`、`cover`、`theme`）。
+3. **题库主页登记与卡片 UI 统一规范**（[`study/index.html`](./index.html)）：
+   - 在 `BUILT_IN_SUBJECTS` 数组中追加课程对象（`id`、`code`、`name`、`subtitle`、`href`、`chapters`、`baseQuestions`、`storeKey`、`customQKey`、`tags`、`cover`、`theme`）。
+   - **有无封面卡片视觉同构铁律**：无论学科是否配置封面图（`.has-cover` 或 `:not(.has-cover)`），所有学科卡片顶部的**序号徽章（`.subj-code`）**与**「进入复习 →」按钮（`.subj-enter`）**必须完全统一：
+     - `.subj-enter` 一律采用带 `1px` 描边、柔和底色与毛玻璃质感的 `--radius-pill` 胶囊按钮形态，悬停时统一向右平滑位移 `3px` 并点亮当前学科主题色底纹与边框，**严禁无封面卡片退化为无框纯文字**；
+     - `.subj-code` 一律带 `1px` 主题色描边（浅色模式下使用主题色文字，深色模式下使用同色系高亮柔白文字 `--tc-code-fg`），与有封面卡片视觉重量 100% 对齐。
 4. **个人主页同步**（[`home.html`](../home.html) & [`tools.config.js`](../tools.config.js)）：
    - `home.html` 的 `readStudyHubMetrics()` 中累加新学科 `readSubjectMetrics(...)`；
    - `tools.config.js` 的 `study-hub.subtitle` 更新纳入新学科简称。
