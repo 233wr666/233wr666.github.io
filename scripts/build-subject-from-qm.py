@@ -349,6 +349,10 @@ SUBJECT_EXTRA_CSS = r"""
 
 def build_subject(data_path: Path, out_path: Path, qm_path: Path) -> None:
     cfg = json.loads(data_path.read_text(encoding="utf-8"))
+    if cfg.get("archetype") == "stem-code":
+        from stem_code_mode import build_stem_code_subject
+        build_stem_code_subject(cfg, out_path, qm_path)
+        return
     qm_text = qm_path.read_text(encoding="utf-8")
 
     archetype = cfg.get("archetype", "politics")

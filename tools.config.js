@@ -18,7 +18,7 @@ window.SITE_TOOLS = [
   {
     id: 'study-hub',
     title: '课程复习题库',
-    subtitle: '量子力学 · 数字电子技术 · 习思想概论',
+    subtitle: '量子力学 · 数电 · 习思想 · 数字图像处理',
     href: './study/',
     cover: './assets/cover-study.jpg',
     coverPos: '88% 24%',
