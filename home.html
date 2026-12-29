@@ -3810,6 +3810,7 @@ function readSubjectMetrics(storeKey, legacyKey, customQKey, baseCount) {
 function readStudyHubMetrics() {
   const qm = readSubjectMetrics('qm_review_state_v2', 'qm_review_state_v1', 'qm_custom_questions_v1', 44);
   const de = readSubjectMetrics('de_review_state_v1', '', 'de_custom_questions_v1', 34);
+  const xjp = readSubjectMetrics('xjp_review_state_v1', '', 'xjp_custom_questions_v1', 41);
   let extraMastered = 0, extraStarred = 0, extraTotal = 0;
   try {
     const rawCustom = localStorage.getItem(HUB_CUSTOM_SUBJ_KEY);
@@ -3823,9 +3824,9 @@ function readStudyHubMetrics() {
       }
     }
   } catch (e) {}
-  const mastered = qm.mastered + de.mastered + extraMastered;
-  const total = qm.total + de.total + extraTotal;
-  const starred = qm.starred + de.starred + extraStarred;
+  const mastered = qm.mastered + de.mastered + xjp.mastered + extraMastered;
+  const total = qm.total + de.total + xjp.total + extraTotal;
+  const starred = qm.starred + de.starred + xjp.starred + extraStarred;
   const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
   return { mastered, total, starred, pct };
 }
