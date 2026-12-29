@@ -831,7 +831,9 @@
   .tools-overview-btn:hover {
     background: rgba(255, 255, 255, 0.94);
     border-color: rgba(24, 24, 27, 0.22);
-    transform: translate3d(0, -1px, 0);
+  }
+  .tools-overview-btn:active {
+    transform: scale(0.97);
   }
   .tools-overview-btn .tools-overview-count {
     font-family: var(--font-mono);
@@ -1030,14 +1032,12 @@
   .tools-stack-shell .tools-stack:not(.is-dragging):not(.is-swapping) .tool-card[data-stack-pos="0"]:active {
     transform: translate3d(0, 0, 0) scale(0.992);
   }
-  .tools-stack-shell .tools-stack:not(.is-dragging):not(.is-swapping) .tool-card[data-stack-pos="1"]:hover {
-    transform: translate3d(0, 15px, 0) scale(0.960);
-  }
+  /* Keep rear peeking card geometry stationary on hover so cursor on the thin peeking rim NEVER triggers hover-leave oscillation */
   .tools-stack-shell .tools-stack:not(.is-dragging):not(.is-swapping) .tool-card[data-stack-pos="1"]:hover > .tool-depth-veil {
-    opacity: 0.22;
+    opacity: 0.20;
   }
   .tools-stack-shell .tools-stack:not(.is-dragging):not(.is-swapping) .tool-card[data-stack-pos="1"]:active {
-    transform: translate3d(0, 13px, 0) scale(0.952);
+    transform: translate3d(0, 12px, 0) scale(0.946);
   }
 
   .tool-card.has-cover {
@@ -1060,8 +1060,8 @@
   .tools-stack-shell .tool-card.has-cover[data-stack-pos="1"]:hover { border-color: rgba(var(--ct-accent), 0.42); }
 
   .tool-cover-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-  .tool-cover-img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; transform: scale3d(1.006, 1.006, 1); transition: transform 720ms var(--spring-gentle); }
-  .tools-stack-shell .tool-card.has-cover[data-stack-pos="0"]:hover .tool-cover-img { transform: scale3d(1.055, 1.055, 1); }
+  .tool-cover-img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; transform: scale3d(1.006, 1.006, 1); backface-visibility: hidden; will-change: transform; transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .tools-stack-shell .tool-card.has-cover[data-stack-pos="0"]:hover .tool-cover-img { transform: scale3d(1.045, 1.045, 1); }
   .tool-cover-scrim {
     position: absolute; inset: 0; z-index: 2;
     background:
@@ -3983,6 +3983,13 @@ function getStackPose(pos) {
 let stackAnimRaf = 0;
 let stackWheelAccum = 0;
 let stackWheelResetTimer = null;
+let stackWheelLocked = false;
+let stackWheelLockedDir = 0;
+let stackWheelFlipAt = 0;
+let stackWheelLastEvAt = 0;
+let stackWheelMinAbs = Infinity;
+let stackWheelRevAccum = 0;
+let stackWheelIdleTimer = null;
 
 function setCardFramePose(card, y, scale, veil, zIndex, opacity, shadow) {
   if (!card) return;
@@ -4391,27 +4398,85 @@ function bindToolStackEvents() {
     stackEl.addEventListener('wheel', (e) => {
       if (e.ctrlKey || e.metaKey) return;
       if (toolsCache.length <= 1 || isShowcaseOpen || isOverviewOpen) return;
-      if (Math.abs(e.deltaY) >= Math.abs(e.deltaX) && Math.abs(e.deltaY) >= 0.5) {
+      const absY = Math.abs(e.deltaY);
+      const absX = Math.abs(e.deltaX);
+      if (absY >= absX && (absY >= 0.5 || stackWheelLocked)) {
         e.preventDefault();
         e.stopPropagation();
-        const now = Date.now();
-        if (now - lastStackWheelAt < 380) {
+        const now = performance.now();
+        const dt = stackWheelLastEvAt ? (now - stackWheelLastEvAt) : Infinity;
+        stackWheelLastEvAt = now;
+
+        // Keep inertia silence timer refreshed on every wheel event; only unlock after full 220ms silence
+        if (stackWheelIdleTimer) clearTimeout(stackWheelIdleTimer);
+        stackWheelIdleTimer = setTimeout(() => {
+          stackWheelLocked = false;
+          stackWheelLockedDir = 0;
+          stackWheelMinAbs = Infinity;
+          stackWheelRevAccum = 0;
           stackWheelAccum = 0;
-          return;
+          stackWheelIdleTimer = null;
+        }, 220);
+
+        if (absY < 0.5) return;
+        const dir = e.deltaY > 0 ? 1 : -1;
+
+        if (stackWheelLocked) {
+          const sinceFlip = now - stackWheelFlipAt;
+          if (dt >= 220) {
+            // Genuine silence gap -> previous inertia ended
+            stackWheelLocked = false;
+            stackWheelLockedDir = 0;
+            stackWheelMinAbs = Infinity;
+            stackWheelRevAccum = 0;
+            stackWheelAccum = 0;
+          } else if (dir !== stackWheelLockedDir) {
+            // Intentional opposite-direction swipe (ignore tiny finger-lift bounce < 280ms or < 32px)
+            if (sinceFlip < 280) return;
+            stackWheelRevAccum += absY;
+            if (stackWheelRevAccum < 32) return;
+            stackWheelLocked = false;
+            stackWheelLockedDir = 0;
+            stackWheelMinAbs = Infinity;
+            stackWheelRevAccum = 0;
+            stackWheelAccum = dir * 32;
+          } else {
+            // Same direction: absorb continuous OS trackpad kinetic inertia decay
+            stackWheelRevAccum = 0;
+            if (sinceFlip >= 120 && absY < stackWheelMinAbs) {
+              stackWheelMinAbs = absY;
+            }
+            const isDiscreteMouseStep = (e.deltaMode === 1 || (absY >= 90 && dt >= 55)) && sinceFlip >= 420;
+            const isNewTrackpadSwipe = sinceFlip >= 480 && stackWheelMinAbs <= 12 && absY >= Math.max(38, stackWheelMinAbs * 3.5);
+            if (!isDiscreteMouseStep && !isNewTrackpadSwipe) {
+              return;
+            }
+            stackWheelLocked = false;
+            stackWheelLockedDir = 0;
+            stackWheelMinAbs = Infinity;
+            stackWheelAccum = 0;
+          }
         }
-        // Reset accumulator if wheel direction reverses or pauses briefly
+
         if ((stackWheelAccum > 0 && e.deltaY < 0) || (stackWheelAccum < 0 && e.deltaY > 0)) {
           stackWheelAccum = 0;
         }
         stackWheelAccum += e.deltaY;
         if (stackWheelResetTimer) clearTimeout(stackWheelResetTimer);
-        stackWheelResetTimer = setTimeout(() => { stackWheelAccum = 0; stackWheelResetTimer = null; }, 140);
+        stackWheelResetTimer = setTimeout(() => { stackWheelAccum = 0; stackWheelResetTimer = null; }, 160);
 
-        if (Math.abs(stackWheelAccum) < 26 && Math.abs(e.deltaY) < 40) return;
-        const dir = stackWheelAccum > 0 ? 1 : -1;
+        const isDiscreteTrigger = e.deltaMode === 1 || absY >= 80;
+        if (!isDiscreteTrigger && Math.abs(stackWheelAccum) < 32) return;
+
+        const flipDir = stackWheelAccum !== 0 ? (stackWheelAccum > 0 ? 1 : -1) : dir;
         stackWheelAccum = 0;
-        lastStackWheelAt = now;
-        stepToolStack(dir);
+        stackWheelRevAccum = 0;
+        stackWheelLocked = true;
+        stackWheelLockedDir = flipDir;
+        stackWheelFlipAt = now;
+        stackWheelMinAbs = Infinity;
+        lastStackWheelAt = Date.now();
+        stepToolStack(flipDir);
       }
     }, { passive: false });
 
