@@ -6,8 +6,8 @@ Preserves 100% of study/qm.html's design tokens, Material 3 springs, GPU gliders
 View Transition eye-comfort theme switch, cross-page spatial choreography,
 Settings Modal, Command Palette (Ctrl+K), Stats Modal (G), Self-Test Focus Bar,
 Add-Question workbench, per-question AI Tutor, and offline KaTeX typesetting,
-while adding 1-to-1 Knowledge Point <-> MATLAB Code pairing (inline `MATLAB 代码`
-disclosure panel + full `MATLAB 代码库` tab with bidirectional jumps).
+while supporting textbook figures (.tb-figure) and clean, non-intrusive
+Knowledge Point <-> MATLAB Code pairing only where concepts match learned scripts.
 """
 import html
 import json
@@ -65,14 +65,12 @@ def highlight_matlab_line(line: str) -> str:
     out = []
     i = 0
     n = len(line)
-    prev_tok = "start"  # 'ident_or_close' means ' is transpose, not string start
+    prev_tok = "start"
     while i < n:
         ch = line[i]
-        # Comment to end of line
         if ch == "%":
             out.append(f'<span class="mt-cmt">{esc(line[i:])}</span>')
             break
-        # String literal '...' (only when previous token isn't an identifier/number/closing bracket)
         if ch == "'" and prev_tok != "val":
             j = i + 1
             while j < n:
@@ -87,7 +85,6 @@ def highlight_matlab_line(line: str) -> str:
             i = j
             prev_tok = "val"
             continue
-        # Double-quoted string "..."
         if ch == '"':
             j = i + 1
             while j < n and line[j] != '"':
@@ -97,7 +94,6 @@ def highlight_matlab_line(line: str) -> str:
             i = j
             prev_tok = "val"
             continue
-        # Identifier
         if ch.isalpha() or ch == "_":
             j = i + 1
             while j < n and (line[j].isalnum() or line[j] == "_"):
@@ -112,7 +108,6 @@ def highlight_matlab_line(line: str) -> str:
             i = j
             prev_tok = "val"
             continue
-        # Number
         if ch.isdigit():
             j = i + 1
             while j < n and (line[j].isdigit() or line[j] in ".eE+-"):
@@ -123,7 +118,6 @@ def highlight_matlab_line(line: str) -> str:
             i = j
             prev_tok = "val"
             continue
-        # Other punctuation / whitespace
         out.append(esc(ch))
         if ch in ")]}":
             prev_tok = "val"
@@ -138,7 +132,7 @@ def highlight_matlab(code: str) -> str:
 
 
 def render_md_math(text: str) -> str:
-    """Convert Markdown + KaTeX math ($...$, $$...$$) to clean HTML matching qm.html classes."""
+    """Convert Markdown + KaTeX math ($...$, $$...$$) + figures (![alt](src)) to clean HTML."""
     if not text:
         return ""
     s = str(text).replace("\r\n", "\n").strip()
@@ -164,7 +158,6 @@ def render_md_math(text: str) -> str:
     s = re.sub(r"(?<!\$)\$(?!\$)(?:\\\$|[^\n$])+\$(?!\$)", hold_inline, s)
 
     def fmt_inline(line: str) -> str:
-        # Protect inline code `...`
         code_toks = []
 
         def hold_code(m):
@@ -203,7 +196,7 @@ def render_md_math(text: str) -> str:
 
     lines = s.split("\n")
     out = []
-    list_stack = []  # list of 'ul' or 'ol'
+    list_stack = []
     para = []
 
     def flush_para():
@@ -223,6 +216,36 @@ def render_md_math(text: str) -> str:
             flush_para()
             close_lists()
             i += 1
+            continue
+
+        # Standalone image ![caption](src)
+        m_img = re.fullmatch(r"!\[([^\]]*)\]\(([^)\s]+)\)", trimmed)
+        if m_img:
+            flush_para()
+            close_lists()
+            cap = m_img.group(1).strip()
+            src = m_img.group(2).strip()
+            cap_html = f"<figcaption>{fmt_inline(cap)}</figcaption>" if cap else ""
+            out.append(
+                f'<figure class="tb-figure">'
+                f'<div class="tb-img-frame"><img src="{esc(src)}" alt="{esc(cap or "题目附图")}" loading="lazy" decoding="async" /></div>'
+                f"{cap_html}</figure>"
+            )
+            i += 1
+            continue
+
+        # Fenced code block ```...```
+        if trimmed.startswith("```"):
+            flush_para()
+            close_lists()
+            code_lines = []
+            i += 1
+            while i < len(lines) and not lines[i].strip().startswith("```"):
+                code_lines.append(lines[i])
+                i += 1
+            if i < len(lines):
+                i += 1
+            out.append(f'<pre class="matlab-pre"><code>{esc(chr(10).join(code_lines))}</code></pre>')
             continue
 
         # Standalone display math token
@@ -296,8 +319,9 @@ def render_md_math(text: str) -> str:
     return "\n".join(out)
 
 
-def short_title(stem: str, limit: int = 24) -> str:
-    s = re.sub(r"\$\$[\s\S]+?\$\$", "", stem)
+def short_title(stem: str, limit: int = 20) -> str:
+    s = re.sub(r"!\[[^\]]*\]\([^)]+\)", "", stem)
+    s = re.sub(r"\$\$[\s\S]+?\$\$", "", s)
     s = re.sub(r"\$[^$]+\$", "", s)
     s = re.sub(r"[*`#>\[\]()]", "", s)
     s = re.sub(r"\s+", " ", s).strip()
@@ -306,7 +330,7 @@ def short_title(stem: str, limit: int = 24) -> str:
 
 
 DIP_EXTRA_CSS = r"""
-  /* === STEM-CODE PERSONALIZATION CSS (EXTENDING QM GOLDEN MASTER) === */
+  /* === DIP STEM-CODE PERSONALIZATION CSS (EXTENDING QM GOLDEN MASTER) === */
   :root {
     --code-fg: #0369a1;
     --code-bg: #f0f9ff;
@@ -336,23 +360,56 @@ DIP_EXTRA_CSS = r"""
     --mt-num: #fbbf24;
   }
 
+  /* Textbook / Exam Figures (crisp white card in both Light & OLED Dark modes) */
+  .tb-figure {
+    margin: 12px 0;
+    text-align: center;
+  }
+  .tb-img-frame {
+    display: inline-block;
+    max-width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  }
+  [data-theme="dark"] .tb-img-frame {
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+  [data-theme="dark"] .tb-figure:not(.custom-fig) img,
+  [data-theme="dark"] .tb-img-frame img {
+    filter: none !important;
+    mix-blend-mode: normal !important;
+  }
+  .tb-img-frame img {
+    display: block;
+    max-width: 100%;
+    max-height: 300px;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 4px;
+  }
+  .tb-figure figcaption {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--fg-muted);
+    line-height: 1.5;
+  }
+
+  /* MCQ compact options list */
+  .q-body .mcq-opts {
+    margin-top: 8px;
+  }
+
   /* Disclosure MATLAB Code Button & Panel */
   .dot-code { background: var(--code-dot); }
   .disc-code.open {
     background: var(--code-bg);
     border-color: var(--code-bd);
     color: var(--code-fg);
-  }
-  .disc-code .code-tag {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    font-weight: 650;
-    padding: 1px 6px;
-    border-radius: 99px;
-    background: var(--code-bg);
-    color: var(--code-fg);
-    border: 1px solid var(--code-bd);
-    margin-left: 2px;
   }
   .panel-code {
     background: var(--surface-recessed);
@@ -375,19 +432,14 @@ DIP_EXTRA_CSS = r"""
     gap: 8px;
     flex-wrap: wrap;
   }
-  .code-origin-pill {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 8px;
+  .code-topic-pill {
+    font-size: 11.5px;
+    font-weight: 560;
+    padding: 2px 9px;
     border-radius: 99px;
     background: var(--code-bg);
     color: var(--code-fg);
     border: 1px solid var(--code-bd);
-  }
-  .code-origin-pill.is-ext {
-    background: var(--surface-muted);
-    color: var(--fg-secondary);
-    border-color: var(--border);
   }
   .panel-copy-btn {
     display: inline-flex;
@@ -408,32 +460,6 @@ DIP_EXTRA_CSS = r"""
   .panel-copy-btn .ico { width: 12.5px; height: 12.5px; }
   .panel-copy-btn:hover { background: var(--surface-hover); color: var(--fg); border-color: var(--border-strong); }
   .panel-copy-btn.copied { color: var(--ans-fg); border-color: var(--ans-bd); background: var(--ans-bg); }
-
-  /* Meta bar clickable MATLAB badge */
-  .q-code-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    height: 22px;
-    padding: 0 8px;
-    border-radius: 99px;
-    border: 1px solid var(--code-bd);
-    background: var(--code-bg);
-    color: var(--code-fg);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 620;
-    cursor: pointer;
-    transition: transform 160ms var(--spring-snappy), background-color 160ms var(--ease-emphasized);
-  }
-  .q-code-badge:hover { transform: translateY(-1px); filter: brightness(1.04); }
-  .q-code-badge.is-ext {
-    background: var(--surface-muted);
-    border-color: var(--border);
-    color: var(--fg-secondary);
-    cursor: default;
-  }
-  .q-code-badge.is-ext:hover { transform: none; filter: none; }
 
   /* 1-to-1 Knowledge <-> MATLAB Code Mapping Grid */
   .api-chip-row {
@@ -456,20 +482,20 @@ DIP_EXTRA_CSS = r"""
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .map-row {
     display: grid;
-    grid-template-columns: minmax(150px, 0.95fr) minmax(220px, 1.45fr);
+    grid-template-columns: minmax(140px, 0.9fr) minmax(220px, 1.5fr);
     gap: 10px;
-    padding: 9px 12px;
+    padding: 8px 11px;
     border-radius: var(--radius-xs);
     background: var(--surface);
     border: 1px solid var(--border);
     align-items: start;
   }
   .map-concept {
-    font-size: 13px;
+    font-size: 12.8px;
     font-weight: 600;
     color: var(--fg);
     line-height: 1.5;
@@ -502,14 +528,14 @@ DIP_EXTRA_CSS = r"""
   /* Syntax-highlighted MATLAB code block */
   .matlab-pre {
     margin: 0;
-    padding: 13px 15px;
+    padding: 12px 14px;
     border-radius: var(--radius-sm);
     background: var(--mt-bg);
     border: 1px solid var(--mt-border);
     color: var(--mt-fg);
     font-family: var(--font-mono);
-    font-size: 12.4px;
-    line-height: 1.66;
+    font-size: 12.3px;
+    line-height: 1.65;
     overflow-x: auto;
     tab-size: 4;
   }
@@ -533,13 +559,13 @@ DIP_EXTRA_CSS = r"""
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    height: 30px;
+    height: 29px;
     padding: 0 12px;
     border-radius: 99px;
     border: 1px solid var(--code-bd);
     background: var(--code-bg);
     color: var(--code-fg);
-    font-size: 12.2px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     font-family: inherit;
@@ -577,27 +603,22 @@ DIP_EXTRA_CSS = r"""
     flex-wrap: wrap;
   }
   .mc-ex-id {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 11.5px;
+    font-weight: 650;
     padding: 2px 9px;
-    border-radius: 8px;
+    border-radius: 99px;
     background: var(--code-bg);
     color: var(--code-fg);
     border: 1px solid var(--code-bd);
   }
   .mc-filename {
     font-family: var(--font-mono);
-    font-size: 12.2px;
-    color: var(--fg-secondary);
-  }
-  .mc-lines {
     font-size: 11.5px;
     color: var(--fg-muted);
   }
   .mc-title {
     margin: 0;
-    font-size: 16.5px;
+    font-size: 16px;
     font-weight: 650;
     color: var(--fg);
     line-height: 1.4;
@@ -622,8 +643,7 @@ DIP_EXTRA_CSS = r"""
     font-weight: 700;
     color: var(--fg-muted);
     margin-bottom: 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
   }
   .mc-meta-box.is-pitfall {
     border-color: var(--kp-bd);
@@ -676,7 +696,7 @@ DIP_EXTRA_CSS = r"""
     justify-content: space-between;
     padding: 9px 14px;
     cursor: pointer;
-    font-size: 12.6px;
+    font-size: 12.5px;
     font-weight: 600;
     color: var(--fg-secondary);
     user-select: none;
@@ -698,13 +718,13 @@ DIP_EXTRA_CSS = r"""
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
   .dip-cs-list .cs-f-item {
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    padding: 10px 12px;
+    padding: 9px 12px;
     border-radius: var(--radius-xs);
     background: var(--surface-recessed);
     border: 1px solid var(--border);
@@ -713,8 +733,8 @@ DIP_EXTRA_CSS = r"""
   .dip-cs-list .cs-f-body {
     flex: 1;
     min-width: 0;
-    font-size: 13.5px;
-    line-height: 1.72;
+    font-size: 13.4px;
+    line-height: 1.7;
     color: var(--fg-secondary);
   }
   .dip-cs-list .cs-f-body strong { color: var(--fg); }
@@ -722,6 +742,7 @@ DIP_EXTRA_CSS = r"""
 
   @media (max-width: 720px) {
     .map-row { grid-template-columns: 1fr; gap: 6px; }
+    .tb-img-frame { padding: 7px 9px; }
   }
 """
 
@@ -792,25 +813,25 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
     modals_html = must_replace(
         modals_html,
         'placeholder="跳转章节、搜索题目、物理演示或执行操作…"',
-        'placeholder="跳转章节、搜索题目、MATLAB 示例 (ex01–ex24) 或执行操作…"',
+        'placeholder="跳转章节、搜索题目、MATLAB 示例或执行操作…"',
         "cmdInput placeholder",
     )
     modals_html = must_replace(
         modals_html,
         'placeholder="如：期中试卷、作业12"',
-        'placeholder="如：期末复习卷、实验课笔记"',
+        'placeholder="如：期末复习、补充题"',
         "aiSourceInput placeholder",
     )
     modals_html = must_replace(
         modals_html,
         'placeholder="如：作业12 · 题1"',
-        'placeholder="如：第4章 · 频域滤波补充题"',
+        'placeholder="如：第4章 · 补充题"',
         "edSource placeholder",
     )
     modals_html = must_replace(
         modals_html,
         'placeholder="谐振子，升降算符"',
-        'placeholder="直方图均衡化，Sobel，Otsu，维纳滤波"',
+        'placeholder="直方图均衡化，Sobel，维纳滤波，开运算"',
         "edTags placeholder",
     )
     modals_html = must_replace(
@@ -840,7 +861,7 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
         ch_n = c["ch"]
         ch_qs = qs_by_ch[ch_n]
         nav_rows_html.append(
-            f"""    <button class="nav-row" data-ch="{ch_n}" onclick="selectChapter({ch_n})" title="第 {ch_n} 章 · {esc(c['title'])}（{esc(c.get('gonz', ''))}）">
+            f"""    <button class="nav-row" data-ch="{ch_n}" onclick="selectChapter({ch_n})" title="第 {ch_n} 章 · {esc(c['title'])}">
       <span class="nav-row-main">
         <span class="nav-idx">{ch_n:02d}</span>
         <span class="nav-name">{esc(c.get('short') or c['title'])}</span>
@@ -852,100 +873,107 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
     </button>"""
         )
 
-    # 6. Build Chapter Sections + Question Cards (with inline MATLAB 代码 1-to-1 panel)
+    # 6. Build Chapter Sections + Clean 1-Question-Per-Card Cards
+    OBJ_TYPES = {"填空", "选择", "判断"}
     chapters_html = []
     for c in chapters:
         ch_n = c["ch"]
         ch_qs = qs_by_ch[ch_n]
 
-        # Chapter thought box: formulas + direct MATLAB script chips for this chapter
         fml_lis = "".join(
             f'<li><span class="dip-fml-inline">${esc(fml)}$</span></li>'
             for fml in c.get("formulas", [])
         )
         script_chips = "".join(
-            f'<button type="button" class="chip-ghost" onclick="jumpToLab(\'matlab-{sid}\')">{code_svg}<span>{sid} · {esc(script_by_id[sid]["shortTag"].split("·")[-1].strip())}</span></button>'
+            f'<button type="button" class="chip-ghost" onclick="jumpToLab(\'matlab-{sid}\')">{code_svg}<span>{esc(script_by_id[sid]["shortTitle"])}</span></button>'
             for sid in c.get("scripts", [])
             if sid in script_by_id
         )
-        if not script_chips:
-            script_chips = '<span class="chip-ghost" style="cursor:default">本章为理论与手算核心（含教材拓展 MATLAB 校验片段）</span>'
 
         card_chunks = []
         for idx_i, q in enumerate(ch_qs, 1):
             qid = q["id"]
-            mt = q["matlab"]
-            sids = [sid for sid in mt.get("scriptIds", []) if sid in script_by_id]
-            is_class = bool(mt.get("isClassScript"))
-            high_freq = bool(q.get("highFreq"))
+            qtype = q["type"]
+            is_obj = qtype in OBJ_TYPES
+            mt = q.get("matlab")
+            sids = [sid for sid in (mt.get("scriptIds", []) if mt else []) if sid in script_by_id]
+            has_code = bool(mt and sids)
 
             # Build search blob
             s_parts = [
                 f"第 {ch_n} 章", f"ch {ch_n:02d}", f"ch{ch_n}", c["title"], c.get("short", ""),
-                q["num"], q["type"], q.get("src", ""), q["stem"], q["answer"], q["solution"],
+                qtype, "客观题" if is_obj else "主观题", q["stem"], q["answer"], q["solution"],
                 " ".join(q.get("tags", [])), " ".join(q.get("points", [])), q.get("pitfall", ""),
-                " ".join(sids), " ".join(mt.get("apis", [])), mt.get("snippet", ""),
-                "高频必考" if high_freq else "", "已学代码" if is_class else "教材拓展",
             ]
+            if has_code:
+                s_parts.extend([
+                    " ".join(mt.get("apis", [])),
+                    " ".join(script_by_id[s]["shortTitle"] for s in sids),
+                    mt.get("snippet", ""),
+                    "matlab 代码",
+                ])
             s_blob = re.sub(r"\s+", " ", " ".join(s_parts)).strip().lower()
 
-            # Meta MATLAB badge
-            if is_class and sids:
-                primary_sid = sids[0]
-                lbl_txt = " / ".join(sids)
-                meta_code_badge = (
-                    f'<button type="button" class="q-code-badge" onclick="jumpToLab(\'matlab-{primary_sid}\')" '
-                    f'title="直达 MATLAB 代码库查看完整 {esc(lbl_txt)}">{code_svg}<span>{esc(lbl_txt)}</span></button>'
-                )
-            else:
-                meta_code_badge = '<span class="q-code-badge is-ext" title="附带教材拓展 MATLAB 验算代码">MATLAB 拓展</span>'
-
-            hf_badge = '<span class="q-badge" style="color:var(--primary);border-color:var(--primary);background:var(--primary-soft)">高频必考</span>' if high_freq else ""
-
-            # Knowledge points HTML
+            # Knowledge points HTML (clean & concise)
             tags_html = "".join(f'<span class="kp-tag">{esc(t)}</span>' for t in q.get("tags", []))
             pts_html = "".join(f"<li>{render_md_math(p)}</li>" for p in q.get("points", []))
             pit_html = (
                 f'<div class="pitfall-row"><span class="pitfall-ic">{alert_svg}</span>'
-                f'<div><strong>考场 / 代码避坑：</strong>{render_md_math(q["pitfall"])}</div></div>'
+                f'<div><strong>易错：</strong>{render_md_math(q["pitfall"])}</div></div>'
                 if q.get("pitfall") else ""
             )
 
-            # Inline MATLAB 1-to-1 Code Panel HTML
-            apis_html = "".join(f'<span class="api-chip">{esc(a)}</span>' for a in mt.get("apis", []))
-            map_rows = []
-            for mp in mt.get("mapping", []):
-                map_rows.append(
-                    f'<div class="map-row">'
-                    f'<div class="map-concept">{esc(mp["concept"])}</div>'
-                    f'<div class="map-code-col">'
-                    f'<div class="map-code-line">{highlight_matlab_line(mp["codeLine"])}</div>'
-                    f'<div class="map-note">{esc(mp["note"])}</div>'
-                    f'</div></div>'
+            # Optional MATLAB Code Button & Panel (ONLY when directly matched to a learned script)
+            code_btn_html = ""
+            code_panel_html = ""
+            if has_code:
+                apis_html = "".join(f'<span class="api-chip">{esc(a)}</span>' for a in mt.get("apis", []))
+                map_rows = []
+                for mp in mt.get("mapping", []):
+                    map_rows.append(
+                        f'<div class="map-row">'
+                        f'<div class="map-concept">{esc(mp["concept"])}</div>'
+                        f'<div class="map-code-col">'
+                        f'<div class="map-code-line">{highlight_matlab_line(mp["codeLine"])}</div>'
+                        f'<div class="map-note">{esc(mp["note"])}</div>'
+                        f'</div></div>'
+                    )
+                topic_lbl = " · ".join(script_by_id[s]["shortTitle"] for s in sids[:2])
+                jump_btns = "".join(
+                    f'<button type="button" class="code-jump-btn" onclick="jumpToLab(\'matlab-{sid}\')">'
+                    f'{code_svg}<span>查看完整示例：{esc(script_by_id[sid]["shortTitle"])} →</span></button>'
+                    for sid in sids
                 )
-            origin_cls = "" if is_class else " is-ext"
-            if is_class and sids:
-                origin_txt = "已学课程脚本：" + " / ".join(script_by_id[s]["filename"] for s in sids)
-            else:
-                origin_txt = "教材拓展 MATLAB 验算片段"
-            code_btn_tag = sids[0] if (is_class and sids) else "拓展"
-
-            jump_btns = "".join(
-                f'<button type="button" class="code-jump-btn" onclick="jumpToLab(\'matlab-{sid}\')">'
-                f'{code_svg}<span>在 MATLAB 代码库查看完整 {sid}（{script_by_id[sid]["totalLines"]} 行）→</span></button>'
-                for sid in sids
-            )
-            hl_snippet = highlight_matlab(mt.get("snippet", ""))
+                hl_snippet = highlight_matlab(mt.get("snippet", ""))
+                code_btn_html = (
+                    f'            <button class="disc-btn disc-code" onclick="togglePanel(\'{qid}\', \'code\', this)" title="查看对应 MATLAB 代码 (快捷键 C)">\n'
+                    f'              {chev_svg}<span class="disc-dot dot-code"></span><span>MATLAB 代码</span>\n'
+                    f'            </button>'
+                )
+                code_panel_html = f"""          <div class="disc-panel panel-code" id="{qid}-code" hidden>
+            <div class="disc-inner">
+              <div class="panel-head-row">
+                <div class="panel-head-left">
+                  <div class="panel-head head-code">知识点 ↔ MATLAB 代码</div>
+                  <span class="code-topic-pill">{esc(topic_lbl)}</span>
+                </div>
+                <button type="button" class="panel-copy-btn" onclick="copyMatlabPre(this)" title="复制代码">{copy_svg}<span>复制</span></button>
+              </div>
+              <div class="panel-body">
+                {f'<div class="api-chip-row">{apis_html}</div>' if apis_html else ''}
+                {f'<div class="map-grid">{"".join(map_rows)}</div>' if map_rows else ''}
+                <pre class="matlab-pre"><code>{hl_snippet}</code></pre>
+                {f'<div class="code-jump-bar">{jump_btns}</div>' if jump_btns else ''}
+              </div>
+            </div>
+          </div>"""
 
             card_chunks.append(
-                f"""        <article class="q-card" id="{qid}" data-id="{qid}" data-ch="{ch_n}" data-hw="{ch_n}" data-textbook="{1 if high_freq else 0}" data-optional="{1 if is_class else 0}" data-search="{esc(s_blob)}">
+                f"""        <article class="q-card" id="{qid}" data-id="{qid}" data-ch="{ch_n}" data-hw="{ch_n}" data-textbook="{1 if is_obj else 0}" data-optional="{0 if is_obj else 1}" data-search="{esc(s_blob)}">
           <div class="q-meta-bar">
             <div class="q-meta-left">
               <span class="q-index">Ch {ch_n:02d} · 题 {idx_i}</span>
-              <span class="q-src-pill">{esc(q.get('src', ''))}</span>
-              <span class="q-badge">{esc(q['type'])}</span>
-              {hf_badge}
-              {meta_code_badge}
+              <span class="q-badge">{esc(qtype)}</span>
             </div>
             <div class="q-meta-actions">
               <button class="ghost-action star-btn" data-star="{qid}" onclick="toggleStar('{qid}')" title="收藏">
@@ -964,14 +992,12 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
               {chev_svg}<span class="disc-dot dot-ans"></span><span>答案</span>
             </button>
             <button class="disc-btn disc-sol" onclick="togglePanel('{qid}', 'sol', this)">
-              {chev_svg}<span class="disc-dot dot-sol"></span><span>详解</span>
+              {chev_svg}<span class="disc-dot dot-sol"></span><span>解析</span>
             </button>
             <button class="disc-btn disc-kp" onclick="togglePanel('{qid}', 'kp', this)">
               {chev_svg}<span class="disc-dot dot-kp"></span><span>知识点</span>
             </button>
-            <button class="disc-btn disc-code" onclick="togglePanel('{qid}', 'code', this)" title="展开知识点与已学 MATLAB 代码一一对照 (快捷键 C)">
-              {chev_svg}<span class="disc-dot dot-code"></span><span>MATLAB 代码</span><span class="code-tag">{esc(code_btn_tag)}</span>
-            </button>
+{code_btn_html}
             <button class="disc-btn disc-ask" onclick="toggleAskPanel('{qid}', this)">
               {spark_svg}<span>问 AI</span><span class="ask-badge" id="{qid}-ask-cnt" hidden></span>
             </button>
@@ -987,14 +1013,14 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
 
           <div class="disc-panel panel-sol" id="{qid}-sol" hidden>
             <div class="disc-inner">
-              <div class="panel-head head-sol">分步详解与辨析</div>
+              <div class="panel-head head-sol">解析</div>
               <div class="panel-body">{render_md_math(q['solution'])}</div>
             </div>
           </div>
 
           <div class="disc-panel panel-kp" id="{qid}-kp" hidden>
             <div class="disc-inner">
-              <div class="panel-head head-kp">核心知识点与避坑</div>
+              <div class="panel-head head-kp">核心考点</div>
               <div class="panel-body">
                 <div class="kp-tags">{tags_html}</div>
                 <ul class="kp-list">{pts_html}</ul>
@@ -1002,28 +1028,20 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
               </div>
             </div>
           </div>
-
-          <div class="disc-panel panel-code" id="{qid}-code" hidden>
-            <div class="disc-inner">
-              <div class="panel-head-row">
-                <div class="panel-head-left">
-                  <div class="panel-head head-code">知识点 ↔ MATLAB 代码对应</div>
-                  <span class="code-origin-pill{origin_cls}">{esc(origin_txt)}</span>
-                </div>
-                <button type="button" class="panel-copy-btn" onclick="copyMatlabPre(this)" title="复制本段 MATLAB 代码">{copy_svg}<span>复制代码</span></button>
-              </div>
-              <div class="panel-body">
-                <div class="api-chip-row">{apis_html}</div>
-                <div class="map-grid">{''.join(map_rows)}</div>
-                <pre class="matlab-pre"><code>{hl_snippet}</code></pre>
-                {f'<div class="code-jump-bar">{jump_btns}</div>' if jump_btns else ''}
-              </div>
-            </div>
-          </div>
-
+{code_panel_html}
           <div class="disc-panel panel-ask" id="{qid}-ask" hidden><div class="disc-inner"></div></div>
         </article>"""
             )
+
+        thought_block = ""
+        if fml_lis or script_chips:
+            thought_block = f"""        <details class="ch-thought">
+          <summary>{chev_svg}<span>本章核心公式与配套 MATLAB 示例</span></summary>
+          <div class="ch-thought-body">
+            {f'<div class="chip-row">{script_chips}</div>' if script_chips else ''}
+            {f'<ul class="formula-list">{fml_lis}</ul>' if fml_lis else ''}
+          </div>
+        </details>"""
 
         chapters_html.append(
             f"""    <section class="hw-chapter" id="chapter-{ch_n}" data-ch="{ch_n}">
@@ -1032,14 +1050,7 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
           <h2 class="ch-title">第 {ch_n} 章<span class="ch-sep">/</span><span class="ch-topic">{esc(c['title'])}</span></h2>
           <span class="ch-cnt" id="ch-cnt-{ch_n}">{len(ch_qs)} 题</span>
         </div>
-
-        <details class="ch-thought" open>
-          <summary>{chev_svg}<span>本章核心公式与已学 MATLAB 示例（{esc(c.get('gonz', ''))}）</span></summary>
-          <div class="ch-thought-body">
-            <div class="chip-row">{script_chips}</div>
-            <ul class="formula-list">{fml_lis}</ul>
-          </div>
-        </details>
+{thought_block}
       </div>
       <div class="cards-stack">
 {chr(10).join(card_chunks)}
@@ -1047,11 +1058,11 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
     </section>"""
         )
 
-    # 7. Build Tab 2: 考点与公式 (#view-cheatsheet) with qm.html's native #csFilterBar + #csFilterGlider
+    # 7. Build Tab 2: 考点与公式 (#view-cheatsheet)
     tier_map = {
-        "formula": ("s", "必背公式", "tier-s"),
+        "formula": ("s", "核心公式", "tier-s"),
         "concept": ("a", "概念辨析", "tier-a"),
-        "pitfall": ("la", "MATLAB 避坑", "tier-la"),
+        "pitfall": ("la", "易错提醒", "tier-la"),
     }
     tier_counts = {"all": 0, "s": 0, "a": 0, "la": 0}
     cs_cards_html = []
@@ -1095,25 +1106,26 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
     </div>"""
         )
 
-    # 8. Build Tab 3: MATLAB 代码库 (#view-lab) reusing qm.html's sticky #labJumpDock + #labDockGlider!
-    # Map each chapter that has scripts to its first script ID for the jump dock
+    # 8. Build Tab 3: MATLAB 示例库 (#view-lab)
     dock_pills_html = []
     dock_ch_first = {}
-    dock_labels = {
-        1: "基础", 2: "灰度", 3: "空域", 4: "频域", 5: "复原",
-        6: "彩色", 7: "编码", 8: "形态学", 9: "分割", 10: "识别",
-    }
     for c in chapters:
         ch_scripts = [s for s in matlab_scripts if s["ch"] == c["ch"]]
         if not ch_scripts:
             continue
         first_id = f"matlab-{ch_scripts[0]['id']}"
         dock_ch_first[c["ch"]] = first_id
-        short_dock = dock_labels.get(c["ch"], re.split(r"[、·\s]", c["short"])[0][:4])
+        short_dock = c.get("dockLabel") or re.split(r"[、·与\s]", c["short"])[0][:4]
         active_cls = " active" if not dock_pills_html else ""
         dock_pills_html.append(
             f'<button type="button" class="lab-jump-pill{active_cls}" data-lab="{first_id}" data-ch="{c["ch"]}" onclick="jumpToLab(\'{first_id}\')">Ch {c["ch"]:02d} {esc(short_dock)}</button>'
         )
+
+    # Build reverse question lookup cleanly
+    q_idx_in_ch = {}
+    for ch_n, ch_list in qs_by_ch.items():
+        for i_q, qobj in enumerate(ch_list, 1):
+            q_idx_in_ch[qobj["id"]] = i_q
 
     matlab_cards_html = []
     for s in matlab_scripts:
@@ -1121,54 +1133,49 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
         dock_target = dock_ch_first.get(s["ch"], f"matlab-{sid}")
         apis_html = "".join(f'<span class="api-chip">{esc(a)}</span>' for a in s["apis"])
         linked_chips = []
-        for qid in s["linkedQuestionIds"]:
+        for qid in s.get("linkedQuestionIds", [])[:6]:
             qobj = q_by_id.get(qid)
             if qobj:
+                q_num_i = q_idx_in_ch.get(qid, 1)
                 linked_chips.append(
                     f'<button type="button" class="mc-q-chip" onclick="jumpToQuestion(\'{qid}\', {qobj["ch"]})">'
-                    f'Ch {qobj["ch"]:02d}·题{qobj["num"].split(".")[-1]} {esc(short_title(qobj["stem"], 14))} →</button>'
+                    f'Ch {qobj["ch"]:02d} · 题 {q_num_i} {esc(short_title(qobj["stem"], 12))} →</button>'
                 )
         hl_full = highlight_matlab(s["code"])
+        linked_block = (
+            f'<div class="mc-linked-row"><span class="mc-linked-lbl">对应考题：</span>{"".join(linked_chips)}</div>'
+            if linked_chips else ""
+        )
         matlab_cards_html.append(
             f"""      <article class="lab-card matlab-card" id="matlab-{sid}" data-ch="{s['ch']}" data-dock-target="{dock_target}">
         <div class="mc-head">
           <div class="mc-head-l">
             <div class="mc-badge-row">
-              <span class="mc-ex-id">{esc(sid)}</span>
-              <span class="q-src-pill">第 {s['ch']} 章 · {esc(s['shortTag'].split('·')[-1].strip())}</span>
+              <span class="mc-ex-id">第 {s['ch']} 章 · {esc(s['shortTitle'])}</span>
               <span class="mc-filename">{esc(s['filename'])}</span>
-              <span class="mc-lines">{s['totalLines']} 行（纯代码 {s['codeLines']} 行）</span>
             </div>
             <h3 class="mc-title">{esc(s['title'])}</h3>
           </div>
-          <button type="button" class="panel-copy-btn" onclick="copyMatlabCard('matlab-{sid}', this)" title="复制完整可运行 MATLAB 脚本">{copy_svg}<span>复制完整脚本</span></button>
+          <button type="button" class="panel-copy-btn" onclick="copyMatlabCard('matlab-{sid}', this)" title="复制完整 MATLAB 脚本">{copy_svg}<span>复制脚本</span></button>
         </div>
 
         <div class="api-chip-row">{apis_html}</div>
 
         <div class="mc-meta-boxes">
           <div class="mc-meta-box">
-            <div class="mc-meta-lbl">冈萨雷斯第 4 版锚点 & 核心原理</div>
-            <div><strong>{esc(s['anchor'])}</strong></div>
-            <div style="margin-top:4px">{esc(s['principle'])}</div>
-          </div>
-          <div class="mc-meta-box">
-            <div class="mc-meta-lbl">R2024a 实机关键现象</div>
-            <div>{esc(s['phenomenon'])}</div>
+            <div class="mc-meta-lbl">核心原理</div>
+            <div>{esc(s['principle'])}</div>
           </div>
           <div class="mc-meta-box is-pitfall">
-            <div class="mc-meta-lbl">考场 & 编程避坑要点</div>
-            <div>{esc(s['pitfall'] or s['phenomenon'])}</div>
+            <div class="mc-meta-lbl">常见易错</div>
+            <div>{esc(s['pitfall'])}</div>
           </div>
         </div>
 
-        <div class="mc-linked-row">
-          <span class="mc-linked-lbl">反向关联真题：</span>
-          {''.join(linked_chips)}
-        </div>
+        {linked_block}
 
         <details class="mc-code-details">
-          <summary><span>展开查看完整 MATLAB 源码（{s['totalLines']} 行 · R2024a 实机双路通过）</span><span>点击展开 / 收起</span></summary>
+          <summary><span>展开完整 MATLAB 代码（{s['totalLines']} 行）</span><span>展开 / 收起</span></summary>
           <pre class="matlab-pre full-script"><code>{hl_full}</code></pre>
         </details>
       </article>"""
@@ -1208,7 +1215,7 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
         "normalizeCustomQuestion clamp",
     )
 
-    # Active disclosure panels include 'code' alongside 'ans', 'sol', 'kp'!
+    # Active disclosure panels handle optional 'code' cleanly (only cards that have a code panel!)
     app_js = must_replace(
         app_js,
         "  ['ans', 'sol', 'kp'].forEach((kind) => {",
@@ -1240,7 +1247,7 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
         "pickRandomQuestion panels",
     )
 
-    # Lab dock pill highlighting supports mapping any #matlab-exXX card to its chapter dock pill
+    # Lab dock pill highlighting maps any #matlab-exXX card to its chapter dock pill
     app_js = must_replace(
         app_js,
         """function setActiveLabPill(labId, instant) {
@@ -1262,7 +1269,7 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
         "setActiveLabPill chapter mapping",
     )
 
-    # Replace Cheatsheet JS block with DIP CheatSheet + MATLAB Copy helpers
+    # Cheatsheet & Copy helpers
     dip_cs_js = r"""/* === DIP CHEATSHEET & MATLAB COPY HELPERS === */
 let csTierFilter = 'all';
 function inferQuestionFormulas() { return []; }
@@ -1352,7 +1359,7 @@ function applyCheatsheetFilters() {
   if (csSub) {
     csSub.textContent = (terms.length || tier !== 'all')
       ? ('当前显示 ' + visItems + ' 条考点 · 覆盖 ' + visCards + ' / ' + CH_META.length + ' 章')
-      : ('冈萨雷斯第 4 版 10 章必背公式、概念辨析与 MATLAB 八大避坑铁律');
+      : ('10 章核心公式、概念辨析与考场易错点速查');
   }
 }
 
@@ -1367,7 +1374,7 @@ function copyMatlabText(codeText, btn, msg) {
         if (sp) sp.textContent = '已复制 ✓';
         setTimeout(() => { btn.classList.remove('copied'); if (sp) sp.textContent = orig; }, 1400);
       }
-      showToast(msg || '已复制 MATLAB 代码', 'ok');
+      showToast(msg || '已复制代码', 'ok');
     }).catch(() => {});
   }
 }
@@ -1375,13 +1382,13 @@ function copyMatlabText(codeText, btn, msg) {
 function copyMatlabPre(btn) {
   const panel = btn && btn.closest('.disc-panel');
   const pre = panel && panel.querySelector('.matlab-pre');
-  if (pre) copyMatlabText(pre.textContent.trim(), btn, '已复制核心 MATLAB 代码片段');
+  if (pre) copyMatlabText(pre.textContent.trim(), btn, '已复制代码片段');
 }
 
 function copyMatlabCard(cardId, btn) {
   const card = document.getElementById(cardId);
   const pre = card && card.querySelector('.matlab-pre');
-  if (pre) copyMatlabText(pre.textContent.trim(), btn, '已复制完整 MATLAB 脚本（可直接 F5 运行）');
+  if (pre) copyMatlabText(pre.textContent.trim(), btn, '已复制完整 MATLAB 脚本');
 }
 /* === /DIP CHEATSHEET & MATLAB COPY HELPERS === */"""
 
@@ -1392,7 +1399,7 @@ function copyMatlabCard(cardId, btn) {
         "cheatsheet JS block",
     )
 
-    # Strip the 2200-line QM physics canvas lab engine -> lightweight stubs
+    # Strip QM canvas lab engine -> lightweight stubs
     app_js = must_replace_re(
         app_js,
         r"/\* ==================== INTERACTIVE PHYSICS LABS \(RETINA HIDPI · 10 LABS\) ==================== \*/[\s\S]*?(?=/\* ==================== GLOBAL EVENTS, KEYBOARD REVIEW & FORMULA COPY ==================== \*/)",
@@ -1400,13 +1407,13 @@ function copyMatlabCard(cardId, btn) {
         "strip QM canvas labs",
     )
 
-    # Populate LAB_CATALOG with all 24 MATLAB scripts so Ctrl+K searches them natively!
+    # Populate LAB_CATALOG with all 24 MATLAB scripts (clean Chinese labels)
     lab_catalog_obj = [
         {
             "id": f"matlab-{s['id']}",
-            "tag": s["shortTag"],
-            "label": f"{s['id']} · {s['title']}",
-            "kw": " ".join([s["id"], s["filename"], s["title"], s["anchor"], s["principle"], " ".join(s["apis"]), "matlab 代码"]).lower(),
+            "tag": f"Ch {s['ch']:02d}",
+            "label": s["title"],
+            "kw": " ".join([s["id"], s["filename"], s["shortTitle"], s["title"], s["principle"], " ".join(s["apis"]), "matlab 代码"]).lower(),
         }
         for s in matlab_scripts
     ]
@@ -1414,7 +1421,7 @@ function copyMatlabCard(cardId, btn) {
         app_js,
         r"const LAB_CATALOG = \[[\s\S]*?\];",
         f"const LAB_CATALOG = {json.dumps(lab_catalog_obj, ensure_ascii=False)};",
-        "LAB_CATALOG (24 MATLAB scripts)",
+        "LAB_CATALOG",
     )
     app_js = must_replace(
         app_js,
@@ -1424,7 +1431,7 @@ function copyMatlabCard(cardId, btn) {
         label: lab.label,
         meta: '演示 →',""",
         """      out.push({
-        group: 'MATLAB 代码库',
+        group: 'MATLAB 示例库',
         tag: lab.tag,
         label: lab.label,
         meta: '源码 →',""",
@@ -1434,8 +1441,8 @@ function copyMatlabCard(cardId, btn) {
         app_js,
         """    { group: '快捷操作', tag: '视图', label: '打开公式总表', meta: 'Cheat Sheet', kw: 'cheatsheet 公式 总表 打印', run: () => switchView('cheatsheet') },
     { group: '快捷操作', tag: '视图', label: '打开物理演示实验室（10 章全覆盖）', meta: 'Labs', kw: 'lab 物理 演示 实验', run: () => switchView('lab') },""",
-        """    { group: '快捷操作', tag: '视图', label: '打开考点与公式速查表（10 章）', meta: 'Cheat Sheet', kw: 'cheatsheet 公式 考点 避坑 总表 打印', run: () => switchView('cheatsheet') },
-    { group: '快捷操作', tag: '视图', label: '打开 MATLAB 代码库（24 个已学示例）', meta: 'MATLAB', kw: 'lab matlab 代码 示例 ex01 ex24', run: () => switchView('lab') },""",
+        """    { group: '快捷操作', tag: '视图', label: '打开考点与公式速查表', meta: 'Cheat Sheet', kw: 'cheatsheet 公式 考点 总表 打印', run: () => switchView('cheatsheet') },
+    { group: '快捷操作', tag: '视图', label: '打开 MATLAB 示例库（24 例）', meta: 'MATLAB', kw: 'lab matlab 代码 示例', run: () => switchView('lab') },""",
         "command palette views",
     )
     app_js = must_replace(
@@ -1451,7 +1458,7 @@ function copyMatlabCard(cardId, btn) {
         "command palette empty text",
     )
 
-    # Add keyboard shortcut 'c' for MATLAB code panel
+    # Add keyboard shortcut 'c' for MATLAB code panel (gracefully no-op if card has no code panel)
     app_js = must_replace(
         app_js,
         "  } else if (['a', 's', 'p', 'i', 'e', 'm', 'f'].includes(k)) {",
@@ -1461,11 +1468,11 @@ function copyMatlabCard(cardId, btn) {
     app_js = must_replace(
         app_js,
         "    else if (k === 'p') togglePanel(id, 'kp', card.querySelector('.disc-kp'));",
-        "    else if (k === 'p') togglePanel(id, 'kp', card.querySelector('.disc-kp'));\n    else if (k === 'c') togglePanel(id, 'code', card.querySelector('.disc-code'));",
+        "    else if (k === 'p') togglePanel(id, 'kp', card.querySelector('.disc-kp'));\n    else if (k === 'c') { const cb = card.querySelector('.disc-code'); if (cb) togglePanel(id, 'code', cb); }",
         "keydown handle c",
     )
 
-    # Include MATLAB code panel in extractQuestionContext for AI Tutor!
+    # Include MATLAB code panel in extractQuestionContext for AI Tutor
     app_js = must_replace(
         app_js,
         """  const kpText = clean(extractNodeWithTex(document.querySelector('#' + qId + '-kp .panel-body')));
@@ -1477,27 +1484,28 @@ function copyMatlabCard(cardId, btn) {
     kpText ? '知识点与易错点：\\n' + kpText : '',
   ]""",
         """  const kpText = clean(extractNodeWithTex(document.querySelector('#' + qId + '-kp .panel-body')));
-  const codeText = clean((document.querySelector('#' + qId + '-code .matlab-pre') || { textContent: '' }).textContent);
+  const codeEl = document.querySelector('#' + qId + '-code .matlab-pre');
+  const codeText = codeEl ? clean(codeEl.textContent) : '';
   return [
     '章节：' + ch.title + ' ' + ch.topic,
     '题干：\\n' + qText,
     ansText ? '参考答案：\\n' + ansText : '',
-    solText ? '详解：\\n' + solText : '',
-    kpText ? '知识点与易错点：\\n' + kpText : '',
-    codeText ? '对应 MATLAB 代码：\\n' + codeText : '',
+    solText ? '解析：\\n' + solText : '',
+    kpText ? '核心考点：\\n' + kpText : '',
+    codeText ? '参考 MATLAB 代码：\\n' + codeText : '',
   ]""",
         "extractQuestionContext include MATLAB code",
     )
 
-    # Customize AI Tutor chips & system prompt + DeepSeek Add-Question prompt for DIP
+    # Customize AI Tutor chips & system prompt
     app_js = must_replace_re(
         app_js,
         r"function buildSmartAskChips\(qId\) \{[\s\S]*?return chips",
         """function buildSmartAskChips(qId) {
   const chips = [
-    { label: '结合 MATLAB 代码讲透', prompt: '请把这道题的核心原理与附带的 MATLAB 函数/参数逐行对应起来讲透，并提醒常见代码避坑点' },
-    { label: '逐行核对手算步骤', prompt: '请一步一步拆解这道题的计算或推导逻辑，告诉我考场手算最容易出错的地方' },
-    { label: '提炼考场速记口诀', prompt: '请把本题涉及的概念辨析、公式与高频陷阱浓缩成 3 句考前速记口诀' },
+    { label: '换个直观例子讲透', prompt: '请用最通俗的图像直观例子讲透这道题背后的原理，不要说废话' },
+    { label: '逐步核对计算过程', prompt: '请把这道题的关键计算或判断步骤逐行拆解，标出最容易算错的地方' },
+    { label: '总结考场速记要点', prompt: '请把本题的核心考点提炼成 2–3 句考前速记结论' },
   ];
   return chips""",
         "buildSmartAskChips (DIP)",
@@ -1511,11 +1519,11 @@ function copyMatlabCard(cardId, btn) {
     '- 所有数学公式使用标准 KaTeX LaTeX（行内 $...$，独立 $$...$$）；\\n' +
     '- 如学生追问某一步推导，直接聚焦该步讲透。\\n\\n' +
     '【当前题目上下文】\\n' + qCtx;""",
-        f"""  const sysPrompt =
-    '你是一位精通冈萨雷斯《数字图像处理（第四版）》与 MATLAB Image Processing Toolbox 的课程私教（类似 Gemini 对话风格）。请紧扣下面这道题回答学生的追问。\\n' +
+        """  const sysPrompt =
+    '你是一位清晰精炼的《数字图像处理》课程私教（参考冈萨雷斯第4版）。请紧扣下面这道题回答学生的追问。\\n' +
     '要求：\\n' +
-    '- 简洁直白，先给结论或物理直觉，再结合数学公式与对应 MATLAB 函数/避坑点讲透，不说客套废话；\\n' +
-    '- 所有数学公式使用标准 KaTeX LaTeX（行内 $...$，独立 $$...$$），代码使用 ```matlab 代码块。\\n\\n' +
+    '- 直奔主题，先给结论再给核心步骤，绝不说客套废话；\\n' +
+    '- 数学公式使用标准 KaTeX LaTeX（行内 $...$，独立 $$...$$）。\\n\\n' +
     '【当前题目上下文】\\n' + qCtx;""",
         "AI tutor system prompt (DIP)",
     )
@@ -1523,14 +1531,14 @@ function copyMatlabCard(cardId, btn) {
         app_js,
         """    '你是一位严谨的大学物理《量子力学》（参考曾谨言《量子力学教程》与 Griffiths《量子力学概论》）助教。',
     '用户会提供包含一道或多道量子力学题目的文字、截图或整份试卷文档（PDF / Word / PPT / LaTeX / Markdown）。请你：',""",
-        """    '你是一位严谨的《数字图像处理》（参考冈萨雷斯《数字图像处理（第四版）》与 MATLAB Image Processing Toolbox）助教。',
-    '用户会提供包含一道或多道数字图像处理题目的文字、截图或整份试卷文档（PDF / Word / PPT / LaTeX / Markdown）。请你：',""",
+        """    '你是一位严谨的《数字图像处理》（参考冈萨雷斯第4版）助教。',
+    '用户会提供包含一道或多道数字图像处理题目的文字、截图或试卷文档。请你：',""",
         "DeepSeek system prompt (DIP)",
     )
     app_js = must_replace(
         app_js,
         "'请完整识别所附文件/图片中的全部量子力学题目（包括公式、选项与各小问），按题号逐题拆分，分别自动归类到对应章节，给出严谨的参考答案、分步详解、考点与易错点，并严格按 ===QM_ITEM=== ... ===END_ITEM=== 格式逐题输出。'",
-        "'请完整识别所附文件/图片中的全部《数字图像处理》题目（包括矩阵、公式、选项与各小问），按题号逐题拆分，分别自动归类到对应章节，给出严谨的参考答案、分步详解、考点与易错点（可附核心 MATLAB 函数名），并严格按 ===QM_ITEM=== ... ===END_ITEM=== 格式逐题输出。'",
+        "'请完整识别所附文件/图片中的全部《数字图像处理》题目，按题号逐题拆分并归类到对应章节，给出简明准确的参考答案、核心解析与考点，并严格按 ===QM_ITEM=== ... ===END_ITEM=== 格式逐题输出。'",
         "DeepSeek file instruction (DIP)",
     )
     app_js = must_replace(
@@ -1542,19 +1550,19 @@ function copyMatlabCard(cardId, btn) {
     app_js = must_replace(
         app_js,
         "points: points.length ? points : ['结合本章核心公式与物理边界条件作答'],",
-        "points: points.length ? points : ['结合本章核心原理、公式与对应 MATLAB 函数作答'],",
+        "points: points.length ? points : ['紧扣本章定义与核心公式作答'],",
         "normalizeCustomQuestion default points (DIP)",
     )
     app_js = must_replace(
         app_js,
         "pitfall: String(raw.pitfall || '注意物理量量纲、边界条件与正负号检验。').trim(),",
-        "pitfall: String(raw.pitfall || '注意数据类型（uint8/double）、零填充边界与参数槽位检查。').trim(),",
+        "pitfall: String(raw.pitfall || '注意边界条件、符号与取整规则。').trim(),",
         "normalizeCustomQuestion default pitfall (DIP)",
     )
     app_js = must_replace(
         app_js,
         "    pitfall: document.getElementById('edPitfall').value.trim() || '注意量纲、边界条件与符号检查。',",
-        "    pitfall: document.getElementById('edPitfall').value.trim() || '注意数据类型（uint8/double）与边界处理检查。',",
+        "    pitfall: document.getElementById('edPitfall').value.trim() || '注意边界条件、符号与取整规则。',",
         "saveEditorQuestion default pitfall (DIP)",
     )
 
@@ -1582,11 +1590,11 @@ function copyMatlabCard(cardId, btn) {
     app_js = must_replace(
         app_js,
         "'量子力学交互式作业复习网页' + (customQuestions.length ? '（含' + customQuestions.length + '道自建题）' : '') + '.html';",
-        f"'{brand_title}交互式复习题库' + (customQuestions.length ? '（含' + customQuestions.length + '道自建题）' : '') + '.html';",
+        f"'{brand_title}复习题库' + (customQuestions.length ? '（含' + customQuestions.length + '道自建题）' : '') + '.html';",
         "exportStandaloneHtml filename",
     )
 
-    # Strip QM demoChat hash hooks AND typeset all KaTeX math right on startup!
+    # Strip QM demoChat hash hooks AND typeset all KaTeX math right on startup
     app_js = must_replace_re(
         app_js,
         r"  if \(params\.get\('demoChat'\) === '1'\) \{[\s\S]*?  if \(params\.get\('view'\)\) switchView\(params\.get\('view'\), true\);[\s\S]*?\} else \{",
@@ -1630,7 +1638,7 @@ function copyMatlabCard(cardId, btn) {
     <div class="sb-controls">
       <div class="search-box">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="searchInput" class="search-input" type="text" placeholder="搜索题干、公式或 MATLAB" oninput="onSearchInput()" />
+        <input id="searchInput" class="search-input" type="text" placeholder="搜索题干、考点或代码" oninput="onSearchInput()" />
         <button type="button" id="searchKbd" class="search-kbd" onclick="openCommandPalette()" title="打开快速命令面板 (Ctrl+K)">Ctrl K</button>
         <button id="searchClear" class="search-clear" onclick="clearSearch()" aria-label="清空搜索">×</button>
       </div>
@@ -1655,15 +1663,15 @@ function copyMatlabCard(cardId, btn) {
         <button class="f-pill active" data-filter="all" onclick="setFilter('all')">全部</button>
         <button class="f-pill" data-filter="unmastered" onclick="setFilter('unmastered')">未掌握</button>
         <button class="f-pill" data-filter="starred" onclick="setFilter('starred')">收藏</button>
-        <button class="f-pill" data-filter="textbook" onclick="setFilter('textbook')">高频必考</button>
-        <button class="f-pill" data-filter="optional" onclick="setFilter('optional')">已学代码</button>
+        <button class="f-pill" data-filter="textbook" onclick="setFilter('textbook')">客观题</button>
+        <button class="f-pill" data-filter="optional" onclick="setFilter('optional')">主观题</button>
         <button class="f-pill" id="customFilterPill" data-filter="custom" onclick="setFilter('custom')">自建</button>
       </div>
     </div>
 
     <div class="sb-list" id="sbList">
       <span class="sb-nav-glider" id="sbNavGlider" aria-hidden="true"></span>
-      <div class="sb-section-lbl">章节（10 章 · 24 例 MATLAB）</div>
+      <div class="sb-section-lbl">章节目录</div>
       <button class="nav-row active" data-ch="all" onclick="selectChapter('all')" title="查看全部 {len(chapters)} 个章节">
         <span class="nav-row-main">
           <span class="nav-idx">All</span>
@@ -1680,7 +1688,7 @@ function copyMatlabCard(cardId, btn) {
     <div class="sb-footer">
       <button type="button" class="sb-settings-btn" onclick="openSettingsModal()" title="外观、字体大小与 AI 接口设置 (,)">
         <span class="sb-st-left">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span>设置</span>
         </span>
         <span class="sb-st-right">
@@ -1700,7 +1708,7 @@ function copyMatlabCard(cardId, btn) {
           <span class="seg-glider" aria-hidden="true"></span>
           <button class="seg-tab active" data-view="review" onclick="switchView('review')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>分章刷题</span></button>
           <button class="seg-tab" data-view="cheatsheet" onclick="switchView('cheatsheet')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg><span>考点与公式</span></button>
-          <button class="seg-tab" data-view="lab" onclick="switchView('lab')">{code_svg}<span>MATLAB 代码库</span></button>
+          <button class="seg-tab" data-view="lab" onclick="switchView('lab')">{code_svg}<span>MATLAB 示例库</span></button>
         </div>
       </div>
 
@@ -1708,9 +1716,9 @@ function copyMatlabCard(cardId, btn) {
         <div class="topbar-actions" id="reviewActions">
           <button class="tb-btn" id="quizBtn" onclick="toggleQuizMode()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg><span>自测</span></button>
           <button class="tb-btn hide-sm" data-batch="ans" onclick="batchReveal('ans')">答案</button>
-          <button class="tb-btn hide-sm" data-batch="sol" onclick="batchReveal('sol')">详解</button>
+          <button class="tb-btn hide-sm" data-batch="sol" onclick="batchReveal('sol')">解析</button>
           <button class="tb-btn hide-sm" data-batch="kp" onclick="batchReveal('kp')">知识点</button>
-          <button class="tb-btn hide-sm" data-batch="code" onclick="batchReveal('code')">MATLAB</button>
+          <button class="tb-btn hide-sm" data-batch="code" onclick="batchReveal('code')">代码</button>
         </div>
         <button class="tb-btn tb-primary" onclick="openAddModal('ai')">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>加题</span><span class="tb-count" id="customCountBadge" hidden>0</span>
@@ -1738,7 +1746,7 @@ function copyMatlabCard(cardId, btn) {
 
       <div class="focus-ctx-bar" id="focusCtxBar" hidden>
         <span class="focus-ctx-ch" id="focusCtxCh"></span>
-        <span class="focus-ctx-hint">Space 答案 · S 详解 · C MATLAB 代码 · N 掌握并下一题 · ←/→ 切题</span>
+        <span class="focus-ctx-hint">Space 答案 · S 解析 · C 代码 · N 掌握并下一题 · ←/→ 切题</span>
       </div>
 
       <div class="focus-done-card" id="focusDoneCard" hidden>
@@ -1783,7 +1791,7 @@ function copyMatlabCard(cardId, btn) {
       <div class="page-hero">
         <div>
           <h2>考点与公式速查表</h2>
-          <p id="csHeroSub">冈萨雷斯第 4 版 10 章必背公式、概念辨析与 MATLAB 八大避坑铁律</p>
+          <p id="csHeroSub">10 章核心公式、概念辨析与考场易错点速查</p>
         </div>
         <button class="tb-btn" onclick="window.print()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>打印</span></button>
       </div>
@@ -1792,9 +1800,9 @@ function copyMatlabCard(cardId, btn) {
         <div class="cs-filter-bar" id="csFilterBar" role="tablist" aria-label="按类型筛选考点">
           <span class="cs-filter-glider" id="csFilterGlider" aria-hidden="true"></span>
           <button type="button" class="cs-f-btn active" data-tier="all" onclick="setCsTierFilter('all')"><span>全部</span><span class="cs-f-cnt">{tier_counts['all']}</span></button>
-          <button type="button" class="cs-f-btn" data-tier="s" onclick="setCsTierFilter('s')"><span class="cs-dot dot-s"></span><span>必背公式</span><span class="cs-f-cnt">{tier_counts['s']}</span></button>
+          <button type="button" class="cs-f-btn" data-tier="s" onclick="setCsTierFilter('s')"><span class="cs-dot dot-s"></span><span>核心公式</span><span class="cs-f-cnt">{tier_counts['s']}</span></button>
           <button type="button" class="cs-f-btn" data-tier="a" onclick="setCsTierFilter('a')"><span class="cs-dot dot-a"></span><span>概念辨析</span><span class="cs-f-cnt">{tier_counts['a']}</span></button>
-          <button type="button" class="cs-f-btn" data-tier="la" onclick="setCsTierFilter('la')"><span class="cs-dot dot-la"></span><span>MATLAB 避坑</span><span class="cs-f-cnt">{tier_counts['la']}</span></button>
+          <button type="button" class="cs-f-btn" data-tier="la" onclick="setCsTierFilter('la')"><span class="cs-dot dot-la"></span><span>易错提醒</span><span class="cs-f-cnt">{tier_counts['la']}</span></button>
         </div>
       </div>
 
@@ -1811,13 +1819,13 @@ function copyMatlabCard(cardId, btn) {
     <section id="view-lab" class="wide-col" hidden>
       <div class="page-hero">
         <div>
-          <h2>已学 MATLAB 代码库（24 例全覆盖）</h2>
-          <p>R2024a 双路实机验证（24/24 PASS）· 严选核心实验源码与考题双向联动</p>
+          <h2>MATLAB 示例库（{len(matlab_scripts)} 例）</h2>
+          <p>课程配套实验代码与对应知识点考题双向对照</p>
         </div>
       </div>
 
       <div class="lab-dock" id="labJumpDock">
-        <div class="lab-jump-bar" id="labJumpBar" aria-label="按章节跳转 MATLAB 代码">
+        <div class="lab-jump-bar" id="labJumpBar" aria-label="按章节跳转 MATLAB 示例">
           <span class="lab-dock-glider" id="labDockGlider" aria-hidden="true"></span>
           {''.join(dock_pills_html)}
         </div>
