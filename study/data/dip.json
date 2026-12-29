@@ -5654,6 +5654,351 @@
       ]
     }
   ],
+  "matlabSyntaxRef": [
+    {
+      "fn": "imread",
+      "cat": "basic",
+      "hot": true,
+      "meaning": "读取图像文件为二维灰度或三维 RGB 矩阵",
+      "usage": "I = imread('lena.jpg');"
+    },
+    {
+      "fn": "imshow",
+      "cat": "basic",
+      "hot": true,
+      "meaning": "显示图像；加 [] 自动按 [min, max] 拉伸显示",
+      "usage": "imshow(S, []);"
+    },
+    {
+      "fn": "im2double",
+      "cat": "basic",
+      "hot": true,
+      "meaning": "将 uint8 [0,255] 线性归一化为 double [0,1]",
+      "usage": "f = im2double(I);"
+    },
+    {
+      "fn": "im2uint8",
+      "cat": "basic",
+      "hot": false,
+      "meaning": "将 [0,1] 浮点图转回 8 位无符号整数 [0,255]",
+      "usage": "I_u8 = im2uint8(f);"
+    },
+    {
+      "fn": "rgb2gray",
+      "cat": "basic",
+      "hot": false,
+      "meaning": "按人眼亮度加权将 RGB 彩图转为单通道灰度图",
+      "usage": "gray = rgb2gray(I);"
+    },
+    {
+      "fn": ".* 与 .^",
+      "cat": "basic",
+      "hot": true,
+      "meaning": "逐元素相乘 / 逐元素乘方（区别于矩阵乘 *）",
+      "usage": "roi = f .* mask;  g = f .^ 0.4;"
+    },
+    {
+      "fn": "imabsdiff",
+      "cat": "basic",
+      "hot": false,
+      "meaning": "求两图绝对差 |A-B|，避免 uint8 负值截断为 0",
+      "usage": "d = imabsdiff(A, B);"
+    },
+    {
+      "fn": "mat2gray",
+      "cat": "basic",
+      "hot": false,
+      "meaning": "将含负值或任意范围矩阵线性标定到 [0,1]",
+      "usage": "imshow(mat2gray(lap));"
+    },
+    {
+      "fn": "poly2mask",
+      "cat": "basic",
+      "hot": false,
+      "meaning": "由多边形顶点坐标生成二值 ROI 掩膜",
+      "usage": "mask = poly2mask(xv, yv, H, W);"
+    },
+    {
+      "fn": "psnr / ssim",
+      "cat": "basic",
+      "hot": false,
+      "meaning": "计算峰值信噪比与结构相似度（以无噪原图为基准）",
+      "usage": "p = psnr(denoised, I_clean);"
+    },
+    {
+      "fn": "imhist",
+      "cat": "spatial",
+      "hot": false,
+      "meaning": "统计并绘制灰度直方图（或返回各灰阶频数）",
+      "usage": "[counts, x] = imhist(I);"
+    },
+    {
+      "fn": "histeq",
+      "cat": "spatial",
+      "hot": true,
+      "meaning": "全局直方图均衡化（显式写 256 防默认 64 级）",
+      "usage": "J = histeq(I, 256);"
+    },
+    {
+      "fn": "adapthisteq",
+      "cat": "spatial",
+      "hot": false,
+      "meaning": "限制对比度局部直方图均衡化（CLAHE）",
+      "usage": "J = adapthisteq(I, 'ClipLimit', 0.02);"
+    },
+    {
+      "fn": "imcomplement",
+      "cat": "spatial",
+      "hot": false,
+      "meaning": "图像反转（求补色 / 黑白对调 s = 1 - r）",
+      "usage": "neg = imcomplement(I);"
+    },
+    {
+      "fn": "imnoise",
+      "cat": "spatial",
+      "hot": false,
+      "meaning": "向图像添加高斯噪声或椒盐脉冲噪声",
+      "usage": "J = imnoise(I, 'salt & pepper', 0.05);"
+    },
+    {
+      "fn": "fspecial",
+      "cat": "spatial",
+      "hot": true,
+      "meaning": "生成标准滤波模板或退化 PSF（均值/运动模糊等）",
+      "usage": "h = fspecial('average', [5 5]);"
+    },
+    {
+      "fn": "imfilter",
+      "cat": "spatial",
+      "hot": true,
+      "meaning": "空域线性滤波/卷积（'replicate' 避免黑边）",
+      "usage": "g = imfilter(f, h, 'replicate');"
+    },
+    {
+      "fn": "imgaussfilt",
+      "cat": "spatial",
+      "hot": false,
+      "meaning": "二维高斯低通平滑滤波（参数为标准差 σ）",
+      "usage": "g = imgaussfilt(f, 1.5);"
+    },
+    {
+      "fn": "medfilt2",
+      "cat": "spatial",
+      "hot": true,
+      "meaning": "二维非线性中值滤波（保边去除椒盐噪声）",
+      "usage": "g = medfilt2(Isp, [5 5], 'symmetric');"
+    },
+    {
+      "fn": "imgradient",
+      "cat": "spatial",
+      "hot": false,
+      "meaning": "计算一阶边缘梯度幅值与方向（如 Sobel）",
+      "usage": "[Gmag, Gdir] = imgradient(f, 'sobel');"
+    },
+    {
+      "fn": "fft2",
+      "cat": "freq",
+      "hot": true,
+      "meaning": "二维快速傅里叶变换（支持传 P,Q 自动补零）",
+      "usage": "Fp = fft2(f, 2*M, 2*N);"
+    },
+    {
+      "fn": "fftshift",
+      "cat": "freq",
+      "hot": true,
+      "meaning": "将零频分量从四角平移到频谱图几何中心",
+      "usage": "Fc = fftshift(fft2(f));"
+    },
+    {
+      "fn": "ifftshift",
+      "cat": "freq",
+      "hot": false,
+      "meaning": "fftshift 的逆操作，反变换前把零频移回四角",
+      "usage": "g = real(ifft2(ifftshift(Gp)));"
+    },
+    {
+      "fn": "ifft2",
+      "cat": "freq",
+      "hot": true,
+      "meaning": "二维傅里叶逆变换（通常需取 real 消除数值虚部）",
+      "usage": "g = real(ifft2(G));"
+    },
+    {
+      "fn": "abs / angle",
+      "cat": "freq",
+      "hot": false,
+      "meaning": "分别提取复频谱的幅度谱 |F| 与相角谱 φ",
+      "usage": "S = log(1 + abs(Fc));  phi = angle(Fc);"
+    },
+    {
+      "fn": "meshgrid / hypot",
+      "cat": "freq",
+      "hot": false,
+      "meaning": "生成频域坐标网格并计算到中心的欧氏距离 D(u,v)",
+      "usage": "D = hypot(U - cx, V - cy);"
+    },
+    {
+      "fn": "psf2otf",
+      "cat": "freq",
+      "hot": false,
+      "meaning": "将空域点扩散函数 PSF 转为同尺寸频域 OTF",
+      "usage": "H = psf2otf(psf, [M, N]);"
+    },
+    {
+      "fn": "deconvwnr",
+      "cat": "freq",
+      "hot": true,
+      "meaning": "维纳（最小均方误差）反卷积复原模糊含噪图像",
+      "usage": "f_hat = deconvwnr(g, psf, nsr);"
+    },
+    {
+      "fn": "rgb2hsv / hsv2rgb",
+      "cat": "color",
+      "hot": true,
+      "meaning": "RGB 与 HSV（色调/饱和度/明度）互转，便于保色增强",
+      "usage": "hsv = rgb2hsv(I);  hsv(:,:,3) = histeq(hsv(:,:,3));"
+    },
+    {
+      "fn": "rgb2lab / lab2rgb",
+      "cat": "color",
+      "hot": false,
+      "meaning": "转至感知均匀 CIE L*a*b*（L*∈[0,100]，a*b* 为色度）",
+      "usage": "lab = rgb2lab(I);"
+    },
+    {
+      "fn": "rgb2ycbcr",
+      "cat": "color",
+      "hot": false,
+      "meaning": "分离亮度 Y 与色差 Cb/Cr（逆变换 ycbcr2rgb）",
+      "usage": "ycc = rgb2ycbcr(I);"
+    },
+    {
+      "fn": "imbilatfilt",
+      "cat": "color",
+      "hot": false,
+      "meaning": "双边保边滤波（兼顾空间距离与像素灰度相似性）",
+      "usage": "J = imbilatfilt(f, 0.02, 'SpatialSigma', 3);"
+    },
+    {
+      "fn": "strel",
+      "cat": "morph",
+      "hot": true,
+      "meaning": "构造形态学结构元素（方形/圆盘/菱形/线段）",
+      "usage": "se = strel('disk', 15);"
+    },
+    {
+      "fn": "imerode / imdilate",
+      "cat": "morph",
+      "hot": true,
+      "meaning": "形态学腐蚀（收缩去小点）与膨胀（扩张补断缝）",
+      "usage": "B_in = A & ~imerode(A, se);"
+    },
+    {
+      "fn": "imopen / imclose",
+      "cat": "morph",
+      "hot": false,
+      "meaning": "开运算（先腐后膨，去白噪）与闭运算（先膨后腐，补黑洞）",
+      "usage": "J = imclose(imopen(bw, se), se);"
+    },
+    {
+      "fn": "imtophat / imbothat",
+      "cat": "morph",
+      "hot": false,
+      "meaning": "白顶帽（提不均暗底亮目标）与黑底帽（提亮底暗目标）",
+      "usage": "th = imtophat(I, strel('disk', 40));"
+    },
+    {
+      "fn": "imreconstruct",
+      "cat": "morph",
+      "hot": false,
+      "meaning": "形态学测地重建（标记 marker 须逐点 ≤ 掩膜 mask）",
+      "usage": "bw_r = imreconstruct(imerode(bw, se), bw);"
+    },
+    {
+      "fn": "imfill",
+      "cat": "morph",
+      "hot": false,
+      "meaning": "自动填充二值目标内部封闭孔洞",
+      "usage": "bw_f = imfill(bw, 'holes');"
+    },
+    {
+      "fn": "bwareaopen",
+      "cat": "morph",
+      "hot": false,
+      "meaning": "删除二值图中像素面积小于指定阈值的孤立碎斑",
+      "usage": "bw_c = bwareaopen(bw, 150);"
+    },
+    {
+      "fn": "bwconncomp / regionprops",
+      "cat": "morph",
+      "hot": false,
+      "meaning": "标记连通分量并统计面积、质心、外接框等几何属性",
+      "usage": "cc = bwconncomp(bw, 8); st = regionprops(cc, 'Area');"
+    },
+    {
+      "fn": "edge",
+      "cat": "seg",
+      "hot": true,
+      "meaning": "边缘检测（Sobel/Prewitt/Roberts/LoG/Canny）",
+      "usage": "bw = edge(I, 'log', [], 1.4);"
+    },
+    {
+      "fn": "otsuthresh / graythresh",
+      "cat": "seg",
+      "hot": false,
+      "meaning": "按 Otsu 大津法自动计算归一化最佳全局阈值",
+      "usage": "T = graythresh(I);  bw = imbinarize(I, T);"
+    },
+    {
+      "fn": "adaptthresh",
+      "cat": "seg",
+      "hot": false,
+      "meaning": "计算非均匀光照下的局部自适应阈值矩阵",
+      "usage": "T = adaptthresh(I, 0.55, 'NeighborhoodSize', [35 35]);"
+    },
+    {
+      "fn": "imbinarize",
+      "cat": "seg",
+      "hot": true,
+      "meaning": "将灰度图按默认 Otsu 或指定阈值二值化为 logical",
+      "usage": "bw = imbinarize(I, T_local);"
+    },
+    {
+      "fn": "bwdist",
+      "cat": "seg",
+      "hot": false,
+      "meaning": "计算到最近非零像素的距离变换（粘连分割须对 ~bw 取负）",
+      "usage": "D = -bwdist(~bw);"
+    },
+    {
+      "fn": "imhmin / imimposemin",
+      "cat": "seg",
+      "hot": false,
+      "meaning": "抑制浅伪极小值 / 强制设定标记极小以消除分水岭过分割",
+      "usage": "D2 = imhmin(D, 2);"
+    },
+    {
+      "fn": "watershed",
+      "cat": "seg",
+      "hot": true,
+      "meaning": "分水岭变换切分粘连目标（标签 0 为分水岭脊线）",
+      "usage": "L = watershed(D2);"
+    },
+    {
+      "fn": "imsegkmeans",
+      "cat": "seg",
+      "hot": false,
+      "meaning": "基于 K-means 聚类分割图像（输入须为 single/uint8）",
+      "usage": "L = imsegkmeans(single(lab(:,:,2:3)), 4);"
+    },
+    {
+      "fn": "normxcorr2",
+      "cat": "seg",
+      "hot": false,
+      "meaning": "归一化二维互相关模板匹配（对亮度偏移不变）",
+      "usage": "C = normxcorr2(template, img);"
+    }
+  ],
   "matlabScripts": [
     {
       "id": "ex01",
@@ -5669,6 +6014,8 @@
       ],
       "principle": "im2double 将 uint8 [0,255] 线性映射至 [0,1]；ROI 提取本质是原图与二值掩膜逐元素相乘 g = f .* M。",
       "pitfall": "区分矩阵乘(*)与逐元素乘(.*)；uint8 直接相减会把负值截断为 0，应使用 imabsdiff 或先转 double。",
+      "previewImg": "./assets/dip/lab/ex01.webp",
+      "previewCaption": "MATLAB 实跑对比：图像读写、类型转换与 ROI 掩膜提取",
       "totalLines": 43,
       "linkedQuestionIds": [
         "q-1-1",
@@ -5690,6 +6037,8 @@
       ],
       "principle": "反转 s = 1 - r 突出暗区亮细节；对数变换展宽暗部压缩高亮；伽马变换中 γ<1 提亮暗图、γ>1 压暗亮图。",
       "pitfall": "对数与幂律运算前须先用 im2double 归一化到 [0,1]，直接对 uint8 求幂会严重溢出截断。",
+      "previewImg": "./assets/dip/lab/ex02.webp",
+      "previewCaption": "MATLAB 实跑对比：灰度点运算：反转、对数变换与幂律(伽马)变换",
       "totalLines": 41,
       "linkedQuestionIds": [
         "q-2-1",
@@ -5714,6 +6063,8 @@
       ],
       "principle": "全局均衡化通过累积分布函数自动展宽灰阶；CLAHE 采用分块均衡、限幅裁剪与双线性插值避免背景噪声过放大。",
       "pitfall": "histeq 默认输出 64 级灰阶，若需保持 256 级应显式调用 histeq(I, 256)。",
+      "previewImg": "./assets/dip/lab/ex03.webp",
+      "previewCaption": "MATLAB 实跑对比：灰度直方图、全局直方图均衡化与 CLAHE 对比",
       "totalLines": 36,
       "linkedQuestionIds": [
         "q-1-14",
@@ -5744,6 +6095,8 @@
       ],
       "principle": "盒式与高斯滤波属线性低通（抑高斯噪声效果好）；中值滤波属非线性排序滤波（去椒盐脉冲噪声且保边）。",
       "pitfall": "全参考指标 PSNR/SSIM 必须以无噪原图为基准，不能与含噪输入图对比；边界推荐 'replicate' 或 'symmetric'。",
+      "previewImg": "./assets/dip/lab/ex04.webp",
+      "previewCaption": "MATLAB 实跑对比：均值 / 高斯 / 中值空间平滑对比与 PSNR/SSIM 评测",
       "totalLines": 49,
       "linkedQuestionIds": [
         "q-1-15",
@@ -5777,6 +6130,8 @@
       ],
       "principle": "拉普拉斯锐化 g = f + c∇²f（中心为负取 c=-1）；钝化掩蔽与高提升滤波 g = f + k(f - f_blur)。",
       "pitfall": "拉普拉斯响应包含正负值，必须先转 double 计算再叠加限幅，直接对 uint8 卷积会丢失负值信息。",
+      "previewImg": "./assets/dip/lab/ex05.webp",
+      "previewCaption": "MATLAB 实跑对比：4/8 邻域拉普拉斯锐化、钝化掩蔽与高提升滤波",
       "totalLines": 40,
       "linkedQuestionIds": [
         "q-4-2",
@@ -5801,6 +6156,8 @@
       ],
       "principle": "一阶 Sobel 梯度抗噪且突出主轮廓，二阶拉普拉斯凸显细细节；用平滑后的梯度掩膜屏蔽平坦区噪声实现互补。",
       "pitfall": "未平滑的梯度图过细且含噪，先经 5×5 均值平滑并归一化后再与拉普拉斯结果相乘效果更干净。",
+      "previewImg": "./assets/dip/lab/ex06.webp",
+      "previewCaption": "MATLAB 实跑对比：Sobel 一阶梯度幅值与拉普拉斯-梯度组合增强",
       "totalLines": 40,
       "linkedQuestionIds": [
         "q-4-1",
@@ -5826,6 +6183,8 @@
       ],
       "principle": "频谱相角决定图像空间边缘结构，幅值决定灰度分布；2M×2N 零填充可消除周期循环卷积的边界卷绕误差。",
       "pitfall": "频域中心坐标为 floor(P/2)+1（非 P/2）；反变换后须取 real(...) 并裁剪回原尺寸 1:M, 1:N。",
+      "previewImg": "./assets/dip/lab/ex07.webp",
+      "previewCaption": "MATLAB 实跑对比：二维 FFT 对数幅度谱、相角重构与 2M×2N 零填充",
       "totalLines": 47,
       "linkedQuestionIds": [
         "q-5-1",
@@ -5850,6 +6209,8 @@
       ],
       "principle": "ILPF 硬截断产生振铃；GLPF 光滑衰减完全无振铃；BLPF 通过阶数 n 折中过渡带陡度与振铃程度。",
       "pitfall": "在 2M×2N 零填充频域构造滤波器后，须同步缩放截止半径并按中心 floor(P/2)+1 计算距离矩阵 D。",
+      "previewImg": "./assets/dip/lab/ex08.webp",
+      "previewCaption": "MATLAB 实跑对比：理想(ILPF) / 高斯(GLPF) / 巴特沃斯(BLPF) 低通滤波对比",
       "totalLines": 58,
       "linkedQuestionIds": [
         "q-5-6",
@@ -5874,6 +6235,8 @@
       ],
       "principle": "纯高通 H_hp = 1 - H_lp 会滤除直流导致画面偏暗；高频强调 H_hfe = k1 + k2*H_hp 保留低频同时增强边缘。",
       "pitfall": "计算巴特沃斯高通 D0./D 前须令 D(D==0)=eps 防止原点除零产生 NaN。",
+      "previewImg": "./assets/dip/lab/ex09.webp",
+      "previewCaption": "MATLAB 实跑对比：频域高通(IHPF/GHPF/BHPF)与高频强调滤波(HFE)",
       "totalLines": 50,
       "linkedQuestionIds": [
         "q-4-6",
@@ -5897,6 +6260,8 @@
       ],
       "principle": "经 ln(f+1) 将 f = i·r 转为加性，再在频域用 γL<1 压低频光照不均、γH>1 增强高频反射细节，最后指数还原。",
       "pitfall": "采用 log(f+1) 与 exp(s)-1 可防止 f=0 处对数负无穷溢出。",
+      "previewImg": "./assets/dip/lab/ex10.webp",
+      "previewCaption": "MATLAB 实跑对比：同态滤波：乘性照射-反射解耦与动态范围压缩",
       "totalLines": 52,
       "linkedQuestionIds": [
         "q-2-11",
@@ -5920,6 +6285,8 @@
       ],
       "principle": "周期条纹在频域表现为对称脉冲尖峰，用共轭陷波滤波器精准衰减即可消除；乘性阴影则宜估计照度场后逐点相除。",
       "pitfall": "陷波对必须关于频率中心对称 (±dv, ±du)，并对距离加 eps 防除零。",
+      "previewImg": "./assets/dip/lab/ex11.webp",
+      "previewCaption": "MATLAB 实跑对比：加性周期噪声共轭巴特沃斯陷波与乘性光照归一化",
       "totalLines": 60,
       "linkedQuestionIds": [
         "q-6-16"
@@ -5941,6 +6308,8 @@
       ],
       "principle": "直接逆滤波在 H(u,v)≈0 处剧烈放大噪声；维纳滤波 W = H*/(|H|² + NSR) 以噪信功率比正则化实现稳健复原。",
       "pitfall": "psf2otf 可将空域 PSF 转为与图像同尺寸的频域传递函数 OTF；常数 NSR 过小仍会放大高频噪声。",
+      "previewImg": "./assets/dip/lab/ex12.webp",
+      "previewCaption": "MATLAB 实跑对比：运动模糊加噪退化：直接逆滤波 vs 维纳滤波复原",
       "totalLines": 43,
       "linkedQuestionIds": [
         "q-6-5",
@@ -5961,6 +6330,8 @@
       ],
       "principle": "一阶算子检测梯度极大值，LoG 检测二阶过零点，Canny 结合非极大值抑制与双阈值滞后连接获得最干净的单像素边缘。",
       "pitfall": "MATLAB 中 LoG 正确签名为 edge(I, 'log', [], sigma)；若漏写空阈值写成 edge(I,'log',1.4)，1.4 会被当作阈值导致全黑。",
+      "previewImg": "./assets/dip/lab/ex19.webp",
+      "previewCaption": "MATLAB 实跑对比：Sobel / Prewitt / Roberts / LoG / Canny 边缘检测对比",
       "totalLines": 38,
       "linkedQuestionIds": [
         "q-5-7",
@@ -5984,6 +6355,8 @@
       ],
       "principle": "迭代法反复令 T=(m1+m2)/2 收敛；Otsu 最大化类间方差；非均匀光照图像需用 adaptthresh 按局部邻域动态定阈。",
       "pitfall": "光照严重不均时全局 Otsu 会丢失大片暗区/亮区目标，须改用局部自适应阈值并正确设置 ForegroundPolarity。",
+      "previewImg": "./assets/dip/lab/ex20.webp",
+      "previewCaption": "MATLAB 实跑对比：基本全局迭代阈值、Otsu 最优阈值与局部自适应阈值",
       "totalLines": 53,
       "linkedQuestionIds": [
         "q-8-1",
@@ -6011,6 +6384,8 @@
       ],
       "principle": "对前景取反求负距离 D = -bwdist(~bw) 使目标中心成为汇水盆地，再经 imhmin 或 imimposemin 抑制过分割。",
       "pitfall": "忘记对前景取反写成 -bwdist(bw) 会反转盆地与山脊；imhmin 须在将背景置 Inf 之前调用。",
+      "previewImg": "./assets/dip/lab/ex21.webp",
+      "previewCaption": "MATLAB 实跑对比：负距离变换与标记控制分水岭分割粘连目标",
       "totalLines": 49,
       "linkedQuestionIds": [
         "q-8-19",
@@ -6032,6 +6407,8 @@
       ],
       "principle": "在感知均匀的 a*b* 色度平面聚类可减弱光照阴影干扰，最小化类内欧氏距离平方和实现彩色区域分割。",
       "pitfall": "imsegkmeans 仅接受 single/uint8 输入；类别编号无序，不可用中值滤波平滑标签，应按类二值掩膜清理碎斑。",
+      "previewImg": "./assets/dip/lab/ex22.webp",
+      "previewCaption": "MATLAB 实跑对比：CIE L*a*b* 色度平面 K-means 聚类分割与碎斑清理",
       "totalLines": 46,
       "linkedQuestionIds": [
         "q-8-4"
@@ -6053,6 +6430,8 @@
       ],
       "principle": "开运算 (A⊖B)⊕B 去除孤立白噪和毛刺；闭运算 (A⊕B)⊖B 弥合窄缝与断笔；开-闭级联兼顾去噪与补缺。",
       "pitfall": "二值 TIF 读入可能已是 logical 类型，调用 imbinarize 前应先判断 ~islogical(img)。",
+      "previewImg": "./assets/dip/lab/ex15.webp",
+      "previewCaption": "MATLAB 实跑对比：二值腐蚀、膨胀、开运算与闭运算（指纹去噪与断字连接）",
       "totalLines": 45,
       "linkedQuestionIds": [
         "q-9-2",
@@ -6081,6 +6460,8 @@
       ],
       "principle": "内边界 β(A) = A - (A⊖B)，形态学梯度 = (A⊕B) - (A⊖B)；imfill 填充封闭孔洞后可准确统计连通域面积与质心。",
       "pitfall": "对 logical 图像做集合差宜用 A & ~imerode(A, se) 以保持布尔类型。",
+      "previewImg": "./assets/dip/lab/ex16.webp",
+      "previewCaption": "MATLAB 实跑对比：形态学内边界提取、孔洞填充与连通分量几何统计",
       "totalLines": 55,
       "linkedQuestionIds": [
         "q-9-1",
@@ -6102,6 +6483,8 @@
       ],
       "principle": "开重建先用结构元腐蚀筛选目标种子，再以原图为掩膜执行测地膨胀，可无畸变还原被选中目标的完整形状。",
       "pitfall": "调用 imreconstruct(marker, mask) 必须保证逐像素满足 marker <= mask。",
+      "previewImg": "./assets/dip/lab/ex17.webp",
+      "previewCaption": "MATLAB 实跑对比：开重建提取长竖干字符 & 灰度重建顶帽去高光",
       "totalLines": 45,
       "linkedQuestionIds": [
         "q-9-17"
@@ -6123,6 +6506,8 @@
       ],
       "principle": "白顶帽 f-(f∘b) 压平暗背景提取亮目标，黑底帽 (f•b)-f 压平亮背景提取暗目标，结构元半径须大于最大目标半径。",
       "pitfall": "含椒盐噪声的暗孔隙图像须先中值去噪再做黑底帽，以免将暗噪点当作孔隙放大。",
+      "previewImg": "./assets/dip/lab/ex18.webp",
+      "previewCaption": "MATLAB 实跑对比：灰度白顶帽提取亮目标与黑底帽提取暗孔隙",
       "totalLines": 46,
       "linkedQuestionIds": [
         "q-9-19"
@@ -6144,6 +6529,8 @@
       ],
       "principle": "将彩色解耦为亮度与色度通道，仅对 V/L*/Y 执行直方图均衡化可在提升对比度的同时保持色调不偏色。",
       "pitfall": "rgb2lab 的 L* 通道范围为 [0,100]，调用 histeq 前须先除以 100 归一化到 [0,1]。",
+      "previewImg": "./assets/dip/lab/ex13.webp",
+      "previewCaption": "MATLAB 实跑对比：RGB / HSV / Lab / YCbCr 转换与仅增强亮度通道对比",
       "totalLines": 42,
       "linkedQuestionIds": [
         "q-10-1",
@@ -6170,6 +6557,8 @@
       ],
       "principle": "双边滤波综合空域距离与灰度相似度实现保边降噪；YCbCr 空间可按人眼色度低敏感度分通道调节平滑强度。",
       "pitfall": "当 RGB 三通道均含高斯噪声时，Cb/Cr 通道同样含噪，仅滤波亮度 Y 会残留彩色噪斑。",
+      "previewImg": "./assets/dip/lab/ex14.webp",
+      "previewCaption": "MATLAB 实跑对比：RGB 逐通道高斯/中值/双边滤波与 YCbCr 分通道降噪",
       "totalLines": 39,
       "linkedQuestionIds": [
         "q-10-10"
@@ -6191,6 +6580,8 @@
       ],
       "principle": "利用 HSV 色调锁定蓝牌并结合竖向 Sobel 边缘与闭运算定位车牌，经垂直投影切字后用归一化互相关匹配字符。",
       "pitfall": "normxcorr2 对窄字符（如 '1'）滑移易在宽字符竖边处误报高分，需限定中心对齐窗口并结合宽高比校验。",
+      "previewImg": "./assets/dip/lab/ex23.webp",
+      "previewCaption": "MATLAB 实跑对比：HSV 彩色定位、垂直投影切字与 normxcorr2 模板匹配",
       "totalLines": 73,
       "linkedQuestionIds": [
         "q-10-24"
@@ -6211,6 +6602,8 @@
       ],
       "principle": "CNN 通过卷积、批归一化、ReLU 与池化自动提取层次特征；样本对齐良好时也可用类均值最小欧氏距离分类器实现基线分类。",
       "pitfall": "训练数据集为黑底白字 28×28，测试白底黑字样本前须先 imcomplement 反转颜色。",
+      "previewImg": "./assets/dip/lab/ex24.webp",
+      "previewCaption": "MATLAB 实跑对比：手写数字识别：2-Block BN-CNN 与最小距离原型分类器",
       "totalLines": 73,
       "linkedQuestionIds": [],
       "code": "% =========================================================================\n% 案例：ex24 手写数字识别最小可复现示例（2-Block BN-CNN / 最小距离原型分类器自动降级）\n% 教材：冈萨雷斯《数字图像处理(第4版)》§12.6 例12.17 图12.48-12.55(p.707-710/PDF 722-725)\n%       §12.3.1 最小距离分类器(p.658-660/PDF 673-675)\n% 原理：CNN 通过卷积+BN+ReLU+池化自动学习层次特征；无深度学习工具箱时按类均值原型最小欧氏距离分类\n% 避坑：DigitDataset 为黑底白字 28x28，测画图板白底黑字须 imcomplement；imageDatastore 须过滤 .png 避开 CSV\n% =========================================================================\nclear; clc; close all; rng(42);\n\n% 1. 自动定位手写数字数据集并加载每类 100 训练 + 30 测试样本（28x28x1, [0,1] single）\ndsPaths = {'D:\\experiment\\matlab_num_recog\\DigitDataset', ...\n           fullfile(matlabroot, 'toolbox', 'nnet', 'nndemos', 'nndatasets', 'DigitDataset')};\ndsDir = '';\nfor k = 1:numel(dsPaths), if isfolder(dsPaths{k}), dsDir = dsPaths{k}; break; end; end\n\nif ~isempty(dsDir)\n    imds = imageDatastore(dsDir, 'IncludeSubfolders', true, 'LabelSource', 'foldernames', 'FileExtensions', '.png');\n    [imdsSub, ~] = splitEachLabel(imds, 130, 'randomize');\n    [imdsTr, imdsTe] = splitEachLabel(imdsSub, 100, 'randomize');\n    XTr = zeros(28, 28, 1, numel(imdsTr.Files), 'single');\n    XTe = zeros(28, 28, 1, numel(imdsTe.Files), 'single');\n    for i = 1:numel(imdsTr.Files), XTr(:,:,1,i) = im2single(readimage(imdsTr, i)); end\n    for i = 1:numel(imdsTe.Files), XTe(:,:,1,i) = im2single(readimage(imdsTe, i)); end\n    YTr = imdsTr.Labels;  YTe = imdsTe.Labels;\nelseif ~isempty(which('digitTrain4DArrayData'))\n    [XTrAll, YTrAll] = digitTrain4DArrayData; [XTeAll, YTeAll] = digitTest4DArrayData;\n    idxTr = randperm(numel(YTrAll), min(1000, numel(YTrAll))); idxTe = randperm(numel(YTeAll), min(300, numel(YTeAll)));\n    XTr = single(XTrAll(:,:,:,idxTr)); YTr = YTrAll(idxTr); XTe = single(XTeAll(:,:,:,idxTe)); YTe = YTeAll(idxTe);\nelse\n    error('未找到 DigitDataset 或 digitTrain4DArrayData，请检查数据路径。');\nend\n\n% 2. 检测 Deep Learning Toolbox：有则快训 2-Block BN-CNN，无则降级为最小距离原型分类器\nhasDL = license('test', 'Neural_Network_Toolbox') && (~isempty(which('trainNetwork')) || ~isempty(which('trainnet')));\nclasses = categories(YTr);\nif hasDL\n    layers = [\n        imageInputLayer([28 28 1])\n        convolution2dLayer(3, 8,  'Padding', 'same'); batchNormalizationLayer; reluLayer; maxPooling2dLayer(2, 'Stride', 2)\n        convolution2dLayer(3, 16, 'Padding', 'same'); batchNormalizationLayer; reluLayer; maxPooling2dLayer(2, 'Stride', 2)\n        fullyConnectedLayer(numel(classes)); softmaxLayer];\n    opts = trainingOptions('adam', 'InitialLearnRate', 0.01, 'MaxEpochs', 5, 'MiniBatchSize', 32, ...\n        'LearnRateSchedule', 'piecewise', 'LearnRateDropFactor', 0.5, 'LearnRateDropPeriod', 3, ...\n        'Shuffle', 'every-epoch', 'Plots', 'none', 'Verbose', false);\n    if ~isempty(which('trainNetwork'))\n        net   = trainNetwork(XTr, YTr, [layers; classificationLayer], opts);\n        YPred = classify(net, XTe);\n    else\n        net   = trainnet(XTr, YTr, layers, 'crossentropy', opts);\n        YPred = scores2label(minibatchpredict(net, XTe), classes);\n    end\n    modeName = '2-Block BN-CNN (5 Epochs)';\nelse\n    Ftr = reshape(XTr, [], numel(YTr));  Fte = reshape(XTe, [], numel(YTe));\n    M   = zeros(size(Ftr, 1), numel(classes), 'single');\n    for c = 1:numel(classes), M(:, c) = mean(Ftr(:, YTr == classes{c}), 2); end\n    D2  = sum(Fte.^2, 1)' + sum(M.^2, 1) - 2 * (Fte' * M);   % 欧氏距离平方矩阵\n    [~, minIdx] = min(D2, [], 2);\n    YPred = categorical(classes(minIdx), classes);\n    modeName = '最小距离原型分类器 (无DL工具箱降级)';\nend\n\nacc = mean(YPred == YTe) * 100;\nfprintf('[%s] 训练:%d / 测试:%d | 测试集准确率 = %.2f%%\\n', modeName, numel(YTr), numel(YTe), acc);\n\n% 3. 随机展示 12 张测试样本的真实标签与预测结果\nfigure('Name', sprintf('Ch12 手写数字分类 - %s (Acc=%.1f%%)', modeName, acc), 'NumberTitle', 'off');\npick = randperm(numel(YTe), min(12, numel(YTe)));\nfor i = 1:numel(pick)\n    idx = pick(i); ok = (YPred(idx) == YTe(idx));\n    subplot(3, 4, i); imshow(XTe(:,:,1,idx));\n    title(sprintf('真:%s 预:%s', char(YTe(idx)), char(YPred(idx))), 'Color', [~ok, 0.55*ok, 0]);\nend"

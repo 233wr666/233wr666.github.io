@@ -228,7 +228,7 @@ def render_md_math(text: str) -> str:
             cap_html = f"<figcaption>{fmt_inline(cap)}</figcaption>" if cap else ""
             out.append(
                 f'<figure class="tb-figure">'
-                f'<div class="tb-img-frame"><img src="{esc(src)}" alt="{esc(cap or "题目附图")}" loading="lazy" decoding="async" /></div>'
+                f'<div class="tb-img-frame" role="button" tabindex="0" onclick="openDipLightbox(this.querySelector(\'img\').src, this.querySelector(\'img\').alt)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){{event.preventDefault();this.click();}}" title="点击放大查看"><img src="{esc(src)}" alt="{esc(cap or "题目附图")}" loading="lazy" decoding="async" /></div>'
                 f"{cap_html}</figure>"
             )
             i += 1
@@ -373,15 +373,330 @@ DIP_EXTRA_CSS = r"""
     background: #ffffff;
     border: 1px solid var(--border);
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    cursor: zoom-in;
+    transition: transform 200ms var(--spring-snappy), box-shadow 200ms var(--ease-emphasized);
+  }
+  .tb-img-frame:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
   }
   [data-theme="dark"] .tb-img-frame {
     border-color: rgba(255, 255, 255, 0.14);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
   }
   [data-theme="dark"] .tb-figure:not(.custom-fig) img,
-  [data-theme="dark"] .tb-img-frame img {
+  [data-theme="dark"] .tb-img-frame img,
+  [data-theme="dark"] .mc-fig-wrap img,
+  [data-theme="dark"] .dip-lb-stage img {
     filter: none !important;
     mix-blend-mode: normal !important;
+  }
+
+  /* MATLAB Library Comparison Preview Figure */
+  .mc-fig-wrap {
+    margin: 4px 0 14px 0;
+  }
+  .mc-fig-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: #ffffff;
+    cursor: zoom-in;
+    overflow: hidden;
+    text-align: center;
+    transition: border-color 180ms var(--ease-emphasized), box-shadow 220ms var(--ease-emphasized), transform 220ms var(--spring-snappy);
+  }
+  [data-theme="dark"] .mc-fig-btn {
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.34);
+  }
+  .mc-fig-btn:hover {
+    border-color: var(--code-bd);
+    box-shadow: 0 8px 24px rgba(14, 165, 233, 0.12);
+    transform: translateY(-1px);
+  }
+  .mc-fig-btn img {
+    display: block;
+    max-width: 100%;
+    max-height: 440px;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 4px;
+  }
+  .mc-fig-zoom-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: rgba(15, 23, 42, 0.72);
+    color: #f8fafc;
+    font-size: 11.5px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(3px);
+    transition: opacity 180ms var(--ease-emphasized), transform 180ms var(--spring-snappy);
+    pointer-events: none;
+  }
+  .mc-fig-btn:hover .mc-fig-zoom-hint,
+  .mc-fig-btn:focus-visible .mc-fig-zoom-hint {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .mc-fig-cap {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--fg-muted);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* Click-to-Zoom Image Lightbox Modal */
+  .dip-lb-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(9, 11, 16, 0.76);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms var(--ease-emphasized);
+  }
+  .dip-lb-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .dip-lb-card {
+    position: relative;
+    max-width: min(94vw, 1360px);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transform: scale(0.96);
+    transition: transform 240ms var(--spring-snappy);
+  }
+  .dip-lb-backdrop.open .dip-lb-card {
+    transform: scale(1);
+  }
+  .dip-lb-stage {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    overflow: auto;
+  }
+  .dip-lb-stage img {
+    display: block;
+    max-width: min(88vw, 1280px);
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+  }
+  .dip-lb-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #f1f5f9;
+    font-size: 13px;
+    padding: 0 4px;
+  }
+  .dip-lb-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 99px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(15, 23, 42, 0.72);
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 150ms ease, transform 180ms var(--spring-snappy);
+  }
+  .dip-lb-close:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: scale(1.06);
+  }
+
+  /* MATLAB Syntax & Function Quick-Reference Card (in #view-lab) */
+  .mt-ref-card {
+    margin-bottom: var(--sp-5);
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    scroll-margin-top: 132px;
+  }
+  .mt-ref-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .mt-ref-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .mt-ref-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    color: var(--fg);
+  }
+  .mt-ref-sub {
+    font-size: 12.2px;
+    color: var(--fg-muted);
+  }
+  .mt-ref-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .mt-ref-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mt-ref-pill {
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--surface-recessed);
+    color: var(--fg-secondary);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 550;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+  .mt-ref-pill:hover { color: var(--fg); border-color: var(--border-strong); }
+  .mt-ref-pill.active {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    border-color: var(--code-bd);
+    font-weight: 650;
+  }
+  .mt-ref-search {
+    height: 30px;
+    width: 190px;
+    max-width: 100%;
+    padding: 0 11px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--surface-recessed);
+    color: var(--fg);
+    font-family: inherit;
+    font-size: 12.2px;
+    outline: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .mt-ref-search:focus {
+    border-color: var(--code-dot);
+    box-shadow: 0 0 0 3px var(--code-bg);
+  }
+  .mt-ref-table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border);
+  }
+  .mt-ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.8px;
+    line-height: 1.55;
+  }
+  .mt-ref-table th {
+    text-align: left;
+    padding: 8px 11px;
+    font-size: 11.5px;
+    font-weight: 650;
+    color: var(--fg-muted);
+    background: var(--surface-recessed);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .mt-ref-table td {
+    padding: 8px 11px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .mt-ref-table tr:last-child td { border-bottom: none; }
+  .mt-ref-table tr[hidden] { display: none !important; }
+  .mt-ref-fn {
+    font-family: var(--font-mono);
+    font-size: 12.2px;
+    font-weight: 650;
+    color: var(--mt-fn);
+    white-space: nowrap;
+  }
+  .mt-ref-mean {
+    color: var(--fg-secondary);
+    min-width: 180px;
+  }
+  .mt-ref-use-cell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mt-ref-code {
+    font-family: var(--font-mono);
+    font-size: 11.8px;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: var(--mt-bg);
+    border: 1px solid var(--mt-border);
+    color: var(--mt-fg);
+    white-space: nowrap;
+  }
+  .mt-ref-cp {
+    flex-shrink: 0;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--fg-muted);
+    font-size: 11px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+  }
+  .mt-ref-cp:hover { color: var(--fg); border-color: var(--border-strong); background: var(--surface-hover); }
+  .mt-ref-cp.copied { color: var(--ans-fg); border-color: var(--ans-bd); background: var(--ans-bg); }
+  .mt-ref-empty {
+    padding: 18px;
+    text-align: center;
+    font-size: 12.8px;
+    color: var(--fg-muted);
   }
   .tb-img-frame img {
     display: block;
@@ -762,6 +1077,7 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
     chapters = cfg["chapters"]
     questions = cfg["questions"]
     cheatsheet = cfg["cheatsheet"]
+    matlab_syntax_ref = cfg.get("matlabSyntaxRef", [])
     matlab_scripts = cfg["matlabScripts"]
     total_q = len(questions)
 
@@ -895,6 +1211,7 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
             qid = q["id"]
             qtype = q["type"]
             is_obj = qtype in OBJ_TYPES
+            qtype_bucket = "计算" if qtype == "图解" else qtype
             mt = q.get("matlab")
             sids = [sid for sid in (mt.get("scriptIds", []) if mt else []) if sid in script_by_id]
             has_code = bool(mt and sids)
@@ -969,7 +1286,7 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
           </div>"""
 
             card_chunks.append(
-                f"""        <article class="q-card" id="{qid}" data-id="{qid}" data-ch="{ch_n}" data-hw="{ch_n}" data-textbook="{1 if is_obj else 0}" data-optional="{0 if is_obj else 1}" data-search="{esc(s_blob)}">
+                f"""        <article class="q-card" id="{qid}" data-id="{qid}" data-ch="{ch_n}" data-hw="{ch_n}" data-qtype="{esc(qtype_bucket)}" data-textbook="{1 if is_obj else 0}" data-optional="{0 if is_obj else 1}" data-search="{esc(s_blob)}">
           <div class="q-meta-bar">
             <div class="q-meta-left">
               <span class="q-index">Ch {ch_n:02d} · 题 {idx_i}</span>
@@ -1106,9 +1423,13 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
     </div>"""
         )
 
-    # 8. Build Tab 3: MATLAB 示例库 (#view-lab)
+    # 8. Build Tab 3: MATLAB 示例库 (#view-lab) — Syntax Reference Card + 24 Visual Comparison Cards
     dock_pills_html = []
     dock_ch_first = {}
+    if matlab_syntax_ref:
+        dock_pills_html.append(
+            '<button type="button" class="lab-jump-pill active" data-lab="matlab-syntax-ref" onclick="jumpToLab(\'matlab-syntax-ref\')">函数对照卡</button>'
+        )
     for c in chapters:
         ch_scripts = [s for s in matlab_scripts if s["ch"] == c["ch"]]
         if not ch_scripts:
@@ -1120,6 +1441,60 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
         dock_pills_html.append(
             f'<button type="button" class="lab-jump-pill{active_cls}" data-lab="{first_id}" data-ch="{c["ch"]}" onclick="jumpToLab(\'{first_id}\')">Ch {c["ch"]:02d} {esc(short_dock)}</button>'
         )
+
+    # Build MATLAB Syntax Reference Card HTML
+    syntax_ref_html = ""
+    if matlab_syntax_ref:
+        ref_cats = [
+            ("hot", f"高频速查 ({sum(1 for r in matlab_syntax_ref if r.get('hot'))})"),
+            ("all", f"全部 ({len(matlab_syntax_ref)})"),
+            ("basic", "基础读写"),
+            ("spatial", "灰度与空域"),
+            ("freq", "频域与复原"),
+            ("color", "彩色空间"),
+            ("morph", "形态学"),
+            ("seg", "分割与识别"),
+        ]
+        ref_pills = "".join(
+            f'<button type="button" class="mt-ref-pill{" active" if cid == "hot" else ""}" data-cat="{cid}" onclick="filterMatlabRef(\'{cid}\')">{esc(lbl)}</button>'
+            for cid, lbl in ref_cats
+        )
+        ref_rows = []
+        for r in matlab_syntax_ref:
+            is_hot = 1 if r.get("hot") else 0
+            hidden_attr = "" if is_hot else " hidden"
+            blob = f"{r['fn']} {r['meaning']} {r['usage']}".lower()
+            ref_rows.append(
+                f'<tr data-cat="{esc(r["cat"])}" data-hot="{is_hot}" data-search="{esc(blob)}"{hidden_attr}>'
+                f'<td class="mt-ref-fn">{esc(r["fn"])}</td>'
+                f'<td class="mt-ref-mean">{esc(r["meaning"])}</td>'
+                f'<td><div class="mt-ref-use-cell"><code class="mt-ref-code">{highlight_matlab_line(r["usage"])}</code>'
+                f'<button type="button" class="mt-ref-cp" onclick="copyRefUsage(this)" data-code="{esc(r["usage"])}">复制</button></div></td>'
+                f'</tr>'
+            )
+        syntax_ref_html = f"""      <div class="mt-ref-card" id="matlab-syntax-ref" data-dock-target="matlab-syntax-ref">
+        <div class="mt-ref-head">
+          <div class="mt-ref-title-wrap">
+            <h3 class="mt-ref-title">MATLAB 核心函数与语法对照卡</h3>
+            <span class="mt-ref-sub">共 {len(matlab_syntax_ref)} 项常用图像处理语法 · 含义 + 一行用法</span>
+          </div>
+          <input type="text" id="mtRefSearch" class="mt-ref-search" placeholder="筛选函数名，如 fftshift" oninput="applyMatlabRefFilter()" />
+        </div>
+        <div class="mt-ref-bar">
+          <div class="mt-ref-pills" id="mtRefPills">{ref_pills}</div>
+        </div>
+        <div class="mt-ref-table-wrap">
+          <table class="mt-ref-table">
+            <thead>
+              <tr><th>函数 / 语法</th><th>含义与作用</th><th>一行常用写法</th></tr>
+            </thead>
+            <tbody id="mtRefBody">
+              {''.join(ref_rows)}
+            </tbody>
+          </table>
+          <div class="mt-ref-empty" id="mtRefEmpty" hidden>未找到匹配的函数或语法</div>
+        </div>
+      </div>"""
 
     # Build reverse question lookup cleanly
     q_idx_in_ch = {}
@@ -1146,6 +1521,18 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
             f'<div class="mc-linked-row"><span class="mc-linked-lbl">对应考题：</span>{"".join(linked_chips)}</div>'
             if linked_chips else ""
         )
+        preview_block = ""
+        if s.get("previewImg"):
+            cap_txt = s.get("previewCaption") or f"运行效果对比：{s['title']}"
+            preview_block = (
+                f'<div class="mc-fig-wrap">'
+                f'<button type="button" class="mc-fig-btn" onclick="openDipLightbox(\'{esc(s["previewImg"])}\', \'{esc(s["title"])}\')" title="点击放大查看对比图">'
+                f'<img src="{esc(s["previewImg"])}" alt="{esc(s["title"])} 效果对比" loading="lazy" decoding="async" />'
+                f'<span class="mc-fig-zoom-hint">点击查看大图</span>'
+                f'</button>'
+                f'<div class="mc-fig-cap">{esc(cap_txt)}</div>'
+                f'</div>'
+            )
         matlab_cards_html.append(
             f"""      <article class="lab-card matlab-card" id="matlab-{sid}" data-ch="{s['ch']}" data-dock-target="{dock_target}">
         <div class="mc-head">
@@ -1160,6 +1547,8 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
         </div>
 
         <div class="api-chip-row">{apis_html}</div>
+
+        {preview_block}
 
         <div class="mc-meta-boxes">
           <div class="mc-meta-box">
@@ -1213,6 +1602,20 @@ def build_stem_code_subject(cfg: dict, out_path: Path, qm_path: Path) -> None:
         "const chNum = Math.min(10, Math.max(1, parseInt(raw.ch || raw.chapter || 1, 10) || 1));",
         "const chNum = Math.min(CH_META.length, Math.max(1, parseInt(raw.ch || raw.chapter || 1, 10) || 1));",
         "normalizeCustomQuestion clamp",
+    )
+
+    # Add 5-type exam filters (选择 / 填空 / 判断 / 简答 / 计算) cleanly into applyFilters & custom cards
+    app_js = must_replace(
+        app_js,
+        "      if (ok && state.filter === 'textbook') ok = card.dataset.textbook === '1';\n      if (ok && state.filter === 'custom') ok = card.dataset.custom === '1';",
+        "      if (ok && state.filter === 'textbook') ok = card.dataset.textbook === '1';\n      if (ok && state.filter === 'type_choice') ok = card.dataset.qtype === '选择';\n      if (ok && state.filter === 'type_blank') ok = card.dataset.qtype === '填空';\n      if (ok && state.filter === 'type_tf') ok = card.dataset.qtype === '判断';\n      if (ok && state.filter === 'type_short') ok = card.dataset.qtype === '简答';\n      if (ok && state.filter === 'type_calc') ok = card.dataset.qtype === '计算';\n      if (ok && state.filter === 'custom') ok = card.dataset.custom === '1';",
+        "applyFilters 5 exam types",
+    )
+    app_js = must_replace(
+        app_js,
+        "  art.dataset.optional = q.optional ? '1' : '0';",
+        "  art.dataset.optional = q.optional ? '1' : '0';\n  const qtRaw = String(q.type || '');\n  art.dataset.qtype = qtRaw.includes('选择') ? '选择' : qtRaw.includes('填空') ? '填空' : qtRaw.includes('判断') ? '判断' : qtRaw.includes('简答') ? '简答' : (qtRaw.includes('计算') || qtRaw.includes('应用') || qtRaw.includes('图解')) ? '计算' : '简答';",
+        "custom card data-qtype",
     )
 
     # Active disclosure panels handle optional 'code' cleanly (only cards that have a code panel!)
@@ -1390,6 +1793,82 @@ function copyMatlabCard(cardId, btn) {
   const pre = card && card.querySelector('.matlab-pre');
   if (pre) copyMatlabText(pre.textContent.trim(), btn, '已复制完整 MATLAB 脚本');
 }
+
+function openDipLightbox(src, title) {
+  const lb = document.getElementById('dipImgLightbox');
+  const img = document.getElementById('dipLbImg');
+  const cap = document.getElementById('dipLbCap');
+  if (!lb || !img || !src) return;
+  img.src = src;
+  img.alt = title || '效果对比大图';
+  if (cap) cap.textContent = title || '';
+  lb.classList.add('open');
+  lb.setAttribute('aria-hidden', 'false');
+}
+
+function closeDipLightbox() {
+  const lb = document.getElementById('dipImgLightbox');
+  if (!lb) return;
+  lb.classList.remove('open');
+  lb.setAttribute('aria-hidden', 'true');
+}
+
+let mtRefCat = 'hot';
+function filterMatlabRef(cat) {
+  mtRefCat = cat || 'hot';
+  document.querySelectorAll('#mtRefPills .mt-ref-pill').forEach((b) => {
+    b.classList.toggle('active', b.dataset.cat === mtRefCat);
+  });
+  applyMatlabRefFilter();
+}
+
+function applyMatlabRefFilter() {
+  const inp = document.getElementById('mtRefSearch');
+  const q = inp ? inp.value.trim().toLowerCase() : '';
+  const body = document.getElementById('mtRefBody');
+  if (!body) return;
+  let shown = 0;
+  body.querySelectorAll('tr').forEach((tr) => {
+    const hay = tr.dataset.search || '';
+    let ok = true;
+    if (q) {
+      ok = q.split(/\s+/).every((t) => hay.includes(t));
+    } else if (mtRefCat === 'hot') {
+      ok = tr.dataset.hot === '1';
+    } else if (mtRefCat !== 'all') {
+      ok = tr.dataset.cat === mtRefCat;
+    }
+    tr.hidden = !ok;
+    if (ok) shown++;
+  });
+  const emp = document.getElementById('mtRefEmpty');
+  if (emp) emp.hidden = shown > 0;
+}
+
+function copyRefUsage(btn) {
+  const code = btn && btn.dataset.code;
+  if (!code) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(() => {
+      btn.classList.add('copied');
+      const prev = btn.textContent;
+      btn.textContent = '已复制';
+      setTimeout(() => { btn.classList.remove('copied'); btn.textContent = prev; }, 1200);
+      showToast('已复制语法用法', 'ok');
+    }).catch(() => {});
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const lb = document.getElementById('dipImgLightbox');
+    if (lb && lb.classList.contains('open')) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeDipLightbox();
+    }
+  }
+}, true);
 /* === /DIP CHEATSHEET & MATLAB COPY HELPERS === */"""
 
     app_js = must_replace_re(
@@ -1407,8 +1886,16 @@ function copyMatlabCard(cardId, btn) {
         "strip QM canvas labs",
     )
 
-    # Populate LAB_CATALOG with all 24 MATLAB scripts (clean Chinese labels)
-    lab_catalog_obj = [
+    # Populate LAB_CATALOG with Syntax Reference Card + all 24 MATLAB scripts
+    lab_catalog_obj = []
+    if matlab_syntax_ref:
+        lab_catalog_obj.append({
+            "id": "matlab-syntax-ref",
+            "tag": "速查",
+            "label": "MATLAB 核心函数与语法对照卡",
+            "kw": " ".join(["matlab 语法 函数 对照卡 速查"] + [r["fn"] + " " + r["meaning"] for r in matlab_syntax_ref]).lower(),
+        })
+    lab_catalog_obj.extend([
         {
             "id": f"matlab-{s['id']}",
             "tag": f"Ch {s['ch']:02d}",
@@ -1416,7 +1903,7 @@ function copyMatlabCard(cardId, btn) {
             "kw": " ".join([s["id"], s["filename"], s["shortTitle"], s["title"], s["principle"], " ".join(s["apis"]), "matlab 代码"]).lower(),
         }
         for s in matlab_scripts
-    ]
+    ])
     app_js = must_replace_re(
         app_js,
         r"const LAB_CATALOG = \[[\s\S]*?\];",
@@ -1663,8 +2150,11 @@ function copyMatlabCard(cardId, btn) {
         <button class="f-pill active" data-filter="all" onclick="setFilter('all')">全部</button>
         <button class="f-pill" data-filter="unmastered" onclick="setFilter('unmastered')">未掌握</button>
         <button class="f-pill" data-filter="starred" onclick="setFilter('starred')">收藏</button>
-        <button class="f-pill" data-filter="textbook" onclick="setFilter('textbook')">客观题</button>
-        <button class="f-pill" data-filter="optional" onclick="setFilter('optional')">主观题</button>
+        <button class="f-pill" data-filter="type_choice" onclick="setFilter('type_choice')">选择题</button>
+        <button class="f-pill" data-filter="type_blank" onclick="setFilter('type_blank')">填空题</button>
+        <button class="f-pill" data-filter="type_tf" onclick="setFilter('type_tf')">判断题</button>
+        <button class="f-pill" data-filter="type_short" onclick="setFilter('type_short')">简答题</button>
+        <button class="f-pill" data-filter="type_calc" onclick="setFilter('type_calc')">计算题</button>
         <button class="f-pill" id="customFilterPill" data-filter="custom" onclick="setFilter('custom')">自建</button>
       </div>
     </div>
@@ -1831,6 +2321,8 @@ function copyMatlabCard(cardId, btn) {
         </div>
       </div>
 
+{syntax_ref_html}
+
       <div class="matlab-lib-grid">
 {chr(10).join(matlab_cards_html)}
       </div>
@@ -1839,6 +2331,18 @@ function copyMatlabCard(cardId, btn) {
 </div>
 
 {modals_html}
+
+<div class="dip-lb-backdrop" id="dipImgLightbox" aria-hidden="true" onclick="if(event.target===this)closeDipLightbox()">
+  <div class="dip-lb-card" role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <div class="dip-lb-bar">
+      <span id="dipLbCap"></span>
+      <button type="button" class="dip-lb-close" onclick="closeDipLightbox()" aria-label="关闭预览">×</button>
+    </div>
+    <div class="dip-lb-stage">
+      <img id="dipLbImg" src="" alt="放大预览" />
+    </div>
+  </div>
+</div>
 
 <script src="../assets/katex-bundle.min.js"></script>
 {app_js}
