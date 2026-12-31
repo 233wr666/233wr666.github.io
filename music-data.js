@@ -14,71 +14,71 @@
  */
 window.SITE_MUSIC = {
   "synced": true,
-  "updatedAt": "2026-12-30 10:23",
+  "updatedAt": "2026-12-31 10:07",
   "profile": {
     "uid": "1957735033",
     "nickname": "233wr"
   },
   "recent": [
     {
-      "id": "2154461061",
-      "name": "Ether Drive",
-      "artist": "crayvxn",
-      "album": "Ether Drive",
-      "duration": "3:51",
-      "cover": "https://p4.music.126.net/_-IK7Vj1NekBTcf5M5z_lg==/109951170952677146.jpg?param=240y240",
-      "glow": "rgba(168, 85, 247, 0.34)",
-      "url": "https://music.163.com/#/song?id=2154461061"
+      "id": "526464676",
+      "name": "土曜日の雨は",
+      "artist": "b/bqスタヂオ",
+      "album": "AD:PIANO V -Noir-",
+      "duration": "3:37",
+      "cover": "https://p4.music.126.net/qzA3USnYCaFPRdVxuPyLQQ==/109951172354794950.jpg?param=240y240",
+      "glow": "rgba(20, 184, 166, 0.34)",
+      "url": "https://music.163.com/#/song?id=526464676"
     },
     {
-      "id": "3451517456",
-      "name": "別解",
-      "artist": "藍月なくる",
-      "album": "別解",
-      "duration": "3:26",
-      "cover": "https://p3.music.126.net/NRn0HCjU6KydFKjU4f18dA==/109951174139832453.jpg?param=240y240",
-      "glow": "rgba(236, 72, 153, 0.34)",
-      "url": "https://music.163.com/#/song?id=3451517456"
+      "id": "450222986",
+      "name": "Illumi",
+      "artist": "月代彩",
+      "album": "AD:PIANO Ⅳ -Monochrome-",
+      "duration": "3:43",
+      "cover": "https://p3.music.126.net/OdFJT64HU44zgnHS58sXBg==/109951172375063506.jpg?param=240y240",
+      "glow": "rgba(99, 102, 241, 0.34)",
+      "url": "https://music.163.com/#/song?id=450222986"
     },
     {
-      "id": "3451970037",
-      "name": "Melodiniq (long)",
-      "artist": "onoken / owl＊tree",
-      "album": "Melodiniq Artcodex",
-      "duration": "4:15",
-      "cover": "https://p4.music.126.net/kBtxLyGenmG6AtUvBL5SLQ==/109951174144852063.jpg?param=240y240",
-      "glow": "rgba(6, 182, 212, 0.34)",
-      "url": "https://music.163.com/#/song?id=3451970037"
-    },
-    {
-      "id": "3451970034",
-      "name": "絵空の月 (feat. Sennzai) [vocal ver.]",
-      "artist": "onoken / Sennzai",
-      "album": "Melodiniq Artcodex",
-      "duration": "4:08",
-      "cover": "https://p4.music.126.net/kBtxLyGenmG6AtUvBL5SLQ==/109951174144852063.jpg?param=240y240",
-      "glow": "rgba(245, 158, 11, 0.34)",
-      "url": "https://music.163.com/#/song?id=3451970034"
-    },
-    {
-      "id": "2154460247",
-      "name": "Perpetual Reflection (Radianth ether Remix)",
-      "artist": "crayvxn / Radianth",
-      "album": "Ether Drive",
-      "duration": "7:09",
-      "cover": "https://p3.music.126.net/_-IK7Vj1NekBTcf5M5z_lg==/109951170952677146.jpg?param=240y240",
+      "id": "3381921961",
+      "name": "The Story So Far",
+      "artist": "月代彩",
+      "album": "AD:PIANO X",
+      "duration": "5:15",
+      "cover": "https://p3.music.126.net/B-fHwF1m_HHhLSIfSLd-hw==/109951173218919142.jpg?param=240y240",
       "glow": "rgba(139, 92, 246, 0.34)",
-      "url": "https://music.163.com/#/song?id=2154460247"
+      "url": "https://music.163.com/#/song?id=3381921961"
     },
     {
-      "id": "3342981041",
-      "name": "铁花飞",
-      "artist": "Mili / 塞壬唱片-MSR",
-      "album": "铁花飞",
+      "id": "3381920778",
+      "name": "最後の惑星",
+      "artist": "Chroma / 黒魔",
+      "album": "AD:PIANO X",
       "duration": "4:02",
-      "cover": "https://p3.music.126.net/rs9Ym-GZsrLXh1WgPpMPDw==/109951172642955222.jpg?param=240y240",
-      "glow": "rgba(236, 72, 153, 0.34)",
-      "url": "https://music.163.com/#/song?id=3342981041"
+      "cover": "https://p3.music.126.net/B-fHwF1m_HHhLSIfSLd-hw==/109951173218919142.jpg?param=240y240",
+      "glow": "rgba(20, 184, 166, 0.34)",
+      "url": "https://music.163.com/#/song?id=3381920778"
+    },
+    {
+      "id": "3440479661",
+      "name": "Cataclysm Cry",
+      "artist": "濵田有共",
+      "album": "cataclysm cry",
+      "duration": "2:55",
+      "cover": "https://p3.music.126.net/-GWwTfOv9taRMk0mKh1cRQ==/109951173997735125.jpg?param=240y240",
+      "glow": "rgba(20, 184, 166, 0.34)",
+      "url": "https://music.163.com/#/song?id=3440479661"
+    },
+    {
+      "id": "3426079306",
+      "name": "Riven Pilgrimage",
+      "artist": "rejection / Supire / Eili",
+      "album": "Riven Pilgrimage",
+      "duration": "2:41",
+      "cover": "https://p3.music.126.net/vbFfrnJHH5WYHLeZ1zL7AQ==/109951173825297498.jpg?param=240y240",
+      "glow": "rgba(20, 184, 166, 0.34)",
+      "url": "https://music.163.com/#/song?id=3426079306"
     }
   ],
   "topSongs": [
@@ -88,7 +88,7 @@ window.SITE_MUSIC = {
       "artist": "Dirty Androids / ぷにぷに電機",
       "album": "SPD GAR 003",
       "duration": "5:39",
-      "cover": "https://p3.music.126.net/8f0iukAkuE3Cxua3dcgO-A==/109951165777471927.jpg?param=240y240",
+      "cover": "https://p4.music.126.net/8f0iukAkuE3Cxua3dcgO-A==/109951165777471927.jpg?param=240y240",
       "glow": "rgba(168, 85, 247, 0.34)",
       "url": "https://music.163.com/#/song?id=1446577055",
       "playCount": 41,
@@ -112,7 +112,7 @@ window.SITE_MUSIC = {
       "artist": "muyu / 紫崎 雪",
       "album": "SPD GAR 004",
       "duration": "3:43",
-      "cover": "https://p3.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
+      "cover": "https://p4.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
       "glow": "rgba(249, 115, 22, 0.34)",
       "url": "https://music.163.com/#/song?id=2698726673",
       "playCount": 40,
@@ -136,7 +136,7 @@ window.SITE_MUSIC = {
       "artist": "Mylta / ねんね",
       "album": "SPD GAR 004",
       "duration": "3:38",
-      "cover": "https://p4.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
+      "cover": "https://p3.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
       "glow": "rgba(16, 185, 129, 0.34)",
       "url": "https://music.163.com/#/song?id=2698726669",
       "playCount": 32,
@@ -157,69 +157,69 @@ window.SITE_MUSIC = {
   ],
   "daily": [
     {
-      "id": "3451998047",
-      "name": "LOSTSCAPES",
-      "artist": "Empty old City",
-      "album": "LOSTSCAPES",
-      "duration": "3:50",
-      "cover": "https://p4.music.126.net/ZjpiROenaMXhZ98oNamn4w==/109951174145120539.jpg?param=240y240",
-      "glow": "rgba(168, 85, 247, 0.34)",
-      "url": "https://music.163.com/#/song?id=3451998047",
-      "reason": "超70%人播放"
-    },
-    {
-      "id": "1809413278",
-      "name": "Mazy Metroplex (Extended Mix)",
-      "artist": "aran",
-      "album": "ARTFCT",
-      "duration": "4:48",
-      "cover": "https://p4.music.126.net/gdJrwEWzLIKXufW7lehQmQ==/109951165832626727.jpg?param=240y240",
-      "glow": "rgba(59, 130, 246, 0.34)",
-      "url": "https://music.163.com/#/song?id=1809413278",
-      "reason": "超49%人收藏"
-    },
-    {
-      "id": "2618509934",
-      "name": "Overdrive Jitterbugs",
-      "artist": "SeyriN / Tribbec / Amo Nova / emmo",
-      "album": "Overdrive Jitterbugs",
-      "duration": "3:06",
-      "cover": "https://p4.music.126.net/LTNM5CUdcEJ20vX6A8B9jg==/109951169881872329.jpg?param=240y240",
+      "id": "2620883295",
+      "name": "Caroline",
+      "artist": "Iridiumol",
+      "album": "Caroline",
+      "duration": "4:30",
+      "cover": "https://p3.music.126.net/3g38LjT1YZOQvUNAZjSKAw==/109951169901990206.jpg?param=240y240",
       "glow": "rgba(244, 63, 94, 0.34)",
-      "url": "https://music.163.com/#/song?id=2618509934",
+      "url": "https://music.163.com/#/song?id=2620883295",
       "reason": "每日个性推荐"
     },
     {
-      "id": "3466364384",
-      "name": "▓ (tokonagi)",
-      "artist": "∞",
-      "album": "▓ (tokonagi)",
-      "duration": "2:35",
-      "cover": "https://p3.music.126.net/ZAOsOjMOdvSKLO-Bkylzug==/109951174357017313.jpg?param=240y240",
-      "glow": "rgba(6, 182, 212, 0.34)",
-      "url": "https://music.163.com/#/song?id=3466364384",
-      "reason": "每日个性推荐"
-    },
-    {
-      "id": "3677447419",
-      "name": "Iron Arteries",
-      "artist": "USAO",
-      "album": "MEGATON KICK 8",
+      "id": "2633220870",
+      "name": "HYPER SPEED",
+      "artist": "picco / VOLTA / NEXTLIGHT",
+      "album": "HYPER SPEED",
       "duration": "3:47",
-      "cover": "https://p3.music.126.net/X_8VrGuIXuKSrqbTqlxoFA==/109951174518475656.jpg?param=240y240",
-      "glow": "rgba(245, 158, 11, 0.34)",
-      "url": "https://music.163.com/#/song?id=3677447419",
-      "reason": "关注的人新歌"
+      "cover": "https://p3.music.126.net/R3vNrNKgMxgZL2gQ_G90ag==/109951170012466917.jpg?param=240y240",
+      "glow": "rgba(16, 185, 129, 0.34)",
+      "url": "https://music.163.com/#/song?id=2633220870",
+      "reason": "超46%人收藏"
     },
     {
-      "id": "2623431063",
-      "name": "Glide High",
-      "artist": "大久保博",
-      "album": "AD:HOUSE 12",
-      "duration": "5:19",
-      "cover": "https://p4.music.126.net/DFW8GkcfQDaa89cPs_d10w==/109951170035268673.jpg?param=240y240",
-      "glow": "rgba(14, 165, 233, 0.34)",
-      "url": "https://music.163.com/#/song?id=2623431063",
+      "id": "3374418911",
+      "name": "Conversations",
+      "artist": "Wooden",
+      "album": "Conversations",
+      "duration": "3:55",
+      "cover": "https://p4.music.126.net/akJgb-1QtANS1chRI5fZbQ==/109951173117231104.jpg?param=240y240",
+      "glow": "rgba(59, 130, 246, 0.34)",
+      "url": "https://music.163.com/#/song?id=3374418911",
+      "reason": "小众佳作"
+    },
+    {
+      "id": "3462872935",
+      "name": "code:Leviathan",
+      "artist": "kanone",
+      "album": "code:Leviathan",
+      "duration": "2:47",
+      "cover": "https://p3.music.126.net/teCrvvo9jXGx02B3Y4ud7Q==/109951174310469859.jpg?param=240y240",
+      "glow": "rgba(6, 182, 212, 0.34)",
+      "url": "https://music.163.com/#/song?id=3462872935",
+      "reason": "你关注的用户也收藏了"
+    },
+    {
+      "id": "34002336",
+      "name": "Good Morning",
+      "artist": "月代彩",
+      "album": "AD:HOUSE 4",
+      "duration": "4:37",
+      "cover": "https://p3.music.126.net/Ax-N4CorjDr1Tk8jHuv1KQ==/109951166274986808.jpg?param=240y240",
+      "glow": "rgba(16, 185, 129, 0.34)",
+      "url": "https://music.163.com/#/song?id=34002336",
+      "reason": "每日个性推荐"
+    },
+    {
+      "id": "3394816736",
+      "name": "月葬",
+      "artist": "黒魔 / Rintaro Soma",
+      "album": "月葬",
+      "duration": "2:50",
+      "cover": "https://p3.music.126.net/pGqxmT4RXKsj0Rea1oIkFw==/109951173407789420.jpg?param=240y240",
+      "glow": "rgba(168, 85, 247, 0.34)",
+      "url": "https://music.163.com/#/song?id=3394816736",
       "reason": "常听的电子曲风"
     }
   ],
@@ -236,7 +236,7 @@ window.SITE_MUSIC = {
       "id": "3336080601",
       "name": "SAIKAI",
       "artist": "Mili",
-      "cover": "https://p4.music.126.net/nk2d3FDYnMdv2eTn8EJeVQ==/109951172544841159.jpg?param=240y240",
+      "cover": "https://p3.music.126.net/nk2d3FDYnMdv2eTn8EJeVQ==/109951172544841159.jpg?param=240y240",
       "glow": "rgba(168, 85, 247, 0.34)",
       "url": "https://music.163.com/#/song?id=3336080601"
     },
@@ -244,7 +244,7 @@ window.SITE_MUSIC = {
       "id": "2698726673",
       "name": "wiz Satellite (feat. 紫崎 雪)",
       "artist": "muyu / 紫崎 雪",
-      "cover": "https://p4.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
+      "cover": "https://p3.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
       "glow": "rgba(249, 115, 22, 0.34)",
       "url": "https://music.163.com/#/song?id=2698726673"
     },
@@ -260,7 +260,7 @@ window.SITE_MUSIC = {
       "id": "2698726669",
       "name": "My life is mine alone! (feat. ねんね)",
       "artist": "Mylta / ねんね",
-      "cover": "https://p3.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
+      "cover": "https://p4.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
       "glow": "rgba(16, 185, 129, 0.34)",
       "url": "https://music.163.com/#/song?id=2698726669"
     },
@@ -268,7 +268,7 @@ window.SITE_MUSIC = {
       "id": "1490109035",
       "name": "DROPS (feat. Such)",
       "artist": "Zekk / poplavor / Such",
-      "cover": "https://p3.music.126.net/oxi93yAF87vDTRbbcEYo6Q==/109951174159991557.jpg?param=240y240",
+      "cover": "https://p4.music.126.net/oxi93yAF87vDTRbbcEYo6Q==/109951174159991557.jpg?param=240y240",
       "glow": "rgba(20, 184, 166, 0.34)",
       "url": "https://music.163.com/#/song?id=1490109035"
     },
@@ -276,9 +276,17 @@ window.SITE_MUSIC = {
       "id": "561307122",
       "name": "ヒステリックナイトガール",
       "artist": "Such / PSYQUI",
-      "cover": "https://p3.music.126.net/JeIQ_aaJ9QILCbSVP-KfcQ==/109951164388336842.jpg?param=240y240",
+      "cover": "https://p4.music.126.net/JeIQ_aaJ9QILCbSVP-KfcQ==/109951164388336842.jpg?param=240y240",
       "glow": "rgba(59, 130, 246, 0.34)",
       "url": "https://music.163.com/#/song?id=561307122"
+    },
+    {
+      "id": "450222986",
+      "name": "Illumi",
+      "artist": "月代彩",
+      "cover": "https://p4.music.126.net/OdFJT64HU44zgnHS58sXBg==/109951172375063506.jpg?param=240y240",
+      "glow": "rgba(99, 102, 241, 0.34)",
+      "url": "https://music.163.com/#/song?id=450222986"
     },
     {
       "id": "446512251",
@@ -292,7 +300,7 @@ window.SITE_MUSIC = {
       "id": "407862631",
       "name": "Connected (Camellia Remix)",
       "artist": "Akira Complex / Hommarju / Yukacco / かめりあ",
-      "cover": "https://p3.music.126.net/0pt6TzZfFv3LzPuaxM4JPQ==/109951167679003167.jpg?param=240y240",
+      "cover": "https://p4.music.126.net/0pt6TzZfFv3LzPuaxM4JPQ==/109951167679003167.jpg?param=240y240",
       "glow": "rgba(139, 92, 246, 0.34)",
       "url": "https://music.163.com/#/song?id=407862631"
     },
@@ -324,7 +332,7 @@ window.SITE_MUSIC = {
       "id": "3451517456",
       "name": "別解",
       "artist": "藍月なくる",
-      "cover": "https://p3.music.126.net/NRn0HCjU6KydFKjU4f18dA==/109951174139832453.jpg?param=240y240",
+      "cover": "https://p4.music.126.net/NRn0HCjU6KydFKjU4f18dA==/109951174139832453.jpg?param=240y240",
       "glow": "rgba(236, 72, 153, 0.34)",
       "url": "https://music.163.com/#/song?id=3451517456"
     },
@@ -335,30 +343,22 @@ window.SITE_MUSIC = {
       "cover": "https://p3.music.126.net/QwIMubrKcB82jEsQhkPzAQ==/109951173318684994.jpg?param=240y240",
       "glow": "rgba(236, 72, 153, 0.34)",
       "url": "https://music.163.com/#/song?id=3389115245"
-    },
-    {
-      "id": "3381920762",
-      "name": "Lingering Souls",
-      "artist": "void (Mournfinale) / AKA",
-      "cover": "https://p4.music.126.net/B-fHwF1m_HHhLSIfSLd-hw==/109951173218919142.jpg?param=240y240",
-      "glow": "rgba(6, 182, 212, 0.34)",
-      "url": "https://music.163.com/#/song?id=3381920762"
     }
   ],
   "topArtists": [
     {
+      "id": "0",
+      "name": "TSK",
+      "count": 5,
+      "avatar": "",
+      "url": "https://music.163.com/#/artist?id=0"
+    },
+    {
       "id": "1137416",
       "name": "Aiobahn",
       "count": 4,
-      "avatar": "https://p4.music.126.net/UjQgPo8cDGwK50mjqhNQng==/109951166155688996.jpg?param=120y120",
+      "avatar": "https://p3.music.126.net/UjQgPo8cDGwK50mjqhNQng==/109951166155688996.jpg?param=120y120",
       "url": "https://music.163.com/#/artist?id=1137416"
-    },
-    {
-      "id": "0",
-      "name": "TSK",
-      "count": 4,
-      "avatar": "",
-      "url": "https://music.163.com/#/artist?id=0"
     },
     {
       "id": "339594",
@@ -371,26 +371,26 @@ window.SITE_MUSIC = {
       "id": "34554049",
       "name": "Such",
       "count": 2,
-      "avatar": "https://p3.music.126.net/TtPhO-lCLuD8lXDBQgWxLw==/109951166298848062.jpg?param=120y120",
+      "avatar": "https://p4.music.126.net/TtPhO-lCLuD8lXDBQgWxLw==/109951166298848062.jpg?param=120y120",
       "url": "https://music.163.com/#/artist?id=34554049"
     }
   ],
   "styles": [
     {
       "label": "常听音乐人",
-      "pct": 26
+      "pct": 22
     },
     {
       "label": "多人合作曲",
-      "pct": 40
+      "pct": 39
     },
     {
       "label": "高热流行曲",
-      "pct": 14
+      "pct": 20
     },
     {
       "label": "小众与探索",
-      "pct": 20
+      "pct": 19
     }
   ]
 };
