@@ -353,6 +353,10 @@ def build_subject(data_path: Path, out_path: Path, qm_path: Path) -> None:
         from stem_code_mode import build_stem_code_subject
         build_stem_code_subject(cfg, out_path, qm_path)
         return
+    if cfg.get("archetype") == "stem-physics":
+        from stem_physics_mode import build_stem_physics_subject
+        build_stem_physics_subject(cfg, out_path, qm_path)
+        return
     qm_text = qm_path.read_text(encoding="utf-8")
 
     archetype = cfg.get("archetype", "politics")

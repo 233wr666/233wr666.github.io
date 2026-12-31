@@ -3812,6 +3812,7 @@ function readStudyHubMetrics() {
   const de = readSubjectMetrics('de_review_state_v1', '', 'de_custom_questions_v1', 34);
   const xjp = readSubjectMetrics('xjp_review_state_v1', '', 'xjp_custom_questions_v1', 41);
   const dip = readSubjectMetrics('dip_review_state_v1', '', 'dip_custom_questions_v1', 196);
+  const thermo = readSubjectMetrics('thermo_review_state_v1', '', 'thermo_custom_questions_v1', 60);
   let extraMastered = 0, extraStarred = 0, extraTotal = 0;
   try {
     const rawCustom = localStorage.getItem(HUB_CUSTOM_SUBJ_KEY);
@@ -3825,9 +3826,9 @@ function readStudyHubMetrics() {
       }
     }
   } catch (e) {}
-  const mastered = qm.mastered + de.mastered + xjp.mastered + dip.mastered + extraMastered;
-  const total = qm.total + de.total + xjp.total + dip.total + extraTotal;
-  const starred = qm.starred + de.starred + xjp.starred + dip.starred + extraStarred;
+  const mastered = qm.mastered + de.mastered + xjp.mastered + dip.mastered + thermo.mastered + extraMastered;
+  const total = qm.total + de.total + xjp.total + dip.total + thermo.total + extraTotal;
+  const starred = qm.starred + de.starred + xjp.starred + dip.starred + thermo.starred + extraStarred;
   const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
   return { mastered, total, starred, pct };
 }
