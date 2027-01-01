@@ -266,6 +266,19 @@ PHYSICS_EXTRA_CSS = """
     font-size: 12px;
     letter-spacing: -0.01em;
   }
+  .q-badge-exam {
+    color: #b45309;
+    background: rgba(245, 158, 11, 0.13);
+    border-color: rgba(245, 158, 11, 0.42);
+    font-weight: 600;
+  }
+  [data-theme="dark"] .q-badge-exam {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.12);
+    border-color: rgba(251, 191, 36, 0.36);
+  }
+  .q-card.exam-key { border-color: rgba(245, 158, 11, 0.36); }
+  .q-card.exam-key:hover { border-color: rgba(245, 158, 11, 0.56); }
   .preset-row.cols-2 {
     grid-template-columns: repeat(2, 1fr);
     gap: 6px;
@@ -2289,6 +2302,8 @@ def build_stem_physics_subject(cfg: dict, out_path: Path, qm_path: Path) -> None
             points = q.get("points", [])
             pitfall = q.get("pitfall", "")
             lab = q.get("lab")
+            is_exam_key = bool(q.get("examKey"))
+            exam_lbl = q.get("examLabel") or "★ 考试重点"
 
             search_blob = " ".join(
                 [
@@ -2297,6 +2312,7 @@ def build_stem_physics_subject(cfg: dict, out_path: Path, qm_path: Path) -> None
                     ch["title"],
                     ch["short"],
                     qtype_lbl,
+                    f"{exam_lbl} 重点 考试重点 必考 ★" if is_exam_key else "",
                     q.get("shortTitle", ""),
                     q.get("stem", ""),
                     q.get("answer", ""),
@@ -2326,13 +2342,20 @@ def build_stem_physics_subject(cfg: dict, out_path: Path, qm_path: Path) -> None
                 if lab
                 else ""
             )
+            exam_badge_html = (
+                f'\n              <span class="q-badge q-badge-exam">{esc(exam_lbl)}</span>'
+                if is_exam_key
+                else ""
+            )
+            card_cls = "q-card exam-key" if is_exam_key else "q-card"
+            exam_attr = "1" if is_exam_key else "0"
 
             cards_html.append(
-                f"""        <article class="q-card" id="{esc(qid)}" data-id="{esc(qid)}" data-ch="{n}" data-hw="{n}" data-qtype="{esc(qtype_key)}" data-optional="0" data-textbook="0" data-search="{esc(search_blob)}">
+                f"""        <article class="{card_cls}" id="{esc(qid)}" data-id="{esc(qid)}" data-ch="{n}" data-hw="{n}" data-qtype="{esc(qtype_key)}" data-examkey="{exam_attr}" data-optional="0" data-textbook="0" data-search="{esc(search_blob)}">
           <div class="q-meta-bar">
             <div class="q-meta-left">
               <span class="q-index">Ch {n:02d} · 题 {q['num']}</span>
-              <span class="q-badge">{esc(qtype_lbl)}</span>
+              <span class="q-badge">{esc(qtype_lbl)}</span>{exam_badge_html}
             </div>
             <div class="q-meta-actions">
               <button class="ghost-action star-btn" data-star="{esc(qid)}" onclick="toggleStar('{esc(qid)}')" title="收藏">
@@ -2557,13 +2580,14 @@ def build_stem_physics_subject(cfg: dict, out_path: Path, qm_path: Path) -> None
         "typesetMathIn data-tex stamper",
     )
 
-    # Support 4x2 question-type filters (choice / blank / short / proof)
+    # Support 3x3 examkey + question-type filters (choice / blank / short / proof)
     app_js = must_replace(
         app_js,
         """      if (ok && state.filter === 'optional') ok = card.dataset.optional === '1';
       if (ok && state.filter === 'textbook') ok = card.dataset.textbook === '1';
       if (ok && state.filter === 'custom') ok = card.dataset.custom === '1';""",
-        """      if (ok && state.filter === 'custom') ok = card.dataset.custom === '1';
+        """      if (ok && state.filter === 'examkey') ok = card.dataset.examkey === '1';
+      if (ok && state.filter === 'custom') ok = card.dataset.custom === '1';
       if (ok && state.filter === 'type_choice') ok = card.dataset.qtype === 'choice';
       if (ok && state.filter === 'type_blank') ok = card.dataset.qtype === 'blank';
       if (ok && state.filter === 'type_short') ok = card.dataset.qtype === 'short';
@@ -2573,7 +2597,7 @@ def build_stem_physics_subject(cfg: dict, out_path: Path, qm_path: Path) -> None
     app_js = must_replace(
         app_js,
         "  art.dataset.custom = '1';",
-        "  art.dataset.custom = '1';\n  art.dataset.qtype = /选择|单选|多选/.test(q.type || '') ? 'choice' : /填空/.test(q.type || '') ? 'blank' : /简述|简答/.test(q.type || '') ? 'short' : 'proof';",
+        "  art.dataset.custom = '1';\n  art.dataset.examkey = '0';\n  art.dataset.qtype = /选择|单选|多选/.test(q.type || '') ? 'choice' : /填空/.test(q.type || '') ? 'blank' : /简述|简答/.test(q.type || '') ? 'short' : 'proof';",
         "buildCustomCardElement dataset.qtype",
     )
 
@@ -2661,6 +2685,9 @@ def build_stem_physics_subject(cfg: dict, out_path: Path, qm_path: Path) -> None
   const chips = [
     { label: '用直观热统物理图像讲一遍', prompt: '请用最直观的热力学与统计物理图像把这道题的核心思想讲透，不要说客套废话' },
   ];
+  if (card && card.dataset.examkey === '1') {
+    chips.push({ label: '拆解考试重点得分步骤', prompt: '这道题是期末考试重点题，请按评分采分点帮我拆解最标准的答题步骤与防丢分检查清单。' });
+  }
   if (qtype === 'proof') {
     chips.push({ label: '梳理推导主线与偏导技巧', prompt: '请把这道推导证明题的关键变换思路、麦克斯韦关系或配分函数技巧逐步拆解清楚' });
   } else {
@@ -2807,16 +2834,17 @@ def build_stem_physics_subject(cfg: dict, out_path: Path, qm_path: Path) -> None
         </div>
       </div>
 
-      <div class="filter-pills filter-4" id="filterPills">
+      <div class="filter-pills" id="filterPills">
         <span class="filter-glider" id="filterGlider" aria-hidden="true"></span>
         <button class="f-pill active" data-filter="all" onclick="setFilter('all')">全部</button>
         <button class="f-pill" data-filter="unmastered" onclick="setFilter('unmastered')">未掌握</button>
         <button class="f-pill" data-filter="starred" onclick="setFilter('starred')">收藏</button>
-        <button class="f-pill" id="customFilterPill" data-filter="custom" onclick="setFilter('custom')">自建</button>
+        <button class="f-pill" data-filter="examkey" onclick="setFilter('examkey')">★ 重点</button>
+        <button class="f-pill" data-filter="type_proof" onclick="setFilter('type_proof')">推导证明</button>
+        <button class="f-pill" data-filter="type_short" onclick="setFilter('type_short')">简述题</button>
         <button class="f-pill" data-filter="type_choice" onclick="setFilter('type_choice')">选择题</button>
         <button class="f-pill" data-filter="type_blank" onclick="setFilter('type_blank')">填空题</button>
-        <button class="f-pill" data-filter="type_short" onclick="setFilter('type_short')">简述题</button>
-        <button class="f-pill" data-filter="type_proof" onclick="setFilter('type_proof')">推导证明</button>
+        <button class="f-pill" id="customFilterPill" data-filter="custom" onclick="setFilter('custom')">自建</button>
       </div>
     </div>
 
