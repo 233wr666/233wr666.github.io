@@ -279,15 +279,248 @@ PHYSICS_EXTRA_CSS = """
   }
   .q-card.exam-key { border-color: rgba(245, 158, 11, 0.36); }
   .q-card.exam-key:hover { border-color: rgba(245, 158, 11, 0.56); }
-  @media (min-width: 1120px) {
-    .cs-card.cs-card-wide { grid-column: 1 / -1; }
-    .cs-card.cs-card-wide .cs-qm-list,
-    .cs-card.cs-card-wide .cs-la-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 28px;
-      align-items: start;
+  /* === STRUCTURED CHEATSHEET REDESIGN (FULL-WIDTH CHAPTER BANDS + 2-COL FORMULA CARDS) === */
+  .cs-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .cs-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin: -8px 0 22px 0;
+  }
+  .cs-ch-jump {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+  }
+  .cs-ch-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 29px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--fg-secondary);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 160ms var(--ease-emphasized), background-color 160ms var(--ease-emphasized), color 160ms var(--ease-emphasized);
+  }
+  .cs-ch-pill:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--fg);
+  }
+  .cs-ch-pill-idx {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .cs-card {
+    padding: 22px 24px;
+    gap: 16px;
+    scroll-margin-top: 84px;
+  }
+  .cs-card .cs-title {
+    font-size: 16px;
+    font-weight: 650;
+  }
+
+  /* Balanced 2-column formula mini-card grid inside every full-width chapter band */
+  .cs-formulas.cs-qm-list,
+  .cs-formulas.cs-la-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+  }
+  .cs-formulas .cs-f-item.cs-span-full {
+    grid-column: 1 / -1;
+  }
+  .cs-formulas .cs-f-item {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 13px 15px 12px;
+    border-radius: 13px;
+    background: var(--surface-recessed);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--border-strong);
+    min-width: 0;
+    transition: border-color 180ms var(--ease-emphasized), background-color 180ms var(--ease-emphasized), box-shadow 180ms var(--ease-emphasized);
+  }
+  .cs-formulas .cs-f-item[data-tier="s"] { border-left-color: #d97706; }
+  [data-theme="dark"] .cs-formulas .cs-f-item[data-tier="s"] { border-left-color: #f59e0b; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .cs-formulas .cs-f-item[data-tier="s"] { border-left-color: #f59e0b; }
+  }
+  .cs-formulas .cs-f-item[data-tier="a"] { border-left-color: var(--primary); }
+  .cs-formulas .cs-f-item[data-tier="b"] { border-left-color: var(--fg-muted); }
+  .cs-formulas .cs-f-item[data-tier="la"] { border-left-color: var(--ans-fg); }
+
+  .cs-formulas .cs-f-item:hover {
+    background: var(--surface-elevated);
+    border-color: var(--border-strong);
+  }
+  .cs-formulas .cs-f-item[data-tier="s"]:hover { border-left-color: #d97706; }
+  [data-theme="dark"] .cs-formulas .cs-f-item[data-tier="s"]:hover { border-left-color: #fbbf24; }
+  .cs-formulas .cs-f-item[data-tier="a"]:hover { border-left-color: var(--primary); }
+  .cs-formulas .cs-f-item[data-tier="la"]:hover { border-left-color: var(--ans-fg); }
+
+  .cs-f-body {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.62;
+    color: var(--fg-secondary);
+  }
+  .cs-f-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .cs-f-head .cs-tier {
+    top: 0;
+    height: 20px;
+    min-width: 36px;
+    font-size: 10.8px;
+  }
+  .cs-f-title {
+    font-size: 13.8px;
+    font-weight: 650;
+    color: var(--fg);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    min-width: 0;
+  }
+  .cs-f-title .katex { font-size: 0.96em; }
+
+  /* Dedicated core-formula strip: crisp math separated from prose */
+  .cs-eq-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .cs-eq-line {
+    font-size: 13.6px;
+    line-height: 1.72;
+    color: var(--fg);
+    white-space: nowrap;
+  }
+  .cs-eq-line .katex { font-size: 1.02em; }
+
+  /* Scannable concise takeaways */
+  .cs-pt-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .cs-pt-list li {
+    position: relative;
+    padding: 0 0 0 13px;
+    margin: 0;
+    border-radius: 0;
+    font-size: 12.6px;
+    line-height: 1.6;
+    color: var(--fg-secondary);
+  }
+  .cs-pt-list li:hover { background: transparent; }
+  .cs-pt-list li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 8px;
+    width: 4.5px;
+    height: 4.5px;
+    border-radius: 99px;
+    background: var(--fg-muted);
+    opacity: 0.7;
+  }
+  .cs-pt-list li strong {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  /* Anchor question back-links neatly at card bottom */
+  .cs-f-body .cs-q-refs {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+
+  /* Math & pitfalls sub-band inside chapter */
+  .cs-la-box {
+    background: var(--ans-bg);
+    border: 1px solid var(--ans-bd);
+    border-radius: 14px;
+    padding: 14px 16px;
+    gap: 12px;
+  }
+  .cs-la-box .cs-f-item {
+    background: var(--surface);
+  }
+  .cs-la-box .cs-eq-strip {
+    background: var(--surface-recessed);
+  }
+
+  /* Clean inline presentation when cloned into question card's Formula panel */
+  .fml-link-row {
+    align-items: flex-start;
+  }
+  .fml-link-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .fml-link-body .cs-f-head .cs-tier { display: none; }
+  .fml-link-body .cs-f-title { font-size: 13.5px; }
+  .fml-link-body .cs-eq-strip {
+    padding: 7px 10px;
+    background: var(--surface-recessed);
+  }
+  .fml-link-body .cs-eq-line { white-space: normal; }
+  .fml-link-body .cs-pt-list li { font-size: 12.2px; }
+
+  @media (max-width: 960px) {
+    .cs-formulas.cs-qm-list,
+    .cs-formulas.cs-la-list {
+      grid-template-columns: 1fr;
     }
+  }
+  @media (max-width: 640px) {
+    .cs-card { padding: 16px; }
+    .cs-formulas .cs-f-item { padding: 11px 12px; }
+    .cs-eq-strip { padding: 8px 10px; }
+  }
+  @media print {
+    .cs-ch-jump { display: none !important; }
+    .cs-formulas .cs-f-item { break-inside: avoid; }
   }
   .preset-row.cols-2 {
     grid-template-columns: repeat(2, 1fr);
@@ -428,15 +661,15 @@ CH3_SVGS_HTML = """
             <text x="234" y="152" fill="var(--fg)" font-size="13" font-weight="600">气相</text>
             <text x="155" y="143" fill="var(--primary)" font-size="11" font-weight="600">A 三相点</text>
             <text x="289" y="61" fill="var(--ans-fg)" font-size="11" font-weight="600">C 临界点</text>
-            <text x="187" y="40" fill="var(--primary)" font-size="10.5" font-weight="500">熔解线 (v_液&gt;v_固)</text>
+            <text x="187" y="40" fill="var(--primary)" font-size="10.5" font-weight="500">熔解线 (v<tspan dy="2.5" font-size="8">液</tspan><tspan dy="-2.5">&gt;v</tspan><tspan dy="2.5" font-size="8">固</tspan><tspan dy="-2.5">)</tspan></text>
             <text x="54" y="44" fill="var(--kp-fg)" font-size="10.2" font-weight="500">水/冰 (dp/dT&lt;0)</text>
             <text x="204" y="114" fill="var(--ans-fg)" font-size="10.5" font-weight="500">汽化线</text>
             <text x="76" y="154" fill="var(--primary)" font-size="10.5" font-weight="500">升华线</text>
-            <text x="146" y="198" fill="var(--fg-muted)" font-size="10.5" text-anchor="middle">T_t</text>
-            <text x="282" y="198" fill="var(--fg-muted)" font-size="10.5" text-anchor="middle">T_c</text>
-            <text x="42" y="68" fill="var(--fg-muted)" font-size="10.5" text-anchor="end">p_c</text>
+            <text x="146" y="198" fill="var(--fg-muted)" font-size="10.5" text-anchor="middle">T<tspan dy="2.5" font-size="8">t</tspan></text>
+            <text x="282" y="198" fill="var(--fg-muted)" font-size="10.5" text-anchor="middle">T<tspan dy="2.5" font-size="8">c</tspan></text>
+            <text x="42" y="68" fill="var(--fg-muted)" font-size="10.5" text-anchor="end">p<tspan dy="2.5" font-size="8">c</tspan></text>
           </svg>
-          <p class="th-svg-cap">克拉珀龙方程 dp/dT = L/[T(v^β−v^α)] 决定三条共存线斜率；汽化线止于临界点 C，三相点 A 处 f = 1+2−3 = 0。</p>
+          <p class="th-svg-cap">克拉珀龙方程 dp/dT = L / [T(v<sup>β</sup> − v<sup>α</sup>)] 决定三条共存线斜率；汽化线止于临界点 C，三相点 A 处 f = 1 + 2 − 3 = 0。</p>
         </div>
 
         <div class="th-svg-card">
@@ -450,7 +683,7 @@ CH3_SVGS_HTML = """
             <!-- Critical isotherm T = Tc -->
             <path d="M 68 24 C 76 62, 108 78, 152 80 C 204 82, 260 112, 330 132" fill="none" stroke="var(--fg-muted)" stroke-width="1.3" stroke-dasharray="5 3" opacity="0.72"/>
             <circle cx="152" cy="80" r="3.6" fill="var(--fg-muted)"/>
-            <text x="160" y="72" fill="var(--fg-muted)" font-size="10.5">C (T = T_c)</text>
+            <text x="160" y="72" fill="var(--fg-muted)" font-size="10.5">C (T = T<tspan dy="2.5" font-size="8">c</tspan><tspan dy="-2.5">)</tspan></text>
             <!-- Equal-area lobes S1 (below p_s) and S2 (above p_s) -->
             <path d="M 96 124 C 108 164, 146 164, 174 124 Z" fill="var(--primary)" fill-opacity="0.24"/>
             <path d="M 174 124 C 202 84, 240 84, 268 124 Z" fill="var(--ans-fg)" fill-opacity="0.24"/>
@@ -472,7 +705,7 @@ CH3_SVGS_HTML = """
             <circle cx="174" cy="124" r="3.2" fill="var(--fg)"/>
             <circle cx="268" cy="124" r="3.8" fill="var(--ans-fg)"/>
             <!-- Labels -->
-            <text x="38" y="128" fill="var(--ans-fg)" font-size="10.5" font-weight="600" text-anchor="end">p_s</text>
+            <text x="38" y="128" fill="var(--ans-fg)" font-size="10.5" font-weight="600" text-anchor="end">p<tspan dy="2.5" font-size="8">s</tspan></text>
             <text x="86" y="121" fill="var(--fg)" font-size="11" font-weight="600">A</text>
             <text x="174" y="116" fill="var(--fg)" font-size="10.5" text-anchor="middle">D</text>
             <text x="274" y="120" fill="var(--fg)" font-size="11" font-weight="600">B</text>
@@ -480,9 +713,9 @@ CH3_SVGS_HTML = """
             <text x="218" y="113" fill="var(--ans-fg)" font-size="11" font-weight="700" text-anchor="middle">S₂</text>
             <text x="128" y="173" fill="var(--kp-fg)" font-size="10">AF 过热液</text>
             <text x="224" y="84" fill="var(--kp-fg)" font-size="10">BG 过冷气</text>
-            <text x="348" y="178" fill="var(--fg-muted)" font-size="10.2" text-anchor="end">S₁ = S₂ (μ_A = μ_B)</text>
+            <text x="348" y="178" fill="var(--fg-muted)" font-size="10.2" text-anchor="end">S₁ = S₂ (μ<tspan dy="2.5" font-size="8">A</tspan><tspan dy="-2.5"> = μ</tspan><tspan dy="2.5" font-size="8">B</tspan><tspan dy="-2.5">)</tspan></text>
           </svg>
-          <p class="th-svg-cap">T &lt; T_c 时两相共存化学势相等 μ^α = μ^β 等价于等面积法则 ∫(p−p_s)dv = 0；FG 段 ∂p/∂v &gt; 0 力学不稳定。</p>
+          <p class="th-svg-cap">T &lt; T<sub>c</sub> 时两相共存化学势相等 μ<sup>α</sup> = μ<sup>β</sup> 等价于等面积法则 ∫(p − p<sub>s</sub>)dv = 0；FG 段 ∂p/∂v &gt; 0 力学不稳定。</p>
         </div>
       </div>
 """
@@ -526,7 +759,7 @@ CH5_SVG_HTML = """
             <line x1="264" y1="90" x2="348" y2="122" stroke="var(--ans-fg)" stroke-width="1.9" stroke-dasharray="4 3" marker-end="url(#thArr5g)"/>
             <line x1="264" y1="98" x2="352" y2="78" stroke="var(--ans-fg)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.72"/>
             <text x="296" y="146" fill="var(--ans-fg)" font-size="11.2" font-weight="600">泻流分子束</text>
-            <text x="296" y="162" fill="var(--fg-muted)" font-size="10.5">ε̄_束 = 2kT &gt; 3/2 kT</text>
+            <text x="296" y="162" fill="var(--fg-muted)" font-size="10.5">ε̄<tspan dy="2.5" font-size="8">束</tspan><tspan dy="-2.5"> = 2kT &gt; 3/2 kT</tspan></text>
             <!-- Left label -->
             <text x="22" y="34" fill="var(--fg)" font-size="11.5" font-weight="600">容器内部 (n, T)</text>
             <text x="22" y="52" fill="var(--fg-muted)" font-size="10.5">dV = v cosθ dt dA</text>
@@ -2488,11 +2721,44 @@ def build_stem_physics_subject(cfg: dict, out_path: Path, qm_path: Path) -> None
             fid = it["id"]
             t = it["tier"]
             badge, title_attr = tier_meta.get(t, ("核心", "核心公式"))
+            eq_list = it.get("eq") or []
+            pts_list = it.get("points") or []
+            title_html = fmt_inline_simple(it["title"])
+
+            if eq_list or pts_list:
+                eq_html = ""
+                if eq_list:
+                    eq_lines = "".join(
+                        f'<div class="cs-eq-line">${esc("\\displaystyle " + e)}$</div>'
+                        for e in eq_list
+                    )
+                    eq_html = f'<div class="cs-eq-strip">{eq_lines}</div>'
+                pts_html = ""
+                if pts_list:
+                    pts_li = "".join(f"<li>{fmt_inline_simple(pt)}</li>" for pt in pts_list)
+                    pts_html = f'<ul class="cs-pt-list">{pts_li}</ul>'
+                return (
+                    f'<li class="cs-f-item" id="{esc(fid)}" data-fml-id="{esc(fid)}" data-fml-ch="{n}" data-tier="{esc(t)}">'
+                    f'<div class="cs-f-body">'
+                    f'<div class="cs-f-head">'
+                    f'<span class="cs-tier tier-{esc(t)}" title="{esc(title_attr)}">{esc(badge)}</span>'
+                    f'<strong class="cs-f-title">{title_html}</strong>'
+                    f'</div>'
+                    f'{eq_html}{pts_html}'
+                    f'<div class="cs-q-refs" data-refs-for="{esc(fid)}" hidden></div>'
+                    f'</div></li>'
+                )
+
             return (
                 f'<li class="cs-f-item" id="{esc(fid)}" data-fml-id="{esc(fid)}" data-fml-ch="{n}" data-tier="{esc(t)}">'
+                f'<div class="cs-f-body">'
+                f'<div class="cs-f-head">'
                 f'<span class="cs-tier tier-{esc(t)}" title="{esc(title_attr)}">{esc(badge)}</span>'
-                f'<div class="cs-f-body"><strong>{esc(it["title"])}</strong>：{fmt_inline_simple(it["body"])}'
-                f'<div class="cs-q-refs" data-refs-for="{esc(fid)}" hidden></div></div></li>'
+                f'<strong class="cs-f-title">{title_html}</strong>'
+                f'</div>'
+                f'<div class="cs-f-text">{fmt_inline_simple(it["body"])}</div>'
+                f'<div class="cs-q-refs" data-refs-for="{esc(fid)}" hidden></div>'
+                f'</div></li>'
             )
 
         main_li_html = "".join(render_cs_li(it) for it in main_items)
@@ -2531,9 +2797,8 @@ def build_stem_physics_subject(cfg: dict, out_path: Path, qm_path: Path) -> None
                 f'<ul class="formula-list cs-formulas cs-la-list">{la_li_html}</ul></div>'
             )
 
-        cs_wide_cls = " cs-card-wide" if len(items) >= 15 else ""
         cs_cards_html.append(
-            f"""    <div class="cs-card{cs_wide_cls}" data-cs-ch="{n}" data-cs-search="{esc(cs_search_blob)}">
+            f"""    <div class="cs-card" data-cs-ch="{n}" data-cs-search="{esc(cs_search_blob)}">
       <div class="cs-head">
         <div class="cs-head-l">
           <span class="cs-num">{n:02d}</span>
@@ -2548,6 +2813,12 @@ def build_stem_physics_subject(cfg: dict, out_path: Path, qm_path: Path) -> None
       <div class="cs-footer">{footer_html}</div>
     </div>"""
         )
+
+    cs_jump_pills_html = "".join(
+        f'<button type="button" class="cs-ch-pill" onclick="jumpToFormulaChapter({ch["ch"]})">'
+        f'<span class="cs-ch-pill-idx">{ch["ch"]:02d}</span><span>{esc(ch["short"])}</span></button>'
+        for ch in chapters
+    )
 
     # 6. Patch #appMainScript cleanly (preserving 100% of qm.html's engine)
     app_js = must_replace_re(
@@ -2640,6 +2911,108 @@ function normalizeChapterNum(val) {
         "updateChapterPager index-based navigation",
     )
 
+    # Keep last odd visible cheatsheet item balanced across full width inside 2-col card grids
+    app_js = must_replace(
+        app_js,
+        """    let laVis = 0;
+    if (laBox) {
+      const showLa = tier === 'all' || tier === 'la';
+      laBox.hidden = !showLa;
+      if (showLa) laVis = laBox.querySelectorAll('.cs-f-item').length;
+    }""",
+        """    const balanceOddGrid = (listEl) => {
+      if (!listEl) return;
+      const vis = [];
+      listEl.querySelectorAll('.cs-f-item').forEach((li) => {
+        li.classList.remove('cs-span-full');
+        if (!li.hidden) vis.push(li);
+      });
+      if (vis.length % 2 === 1) vis[vis.length - 1].classList.add('cs-span-full');
+    };
+    if (qmList) balanceOddGrid(qmList);
+
+    let laVis = 0;
+    if (laBox) {
+      const showLa = tier === 'all' || tier === 'la';
+      laBox.hidden = !showLa;
+      if (showLa) {
+        const laList = laBox.querySelector('.cs-la-list');
+        laVis = laBox.querySelectorAll('.cs-f-item').length;
+        balanceOddGrid(laList);
+      }
+    }""",
+        "applyCheatsheetFilters balanceOddGrid",
+    )
+
+    # Ensure extractFormulaLine formats structured card (title + eq lines + bullet points) cleanly without duplicate tier badge
+    app_js = must_replace(
+        app_js,
+        """function extractFormulaLine(li) {
+  const tierEl = li.querySelector('.cs-tier');
+  const tierTag = tierEl ? '[' + tierEl.textContent.trim() + '] ' : '';
+  const body = li.querySelector('.cs-f-body') || li;
+  const parts = [];
+  const walk = (node) => {
+    if (node.nodeType === 3) {
+      parts.push(node.nodeValue);
+    } else if (node.nodeType === 1) {
+      if (node.classList && node.classList.contains('cs-q-refs')) return;
+      if (node.classList && node.classList.contains('katex') && node.dataset.tex) {
+        parts.push('$' + node.dataset.tex + '$');
+      } else {
+        node.childNodes.forEach(walk);
+      }
+    }
+  };
+  body.childNodes.forEach(walk);
+  const line = parts.join('').replace(/\\s+/g, ' ').trim();
+  if (line) return '- ' + tierTag + line;
+  const texNodes = li.querySelectorAll('.katex[data-tex]');
+  if (texNodes.length) {
+    return '- ' + tierTag + Array.from(texNodes).map((k) => '$' + k.dataset.tex + '$').join(' ');
+  }
+  return '';
+}""",
+        """function extractFormulaLine(li) {
+  const tierEl = li.querySelector('.cs-tier');
+  const tierTag = tierEl ? '[' + tierEl.textContent.trim() + '] ' : '';
+  const body = li.querySelector('.cs-f-body') || li;
+  const readInline = (root) => {
+    const segs = [];
+    const walk = (node) => {
+      if (node.nodeType === 3) {
+        segs.push(node.nodeValue);
+      } else if (node.nodeType === 1) {
+        if (node.classList && (node.classList.contains('cs-q-refs') || node.classList.contains('cs-tier'))) return;
+        if (node.classList && node.classList.contains('katex') && node.dataset.tex) {
+          segs.push('$' + node.dataset.tex.replace(/^\\\\displaystyle\\s+/, '') + '$');
+        } else {
+          node.childNodes.forEach(walk);
+        }
+      }
+    };
+    root.childNodes.forEach(walk);
+    return segs.join('').replace(/\\s+/g, ' ').trim();
+  };
+  const titleEl = body.querySelector('.cs-f-title');
+  const eqLines = Array.from(body.querySelectorAll('.cs-eq-line')).map(readInline).filter(Boolean);
+  const ptLines = Array.from(body.querySelectorAll('.cs-pt-list li')).map(readInline).filter(Boolean);
+  if (titleEl && (eqLines.length || ptLines.length)) {
+    const head = readInline(titleEl);
+    const tail = [eqLines.join('；'), ptLines.join('；')].filter(Boolean).join(' — ');
+    return '- ' + tierTag + head + (tail ? '：' + tail : '');
+  }
+  const line = readInline(body);
+  if (line) return '- ' + tierTag + line;
+  const texNodes = li.querySelectorAll('.katex[data-tex]');
+  if (texNodes.length) {
+    return '- ' + tierTag + Array.from(texNodes).map((k) => '$' + k.dataset.tex.replace(/^\\\\displaystyle\\s+/, '') + '$').join(' ');
+  }
+  return '';
+}""",
+        "extractFormulaLine structured card format",
+    )
+
     # Stamp data-tex on every KaTeX span rendered by auto-render so click-to-copy & formula extraction match qm.html 100%
     app_js = must_replace(
         app_js,
@@ -2653,7 +3026,7 @@ function normalizeChapterNum(val) {
     el.querySelectorAll('.katex').forEach((k) => {
       if (!k.dataset.tex) {
         const ann = k.querySelector('annotation[encoding="application/x-tex"]');
-        if (ann && ann.textContent) k.dataset.tex = ann.textContent.trim();
+        if (ann && ann.textContent) k.dataset.tex = ann.textContent.trim().replace(/^\\\\displaystyle\\s+/, '');
       }
     });
   } catch (e) {}""",
@@ -3064,6 +3437,7 @@ function normalizeChapterNum(val) {
           <button type="button" class="cs-f-btn" data-tier="b" onclick="setCsTierFilter('b')"><span class="cs-dot dot-b"></span><span>核心概念</span><span class="cs-f-cnt">{tier_counts['b']}</span></button>
           <button type="button" class="cs-f-btn" data-tier="la" onclick="setCsTierFilter('la')"><span class="cs-dot dot-la"></span><span>数学易错</span><span class="cs-f-cnt">{tier_counts['la']}</span></button>
         </div>
+        <div class="cs-ch-jump" id="csChJump" aria-label="公式总表章节快速跳转">{cs_jump_pills_html}</div>
       </div>
 
       <div id="csEmptyState" class="empty-state">
