@@ -1512,6 +1512,315 @@
   .cs-formulas li:hover { background: var(--surface-hover); }
   .cs-footer { padding-top: var(--sp-3); border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; }
 
+/* LOGIC_GATE_CHART_CSS_START */
+  .gate-ref-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-6) 28px;
+    margin-bottom: var(--sp-6);
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    transition: border-color 180ms var(--ease-emphasized);
+  }
+  .gate-ref-card:hover { border-color: var(--border-strong); }
+  .gate-ref-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    padding-bottom: var(--sp-4);
+    border-bottom: 1px solid var(--border);
+  }
+  .gate-ref-title-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+  }
+  .gate-ref-title-wrap .cs-num { margin-top: 2px; }
+  .gate-ref-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--fg);
+    letter-spacing: -0.015em;
+  }
+  .gate-ref-sub {
+    margin: 4px 0 0 0;
+    font-size: 12.5px;
+    color: var(--fg-secondary);
+    line-height: 1.5;
+  }
+  .gate-ref-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .gate-filter-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface-recessed);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 3px;
+  }
+  .gate-fpill {
+    border: none;
+    background: transparent;
+    color: var(--fg-secondary);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background-color 160ms var(--ease-emphasized), color 160ms var(--ease-emphasized);
+  }
+  .gate-fpill span {
+    font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.72;
+  }
+  .gate-fpill:hover { color: var(--fg); background: var(--surface-hover); }
+  .gate-fpill.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .gate-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+  .gate-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    min-width: 780px;
+  }
+  .gate-table thead th {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--fg-secondary);
+    background: var(--surface-recessed);
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .gate-th-sub {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 400;
+    color: var(--fg-muted);
+    margin-top: 2px;
+  }
+  .gate-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background-color 150ms var(--ease-emphasized);
+  }
+  .gate-table tbody tr:last-child { border-bottom: none; }
+  .gate-table tbody tr:hover { background: var(--surface-hover); }
+  .gate-table tbody td {
+    padding: 11px 14px;
+    vertical-align: middle;
+    color: var(--fg);
+  }
+  .gate-name-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+  .gate-name {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--fg);
+    line-height: 1.3;
+  }
+  .gate-en {
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+    color: var(--fg-muted);
+  }
+  .gate-grp-badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: var(--radius-pill);
+    margin-top: 2px;
+  }
+  .gate-grp-badge.is-basic { background: var(--primary-soft); color: var(--primary); }
+  .gate-grp-badge.is-compound { background: var(--ans-bg); color: var(--ans-fg); border: 1px solid var(--ans-bd); }
+  .gate-grp-badge.is-special { background: var(--kp-bg); color: var(--kp-fg); border: 1px solid var(--kp-bd); }
+  .gate-col-sym, .gate-col-gb { text-align: center; }
+  .gate-svg {
+    display: block;
+    margin: 0 auto;
+    width: 132px;
+    height: 62px;
+    color: var(--fg);
+    overflow: visible;
+  }
+  .gate-svg-gb { width: 124px; height: 62px; }
+  .gate-svg-wide { width: 144px; height: 70px; }
+  .gate-svg-gb.gate-svg-wide { width: 132px; height: 70px; }
+  .gate-body {
+    stroke: currentColor;
+    stroke-width: 2.1;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    fill: var(--surface-recessed);
+  }
+  .gate-arc {
+    stroke: currentColor;
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    fill: none;
+  }
+  .gate-lead {
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+  }
+  .gate-bubble {
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: var(--card-bg);
+  }
+  .gate-pin-lbl {
+    fill: var(--fg);
+    font-family: Georgia, "Times New Roman", "STIX Two Math", serif;
+    font-style: italic;
+    font-weight: 500;
+  }
+  .gate-gb-sym {
+    fill: var(--fg);
+    font-family: var(--font-mono);
+    font-weight: 600;
+  }
+  .gate-expr {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    line-height: 1.6;
+  }
+  .gate-expr .katex[data-tex] {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 150ms var(--ease-emphasized), border-color 150ms var(--ease-emphasized);
+  }
+  .gate-expr .katex[data-tex]:hover {
+    background: var(--primary-soft);
+    border-color: var(--sol-bd);
+  }
+  .gate-expr .katex[data-tex].copied {
+    background: var(--ans-bg);
+    border-color: var(--ans-bd);
+  }
+  .gate-rule-text {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--fg);
+  }
+  .gate-rule-text strong { font-weight: 600; color: var(--fg); }
+  .gate-note {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--fg-secondary);
+    line-height: 1.48;
+  }
+  .gate-note code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: var(--surface-muted);
+    color: var(--fg);
+  }
+  .gate-tag-btn {
+    margin-top: 7px;
+    font-size: 11px !important;
+    padding: 2px 8px !important;
+  }
+  @media (max-width: 900px) {
+    .gate-ref-card { padding: var(--sp-4); border-radius: var(--radius-md); }
+    .gate-table-wrap { border: none; background: transparent; overflow-x: visible; }
+    .gate-table, .gate-table tbody, .gate-table tr, .gate-table td { display: block; width: 100%; min-width: 0; }
+    .gate-table thead { display: none; }
+    .gate-table tbody { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .gate-table tbody tr {
+      background: var(--surface-recessed);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+    .gate-table tbody tr:last-child { border-bottom: 1px solid var(--border); }
+    .gate-table tbody td {
+      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+    }
+    .gate-table tbody td.gate-col-name {
+      padding-top: 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
+    }
+    .gate-name-wrap { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .gate-table tbody td[data-label]::before {
+      content: attr(data-label);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--fg-muted);
+      flex-shrink: 0;
+    }
+    .gate-table tbody td.gate-col-rule {
+      flex-direction: column;
+      align-items: flex-start;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      margin-top: 4px;
+    }
+    .gate-svg { margin: 0 0 0 auto; }
+  }
+  @media print {
+    .gate-ref-card {
+      box-shadow: none !important;
+      border: 1px solid #cbd5e1 !important;
+      padding: 14px !important;
+      break-inside: auto;
+    }
+    .gate-ref-actions { display: none !important; }
+    .gate-table { min-width: 0 !important; }
+    .gate-table tbody tr { break-inside: avoid; page-break-inside: avoid; }
+    .gate-body { fill: #ffffff !important; stroke: #111827 !important; }
+    .gate-bubble { fill: #ffffff !important; stroke: #111827 !important; }
+    .gate-lead, .gate-arc { stroke: #111827 !important; }
+    .gate-pin-lbl, .gate-gb-sym { fill: #111827 !important; }
+    .gate-tag-btn { display: none !important; }
+  }
+/* LOGIC_GATE_CHART_CSS_END */
+
   .lab-dock {
     position: sticky;
     top: 64px;
@@ -6584,6 +6893,430 @@
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>打印</span>
         </button>
       </div>
+<!-- LOGIC_GATE_CHART_START -->
+      <article class="gate-ref-card" id="gateRefCard" aria-label="常用逻辑门图形符号与逻辑表达式总表">
+        <div class="gate-ref-head">
+          <div class="gate-ref-title-wrap">
+            <span class="cs-num">总表</span>
+            <div>
+              <h3 class="gate-ref-title">常用逻辑门图形符号与逻辑表达式总表</h3>
+              <p class="gate-ref-sub">严格对照康华光《电子技术基础·数字部分》第六版（教材主用特征外形符号 × GB/T 4728.12 国标矩形符号）· 点击表达式复制 LaTeX</p>
+            </div>
+          </div>
+          <div class="gate-ref-actions">
+            <div class="gate-filter-pills" role="tablist" aria-label="逻辑门分类筛选">
+              <button type="button" class="gate-fpill active" data-gate-filter="all" onclick="filterGateChart('all', this)">全部 <span>11</span></button>
+              <button type="button" class="gate-fpill" data-gate-filter="basic" onclick="filterGateChart('basic', this)">基本门 <span>3</span></button>
+              <button type="button" class="gate-fpill" data-gate-filter="compound" onclick="filterGateChart('compound', this)">复合门 <span>5</span></button>
+              <button type="button" class="gate-fpill" data-gate-filter="special" onclick="filterGateChart('special', this)">特殊门 <span>3</span></button>
+            </div>
+            <button type="button" class="cs-copy-btn" onclick="copyGateChartFormulas(this)" title="复制全部逻辑门表达式 (Markdown/LaTeX)" aria-label="复制全部逻辑门表达式">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+            <button type="button" class="cs-link" onclick="switchView('lab'); setTimeout(() => jumpToLab('lab-ch1'), 60)">波形仿真 →</button>
+          </div>
+        </div>
+        <div class="gate-table-wrap">
+          <table class="gate-table">
+            <thead>
+              <tr>
+                <th style="width:13.5%">逻辑门</th>
+                <th style="width:18.5%">教材图形符号<span class="gate-th-sub">康华光第六版主用</span></th>
+                <th style="width:17%">国标矩形符号<span class="gate-th-sub">GB/T 4728.12</span></th>
+                <th style="width:26%">逻辑表达式<span class="gate-th-sub">点击复制 LaTeX</span></th>
+                <th style="width:25%">逻辑功能与速记</th>
+              </tr>
+            </thead>
+            <tbody id="gateTableBody">
+              <tr class="gate-row" data-gate-group="basic" data-gate-search="与门 and 基本逻辑门 乘 全1出1 有0出0 &amp;">
+                <td class="gate-col-name">
+                  <div class="gate-name-wrap">
+                    <span class="gate-name">与门</span>
+                    <span class="gate-en">AND</span>
+                    <span class="gate-grp-badge is-basic">基本门</span>
+                  </div>
+                </td>
+                <td class="gate-col-sym" data-label="教材符号"><svg class="gate-svg" viewBox="0 0 132 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="与门 教材图形符号">
+      <line x1="16" y1="21" x2="40" y2="21" class="gate-lead"/>
+      <line x1="16" y1="41" x2="40" y2="41" class="gate-lead"/>
+      <path d="M40 11 H64 A20 20 0 0 1 64 51 H40 Z" class="gate-body"/>
+      <line x1="84" y1="31" x2="108" y2="31" class="gate-lead"/>
+      <text x="12" y="25.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text>
+      <text x="12" y="45.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">B</text>
+      <text x="113" y="35.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+    </svg></td>
+                <td class="gate-col-gb" data-label="国标符号"><svg class="gate-svg gate-svg-gb" viewBox="0 0 124 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="与门 国标矩形符号">
+    <line x1="16" y1="21" x2="38" y2="21" class="gate-lead"/><text x="12" y="25.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text><line x1="16" y1="41" x2="38" y2="41" class="gate-lead"/><text x="12" y="45.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">B</text>
+    <rect x="38" y="10" width="42" height="42" class="gate-body"/>
+    <text x="59" y="36" text-anchor="middle" class="gate-gb-sym" font-size="15">&amp;</text><line x1="80" y1="31" x2="104" y2="31" class="gate-lead"/><text x="108" y="35.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+  </svg></td>
+                <td class="gate-col-expr" data-label="逻辑表达式"><div class="gate-expr"><span class="katex" data-tex="L = A \cdot B = AB"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></div></td>
+                <td class="gate-col-rule" data-label="功能与要点">
+                  <div class="gate-rule-text"><strong>全 1 出 1，有 0 出 0</strong><span class="gate-note">真值 (00/01/10/11)：L = 0, 0, 0, 1</span></div>
+                  <button type="button" class="kp-tag gate-tag-btn" onclick="jumpWithTag('基本逻辑运算')">刷相关题 →</button>
+                </td>
+              </tr>
+              <tr class="gate-row" data-gate-group="basic" data-gate-search="或门 or 基本逻辑门 加 有1出1 全0出0 ≥1">
+                <td class="gate-col-name">
+                  <div class="gate-name-wrap">
+                    <span class="gate-name">或门</span>
+                    <span class="gate-en">OR</span>
+                    <span class="gate-grp-badge is-basic">基本门</span>
+                  </div>
+                </td>
+                <td class="gate-col-sym" data-label="教材符号"><svg class="gate-svg" viewBox="0 0 132 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="或门 教材图形符号">
+      <line x1="16" y1="21" x2="43.2" y2="21" class="gate-lead"/>
+      <line x1="16" y1="41" x2="43.2" y2="41" class="gate-lead"/>
+      <path d="M38 11 H54 C69 11 80 18.5 87 31 C80 43.5 69 51 54 51 H38 C46.5 39.5 46.5 22.5 38 11 Z" class="gate-body"/>
+      <line x1="87" y1="31" x2="108" y2="31" class="gate-lead"/>
+      <text x="12" y="25.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text>
+      <text x="12" y="45.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">B</text>
+      <text x="113" y="35.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+    </svg></td>
+                <td class="gate-col-gb" data-label="国标符号"><svg class="gate-svg gate-svg-gb" viewBox="0 0 124 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="或门 国标矩形符号">
+    <line x1="16" y1="21" x2="38" y2="21" class="gate-lead"/><text x="12" y="25.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text><line x1="16" y1="41" x2="38" y2="41" class="gate-lead"/><text x="12" y="45.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">B</text>
+    <rect x="38" y="10" width="42" height="42" class="gate-body"/>
+    <text x="59" y="36" text-anchor="middle" class="gate-gb-sym" font-size="15">≥1</text><line x1="80" y1="31" x2="104" y2="31" class="gate-lead"/><text x="108" y="35.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+  </svg></td>
+                <td class="gate-col-expr" data-label="逻辑表达式"><div class="gate-expr"><span class="katex" data-tex="L = A + B"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></div></td>
+                <td class="gate-col-rule" data-label="功能与要点">
+                  <div class="gate-rule-text"><strong>有 1 出 1，全 0 出 0</strong><span class="gate-note">真值 (00/01/10/11)：L = 0, 1, 1, 1</span></div>
+                  <button type="button" class="kp-tag gate-tag-btn" onclick="jumpWithTag('基本逻辑运算')">刷相关题 →</button>
+                </td>
+              </tr>
+              <tr class="gate-row" data-gate-group="basic" data-gate-search="非门 not 反相器 基本逻辑门 取反 求非 倒相器 1">
+                <td class="gate-col-name">
+                  <div class="gate-name-wrap">
+                    <span class="gate-name">非门</span>
+                    <span class="gate-en">NOT · 反相器</span>
+                    <span class="gate-grp-badge is-basic">基本门</span>
+                  </div>
+                </td>
+                <td class="gate-col-sym" data-label="教材符号"><svg class="gate-svg" viewBox="0 0 132 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="非门 教材图形符号">
+      <line x1="16" y1="31" x2="44" y2="31" class="gate-lead"/>
+      <polygon points="44,12 44,50 80,31" class="gate-body"/>
+      <circle cx="84.2" cy="31" r="4.2" class="gate-bubble"/>
+      <line x1="88.4" y1="31" x2="108" y2="31" class="gate-lead"/>
+      <text x="12" y="35.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text>
+      <text x="113" y="35.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+    </svg></td>
+                <td class="gate-col-gb" data-label="国标符号"><svg class="gate-svg gate-svg-gb" viewBox="0 0 124 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="非门 国标矩形符号">
+    <line x1="16" y1="31" x2="38" y2="31" class="gate-lead"/><text x="12" y="35.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text>
+    <rect x="38" y="10" width="42" height="42" class="gate-body"/>
+    <text x="59" y="36" text-anchor="middle" class="gate-gb-sym" font-size="15">1</text><circle cx="84" cy="31" r="4" class="gate-bubble"/><line x1="88" y1="31" x2="104" y2="31" class="gate-lead"/><text x="108" y="35.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+  </svg></td>
+                <td class="gate-col-expr" data-label="逻辑表达式"><div class="gate-expr"><span class="katex" data-tex="L = \bar{A}"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8201em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8201em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">A</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span></div></td>
+                <td class="gate-col-rule" data-label="功能与要点">
+                  <div class="gate-rule-text"><strong>入 0 出 1，入 1 出 0</strong><span class="gate-note">输出端小圆圈 ○ 表示逻辑取反（低电平有效）</span></div>
+                  <button type="button" class="kp-tag gate-tag-btn" onclick="jumpWithTag('基本逻辑运算')">刷相关题 →</button>
+                </td>
+              </tr>
+              <tr class="gate-row" data-gate-group="compound" data-gate-search="与非门 nand 复合逻辑门 有0出1 全1出0 德摩根 完备门 74hc00">
+                <td class="gate-col-name">
+                  <div class="gate-name-wrap">
+                    <span class="gate-name">与非门</span>
+                    <span class="gate-en">NAND</span>
+                    <span class="gate-grp-badge is-compound">复合门</span>
+                  </div>
+                </td>
+                <td class="gate-col-sym" data-label="教材符号"><svg class="gate-svg" viewBox="0 0 132 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="与非门 教材图形符号">
+      <line x1="16" y1="21" x2="38" y2="21" class="gate-lead"/>
+      <line x1="16" y1="41" x2="38" y2="41" class="gate-lead"/>
+      <path d="M38 11 H62 A20 20 0 0 1 62 51 H38 Z" class="gate-body"/>
+      <circle cx="86.2" cy="31" r="4.2" class="gate-bubble"/>
+      <line x1="90.4" y1="31" x2="108" y2="31" class="gate-lead"/>
+      <text x="12" y="25.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text>
+      <text x="12" y="45.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">B</text>
+      <text x="113" y="35.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+    </svg></td>
+                <td class="gate-col-gb" data-label="国标符号"><svg class="gate-svg gate-svg-gb" viewBox="0 0 124 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="与非门 国标矩形符号">
+    <line x1="16" y1="21" x2="38" y2="21" class="gate-lead"/><text x="12" y="25.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text><line x1="16" y1="41" x2="38" y2="41" class="gate-lead"/><text x="12" y="45.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">B</text>
+    <rect x="38" y="10" width="42" height="42" class="gate-body"/>
+    <text x="59" y="36" text-anchor="middle" class="gate-gb-sym" font-size="15">&amp;</text><circle cx="84" cy="31" r="4" class="gate-bubble"/><line x1="88" y1="31" x2="104" y2="31" class="gate-lead"/><text x="108" y="35.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+  </svg></td>
+                <td class="gate-col-expr" data-label="逻辑表达式"><div class="gate-expr"><span class="katex" data-tex="L = \overline{AB} = \bar{A} + \bar{B}"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8833em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8833em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span><span style="top:-3.8033em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9034em;vertical-align:-0.0833em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8201em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">A</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8201em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8201em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span></div></td>
+                <td class="gate-col-rule" data-label="功能与要点">
+                  <div class="gate-rule-text"><strong>有 0 出 1，全 1 出 0</strong><span class="gate-note">逻辑完备；等效于输入端带圆圈的或门（气泡推演）</span></div>
+                  <button type="button" class="kp-tag gate-tag-btn" onclick="jumpWithTag('与非门')">刷相关题 →</button>
+                </td>
+              </tr>
+              <tr class="gate-row" data-gate-group="compound" data-gate-search="或非门 nor 复合逻辑门 有1出0 全0出1 德摩根 完备门">
+                <td class="gate-col-name">
+                  <div class="gate-name-wrap">
+                    <span class="gate-name">或非门</span>
+                    <span class="gate-en">NOR</span>
+                    <span class="gate-grp-badge is-compound">复合门</span>
+                  </div>
+                </td>
+                <td class="gate-col-sym" data-label="教材符号"><svg class="gate-svg" viewBox="0 0 132 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="或非门 教材图形符号">
+      <line x1="16" y1="21" x2="41.5" y2="21" class="gate-lead"/>
+      <line x1="16" y1="41" x2="41.5" y2="41" class="gate-lead"/>
+      <path d="M36 11 H51 C66 11 76.5 18.5 83 31 C76.5 43.5 66 51 51 51 H36 C44.5 39.5 44.5 22.5 36 11 Z" class="gate-body"/>
+      <circle cx="87.2" cy="31" r="4.2" class="gate-bubble"/>
+      <line x1="91.4" y1="31" x2="108" y2="31" class="gate-lead"/>
+      <text x="12" y="25.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text>
+      <text x="12" y="45.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">B</text>
+      <text x="113" y="35.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+    </svg></td>
+                <td class="gate-col-gb" data-label="国标符号"><svg class="gate-svg gate-svg-gb" viewBox="0 0 124 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="或非门 国标矩形符号">
+    <line x1="16" y1="21" x2="38" y2="21" class="gate-lead"/><text x="12" y="25.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text><line x1="16" y1="41" x2="38" y2="41" class="gate-lead"/><text x="12" y="45.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">B</text>
+    <rect x="38" y="10" width="42" height="42" class="gate-body"/>
+    <text x="59" y="36" text-anchor="middle" class="gate-gb-sym" font-size="15">≥1</text><circle cx="84" cy="31" r="4" class="gate-bubble"/><line x1="88" y1="31" x2="104" y2="31" class="gate-lead"/><text x="108" y="35.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+  </svg></td>
+                <td class="gate-col-expr" data-label="逻辑表达式"><div class="gate-expr"><span class="katex" data-tex="L = \overline{A + B} = \bar{A}\cdot\bar{B}"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9667em;vertical-align:-0.0833em;"></span><span class="mord katex-overline"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8833em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span><span style="top:-3.8033em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0833em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8201em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8201em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">A</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8201em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8201em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span></div></td>
+                <td class="gate-col-rule" data-label="功能与要点">
+                  <div class="gate-rule-text"><strong>有 1 出 0，全 0 出 1</strong><span class="gate-note">逻辑完备；等效于输入端带圆圈的与门（气泡推演）</span></div>
+                  <button type="button" class="kp-tag gate-tag-btn" onclick="jumpWithTag('或非门')">刷相关题 →</button>
+                </td>
+              </tr>
+              <tr class="gate-row" data-gate-group="compound" data-gate-search="与或非门 aoi and-or-invert 复合逻辑门 ab+cd">
+                <td class="gate-col-name">
+                  <div class="gate-name-wrap">
+                    <span class="gate-name">与或非门</span>
+                    <span class="gate-en">AOI</span>
+                    <span class="gate-grp-badge is-compound">复合门</span>
+                  </div>
+                </td>
+                <td class="gate-col-sym" data-label="教材符号"><svg class="gate-svg gate-svg-wide" viewBox="0 0 148 72" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="与或非门 教材图形符号">
+      <!-- Top AND inputs -->
+      <line x1="15" y1="13" x2="31" y2="13" class="gate-lead"/>
+      <line x1="15" y1="27" x2="31" y2="27" class="gate-lead"/>
+      <!-- Bottom AND inputs -->
+      <line x1="15" y1="45" x2="31" y2="45" class="gate-lead"/>
+      <line x1="15" y1="59" x2="31" y2="59" class="gate-lead"/>
+      <!-- Top AND body -->
+      <path d="M31 7 H47 A13 13 0 0 1 47 33 H31 Z" class="gate-body"/>
+      <!-- Bottom AND body -->
+      <path d="M31 39 H47 A13 13 0 0 1 47 65 H31 Z" class="gate-body"/>
+      <!-- Short internal ties into NOR -->
+      <line x1="60" y1="20" x2="73" y2="20" class="gate-lead"/>
+      <line x1="60" y1="52" x2="73" y2="52" class="gate-lead"/>
+      <line x1="73" y1="20" x2="73" y2="28" class="gate-lead"/>
+      <line x1="73" y1="52" x2="73" y2="44" class="gate-lead"/>
+      <line x1="73" y1="28" x2="81.5" y2="28" class="gate-lead"/>
+      <line x1="73" y1="44" x2="81.5" y2="44" class="gate-lead"/>
+      <!-- NOR body -->
+      <path d="M77 18 H88 C100 18 109 24.5 114 36 C109 47.5 100 54 88 54 H77 C83.5 44 83.5 28 77 18 Z" class="gate-body"/>
+      <circle cx="117.9" cy="36" r="3.9" class="gate-bubble"/>
+      <line x1="121.8" y1="36" x2="133" y2="36" class="gate-lead"/>
+      <text x="11.5" y="17" text-anchor="end" class="gate-pin-lbl" font-size="12">A</text>
+      <text x="11.5" y="31" text-anchor="end" class="gate-pin-lbl" font-size="12">B</text>
+      <text x="11.5" y="49" text-anchor="end" class="gate-pin-lbl" font-size="12">C</text>
+      <text x="11.5" y="63" text-anchor="end" class="gate-pin-lbl" font-size="12">D</text>
+      <text x="136.5" y="40" text-anchor="start" class="gate-pin-lbl" font-size="13">L</text>
+    </svg></td>
+                <td class="gate-col-gb" data-label="国标符号"><svg class="gate-svg gate-svg-gb gate-svg-wide" viewBox="0 0 132 72" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="与或非门 国标矩形符号">
+      <line x1="15" y1="14" x2="32" y2="14" class="gate-lead"/>
+      <line x1="15" y1="28" x2="32" y2="28" class="gate-lead"/>
+      <line x1="15" y1="44" x2="32" y2="44" class="gate-lead"/>
+      <line x1="15" y1="58" x2="32" y2="58" class="gate-lead"/>
+      <rect x="32" y="8" width="28" height="26" class="gate-body"/>
+      <rect x="32" y="38" width="28" height="26" class="gate-body"/>
+      <rect x="60" y="8" width="32" height="56" class="gate-body"/>
+      <text x="46" y="26" text-anchor="middle" class="gate-gb-sym" font-size="13.5">&amp;</text>
+      <text x="46" y="56" text-anchor="middle" class="gate-gb-sym" font-size="13.5">&amp;</text>
+      <text x="76" y="41" text-anchor="middle" class="gate-gb-sym" font-size="13.5">≥1</text>
+      <circle cx="96.2" cy="36" r="3.9" class="gate-bubble"/>
+      <line x1="100.1" y1="36" x2="114" y2="36" class="gate-lead"/>
+      <text x="11.5" y="18" text-anchor="end" class="gate-pin-lbl" font-size="12">A</text>
+      <text x="11.5" y="32" text-anchor="end" class="gate-pin-lbl" font-size="12">B</text>
+      <text x="11.5" y="48" text-anchor="end" class="gate-pin-lbl" font-size="12">C</text>
+      <text x="11.5" y="62" text-anchor="end" class="gate-pin-lbl" font-size="12">D</text>
+      <text x="118" y="40" text-anchor="start" class="gate-pin-lbl" font-size="13">L</text>
+    </svg></td>
+                <td class="gate-col-expr" data-label="逻辑表达式"><div class="gate-expr"><span class="katex" data-tex="L = \overline{AB + CD}"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9667em;vertical-align:-0.0833em;"></span><span class="mord katex-overline"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8833em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span></span></span><span style="top:-3.8033em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0833em;"><span></span></span></span></span></span></span></span></span></div></td>
+                <td class="gate-col-rule" data-label="功能与要点">
+                  <div class="gate-rule-text"><strong>先与、再或、最后取非</strong><span class="gate-note">CMOS 下拉网络为两串联支路并联，常用作多路选择与复合门</span></div>
+                  <button type="button" class="kp-tag gate-tag-btn" onclick="jumpWithTag('CMOS 复合门')">刷相关题 →</button>
+                </td>
+              </tr>
+              <tr class="gate-row" data-gate-group="compound" data-gate-search="异或门 xor 复合逻辑门 模2加 半加器 相异出1 相同出0 =1">
+                <td class="gate-col-name">
+                  <div class="gate-name-wrap">
+                    <span class="gate-name">异或门</span>
+                    <span class="gate-en">XOR</span>
+                    <span class="gate-grp-badge is-compound">复合门</span>
+                  </div>
+                </td>
+                <td class="gate-col-sym" data-label="教材符号"><svg class="gate-svg" viewBox="0 0 132 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="异或门 教材图形符号">
+      <!-- Outer detached concave arc + leads crossing to inner body (exact match to 图题 4.1.7) -->
+      <line x1="16" y1="21" x2="46.5" y2="21" class="gate-lead"/>
+      <line x1="16" y1="41" x2="46.5" y2="41" class="gate-lead"/>
+      <path d="M35 11 C43.5 22.5 43.5 39.5 35 51" class="gate-arc"/>
+      <path d="M41.5 11 H56.5 C71.5 11 82 18.5 89 31 C82 43.5 71.5 51 56.5 51 H41.5 C50 39.5 50 22.5 41.5 11 Z" class="gate-body"/>
+      <line x1="89" y1="31" x2="108" y2="31" class="gate-lead"/>
+      <text x="12" y="25.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text>
+      <text x="12" y="45.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">B</text>
+      <text x="113" y="35.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+    </svg></td>
+                <td class="gate-col-gb" data-label="国标符号"><svg class="gate-svg gate-svg-gb" viewBox="0 0 124 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="异或门 国标矩形符号">
+    <line x1="16" y1="21" x2="38" y2="21" class="gate-lead"/><text x="12" y="25.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text><line x1="16" y1="41" x2="38" y2="41" class="gate-lead"/><text x="12" y="45.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">B</text>
+    <rect x="38" y="10" width="42" height="42" class="gate-body"/>
+    <text x="59" y="36" text-anchor="middle" class="gate-gb-sym" font-size="14">=1</text><line x1="80" y1="31" x2="104" y2="31" class="gate-lead"/><text x="108" y="35.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+  </svg></td>
+                <td class="gate-col-expr" data-label="逻辑表达式"><div class="gate-expr"><span class="katex" data-tex="L = A \oplus B = \bar{A}B + A\bar{B}"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊕</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.9034em;vertical-align:-0.0833em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8201em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">A</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8201em;"></span><span class="mord mathnormal">A</span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8201em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span></div></td>
+                <td class="gate-col-rule" data-label="功能与要点">
+                  <div class="gate-rule-text"><strong>相异出 1，相同出 0</strong><span class="gate-note">模 2 加（奇校验）；<span class="katex" data-tex="A\oplus 0=A,\; A\oplus 1=\bar{A}"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊕</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">A</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊕</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8201em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8201em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">A</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span></span></div>
+                  <button type="button" class="kp-tag gate-tag-btn" onclick="jumpWithTag('逻辑图转表达式')">刷相关题 →</button>
+                </td>
+              </tr>
+              <tr class="gate-row" data-gate-group="compound" data-gate-search="同或门 xnor 异或非门 复合逻辑门 相同出1 相异出0 偶校验 =">
+                <td class="gate-col-name">
+                  <div class="gate-name-wrap">
+                    <span class="gate-name">同或门</span>
+                    <span class="gate-en">XNOR · 异或非门</span>
+                    <span class="gate-grp-badge is-compound">复合门</span>
+                  </div>
+                </td>
+                <td class="gate-col-sym" data-label="教材符号"><svg class="gate-svg" viewBox="0 0 132 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同或门 教材图形符号">
+      <!-- Exact match to 康华光图题 1.6.3 top-right XNOR -->
+      <line x1="16" y1="21" x2="44.5" y2="21" class="gate-lead"/>
+      <line x1="16" y1="41" x2="44.5" y2="41" class="gate-lead"/>
+      <path d="M33 11 C41.5 22.5 41.5 39.5 33 51" class="gate-arc"/>
+      <path d="M39.5 11 H53.5 C68 11 78.5 18.5 85 31 C78.5 43.5 68 51 53.5 51 H39.5 C48 39.5 48 22.5 39.5 11 Z" class="gate-body"/>
+      <circle cx="89.2" cy="31" r="4.2" class="gate-bubble"/>
+      <line x1="93.4" y1="31" x2="108" y2="31" class="gate-lead"/>
+      <text x="12" y="25.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text>
+      <text x="12" y="45.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">B</text>
+      <text x="113" y="35.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+    </svg></td>
+                <td class="gate-col-gb" data-label="国标符号"><svg class="gate-svg gate-svg-gb" viewBox="0 0 124 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同或门 国标矩形符号">
+    <line x1="16" y1="21" x2="38" y2="21" class="gate-lead"/><text x="12" y="25.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text><line x1="16" y1="41" x2="38" y2="41" class="gate-lead"/><text x="12" y="45.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">B</text>
+    <rect x="38" y="10" width="42" height="42" class="gate-body"/>
+    <text x="59" y="36" text-anchor="middle" class="gate-gb-sym" font-size="16">=</text><line x1="80" y1="31" x2="104" y2="31" class="gate-lead"/><text x="108" y="35.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+  </svg></td>
+                <td class="gate-col-expr" data-label="逻辑表达式"><div class="gate-expr"><span class="katex" data-tex="\begin{aligned} L &amp;= A \odot B = \overline{A \oplus B} \\ &amp;= AB + \bar{A}\bar{B} \end{aligned}"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.7433em;vertical-align:-1.1217em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6217em;"><span style="top:-3.7383em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">L</span></span></span><span style="top:-2.2383em;"><span class="pstrut" style="height:3em;"></span><span class="mord"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1217em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6217em;"><span style="top:-3.7383em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊙</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord katex-overline"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8833em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊕</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span><span style="top:-3.8033em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0833em;"><span></span></span></span></span></span></span></span><span style="top:-2.2383em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8201em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">A</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8201em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1217em;"><span></span></span></span></span></span></span></span></span></span></span></div></td>
+                <td class="gate-col-rule" data-label="功能与要点">
+                  <div class="gate-rule-text"><strong>相同出 1，相异出 0</strong><span class="gate-note">2 输入同或即异或非；教材国标框内标 <code>=</code>（或 <code>=1</code> 加圈）</span></div>
+                  <button type="button" class="kp-tag gate-tag-btn" onclick="jumpWithTag('同或门')">刷相关题 →</button>
+                </td>
+              </tr>
+              <tr class="gate-row" data-gate-group="special" data-gate-search="od 门 oc 门 与非门 开漏 漏极开路 集电极开路 线与 上拉电阻 74hc03 特殊门">
+                <td class="gate-col-name">
+                  <div class="gate-name-wrap">
+                    <span class="gate-name">OD 门</span>
+                    <span class="gate-en">开漏与非门 · 74HC03</span>
+                    <span class="gate-grp-badge is-special">特殊门</span>
+                  </div>
+                </td>
+                <td class="gate-col-sym" data-label="教材符号"><svg class="gate-svg" viewBox="0 0 132 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OD 门 教材图形符号">
+      <!-- Exact match to 康华光图题 3.3.4 (74HC03 NAND with open-drain diamond+bar inside) -->
+      <line x1="16" y1="21" x2="36" y2="21" class="gate-lead"/>
+      <line x1="16" y1="41" x2="36" y2="41" class="gate-lead"/>
+      <path d="M36 10 H62 A21 21 0 0 1 62 52 H36 Z" class="gate-body"/>
+      
+  <polygon points="64,22.5 69,29.5 64,36.5 59,29.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="miter"/>
+  <line x1="58" y1="39" x2="70" y2="39" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+
+      <circle cx="87.2" cy="31" r="4.2" class="gate-bubble"/>
+      <line x1="91.4" y1="31" x2="108" y2="31" class="gate-lead"/>
+      <text x="12" y="25.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text>
+      <text x="12" y="45.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">B</text>
+      <text x="113" y="35.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+    </svg></td>
+                <td class="gate-col-gb" data-label="国标符号"><svg class="gate-svg gate-svg-gb" viewBox="0 0 124 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OD 门 国标矩形符号">
+    <line x1="16" y1="21" x2="38" y2="21" class="gate-lead"/><text x="12" y="25.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text><line x1="16" y1="41" x2="38" y2="41" class="gate-lead"/><text x="12" y="45.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">B</text>
+    <rect x="38" y="10" width="42" height="42" class="gate-body"/>
+    <text x="59" y="28" text-anchor="middle" class="gate-gb-sym" font-size="13.5">&amp;</text><polygon points="59,34 63.5,39.5 59,45 54.5,39.5" stroke="currentColor" stroke-width="1.4" fill="none"/><line x1="53.5" y1="47.5" x2="64.5" y2="47.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="84" cy="31" r="4" class="gate-bubble"/><line x1="88" y1="31" x2="104" y2="31" class="gate-lead"/><text x="108" y="35.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+  </svg></td>
+                <td class="gate-col-expr" data-label="逻辑表达式"><div class="gate-expr"><span class="katex" data-tex="\begin{aligned} L &amp;= \overline{AB} \\ L_{\text{线与}} &amp;= L_1 \cdot L_2 \end{aligned}"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:2.7433em;vertical-align:-1.1217em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6217em;"><span style="top:-3.7383em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">L</span></span></span><span style="top:-2.2383em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">线与</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1217em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.6217em;"><span style="top:-3.7383em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8833em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span><span style="top:-3.8033em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span></span></span><span style="top:-2.2383em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1217em;"><span></span></span></span></span></span></span></span></span></span></span></div></td>
+                <td class="gate-col-rule" data-label="功能与要点">
+                  <div class="gate-rule-text"><strong>必须外接上拉电阻 <span class="katex" data-tex="R_p"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></strong><span class="gate-note">内部下划线菱形表示漏极开路（TTL 称 OC 门），支持输出并联「线与」与电平转换</span></div>
+                  <button type="button" class="kp-tag gate-tag-btn" onclick="jumpWithTag('OD 门')">刷相关题 →</button>
+                </td>
+              </tr>
+              <tr class="gate-row" data-gate-group="special" data-gate-search="三态门 ts 三态输出门 三态缓冲器 高阻态 z en 使能 倒三角 总线 特殊门">
+                <td class="gate-col-name">
+                  <div class="gate-name-wrap">
+                    <span class="gate-name">三态输出门</span>
+                    <span class="gate-en">TS · 三态缓冲器</span>
+                    <span class="gate-grp-badge is-special">特殊门</span>
+                  </div>
+                </td>
+                <td class="gate-col-sym" data-label="教材符号"><svg class="gate-svg" viewBox="0 0 132 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三态输出门 教材图形符号">
+      <!-- Textbook three-state buffer with EN control pin and inverted triangle ▽ -->
+      <line x1="16" y1="31" x2="44" y2="31" class="gate-lead"/>
+      <polygon points="44,12 44,50 84,31" class="gate-body"/>
+      
+  <polygon points="50.5,26.5 61.5,26.5 56,36" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+
+      <line x1="84" y1="31" x2="108" y2="31" class="gate-lead"/>
+      <!-- Enable pin EN entering bottom slanted edge -->
+      <line x1="64" y1="40.5" x2="64" y2="54" class="gate-lead"/>
+      <text x="12" y="35.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text>
+      <text x="113" y="35.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+      <text x="70" y="57" text-anchor="start" class="gate-pin-lbl" font-size="11.5">EN</text>
+    </svg></td>
+                <td class="gate-col-gb" data-label="国标符号"><svg class="gate-svg gate-svg-gb" viewBox="0 0 124 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三态输出门 国标矩形符号">
+      <line x1="16" y1="24" x2="38" y2="24" class="gate-lead"/>
+      <line x1="16" y1="42" x2="38" y2="42" class="gate-lead"/>
+      <rect x="38" y="10" width="44" height="42" class="gate-body"/>
+      <text x="53" y="29" text-anchor="middle" class="gate-gb-sym" font-size="14">1</text>
+      <text x="43" y="45.5" text-anchor="start" class="gate-gb-sym" font-size="10.5">EN</text>
+      
+  <polygon points="64.5,19.5 75.5,19.5 70,29" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+
+      <line x1="82" y1="24" x2="104" y2="24" class="gate-lead"/>
+      <text x="12" y="28.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text>
+      <text x="12" y="46.5" text-anchor="end" class="gate-pin-lbl" font-size="11">EN</text>
+      <text x="108" y="28.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+    </svg></td>
+                <td class="gate-col-expr" data-label="逻辑表达式"><div class="gate-expr"><span class="katex" data-tex="L = \begin{cases} A, &amp; EN = 1 \\ Z, &amp; EN = 0 \end{cases}"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="mpunct">,</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mpunct">,</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">1</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></div></td>
+                <td class="gate-col-rule" data-label="功能与要点">
+                  <div class="gate-rule-text"><strong>高/低电平 + 高阻态 <span class="katex" data-tex="Z"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span></span></span></span></strong><span class="gate-note">倒三角 ▽ 为三态标识；低电平使能 <span class="katex" data-tex="\overline{EN}"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8833em;"></span><span class="mord katex-overline"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8833em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span><span style="top:-3.8033em;"><span class="pstrut" style="height:3em;"></span><span class="overline-line" style="border-bottom-width:0.04em;"></span></span></span></span></span></span></span></span></span> 在控端加小圆圈 ○，用于总线分时复用</span></div>
+                  <button type="button" class="kp-tag gate-tag-btn" onclick="jumpWithTag('三态门')">刷相关题 →</button>
+                </td>
+              </tr>
+              <tr class="gate-row" data-gate-group="special" data-gate-search="cmos 传输门 tg 模拟开关 双向开关 高阻态 互补控制 c 特殊门">
+                <td class="gate-col-name">
+                  <div class="gate-name-wrap">
+                    <span class="gate-name">CMOS 传输门</span>
+                    <span class="gate-en">TG · 模拟开关</span>
+                    <span class="gate-grp-badge is-special">特殊门</span>
+                  </div>
+                </td>
+                <td class="gate-col-sym" data-label="教材符号"><svg class="gate-svg" viewBox="0 0 132 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CMOS 传输门 教材图形符号">
+      <!-- Exact match to 康华光图题 3.3.7(d) TG box with complementary C / C-bar control pins -->
+      <line x1="16" y1="31" x2="45" y2="31" class="gate-lead"/>
+      <rect x="45" y="17" width="38" height="28" class="gate-body"/>
+      <text x="64" y="36" text-anchor="middle" class="gate-gb-sym" font-size="14.5">TG</text>
+      <line x1="83" y1="31" x2="108" y2="31" class="gate-lead"/>
+      <!-- Top inverted control C-bar -->
+      <circle cx="64" cy="13.2" r="3.6" class="gate-bubble"/>
+      <line x1="64" y1="2.5" x2="64" y2="9.6" class="gate-lead"/>
+      <!-- Bottom direct control C -->
+      <line x1="64" y1="45" x2="64" y2="57.5" class="gate-lead"/>
+      <text x="12" y="35.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text>
+      <text x="113" y="35.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+      <text x="73" y="14.5" text-anchor="start" class="gate-pin-lbl" font-size="11.5">C</text>
+      <line x1="73" y1="3.5" x2="81" y2="3.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+      <text x="73" y="58.5" text-anchor="start" class="gate-pin-lbl" font-size="11.5">C</text>
+    </svg></td>
+                <td class="gate-col-gb" data-label="国标符号"><svg class="gate-svg gate-svg-gb" viewBox="0 0 124 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CMOS 传输门 双向对向三角符号">
+      <!-- Standard bidirectional bowtie TG symbol (also shown in textbook Ch 3) -->
+      <line x1="16" y1="31" x2="39" y2="31" class="gate-lead"/>
+      <line x1="60" y1="4" x2="60" y2="57" class="gate-lead"/>
+      <polygon points="39,19 39,43 60,31" class="gate-body"/>
+      <polygon points="81,19 81,43 60,31" class="gate-body"/>
+      <line x1="81" y1="31" x2="104" y2="31" class="gate-lead"/>
+      <circle cx="60" cy="21" r="3.4" class="gate-bubble"/>
+      <text x="12" y="35.5" text-anchor="end" class="gate-pin-lbl" font-size="13.5">A</text>
+      <text x="108" y="35.5" text-anchor="start" class="gate-pin-lbl" font-size="13.5">L</text>
+      <text x="68" y="14.5" text-anchor="start" class="gate-pin-lbl" font-size="11.5">C</text>
+      <line x1="68" y1="3.5" x2="76" y2="3.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+      <text x="68" y="58" text-anchor="start" class="gate-pin-lbl" font-size="11.5">C</text>
+    </svg></td>
+                <td class="gate-col-expr" data-label="逻辑表达式"><div class="gate-expr"><span class="katex" data-tex="L = \begin{cases} A, &amp; C = 1,\;\bar{C}=0 \\ Z, &amp; C = 0,\;\bar{C}=1 \end{cases}"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="mpunct">,</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mpunct">,</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8201em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8201em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></div></td>
+                <td class="gate-col-rule" data-label="功能与要点">
+                  <div class="gate-rule-text"><strong>PMOS + NMOS 并联双向开关</strong><span class="gate-note">互补控端 <span class="katex" data-tex="C=1,\bar{C}=0"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1.0145em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord katex-accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8201em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1667em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> 时双向低阻导通，<span class="katex" data-tex="A\leftrightarrow L"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">↔</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span></span></span></span> 可互换</span></div>
+                  <button type="button" class="kp-tag gate-tag-btn" onclick="jumpWithTag('传输门')">刷相关题 →</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+<!-- LOGIC_GATE_CHART_END -->
       <div class="cs-grid">
 
       <article class="cs-card" data-cs-ch="1" data-cs-search="第 1 章 数字逻辑概论 基本逻辑运算与波形分析 复合逻辑门（与非/或非/异或/同或） 由逻辑图列逻辑函数式 德·摩根定律与代数化简 与非门 或非门 波形分析 基本逻辑运算 逻辑图转表达式 同或门 德·摩根定律 代数化简 基本与复合运算： l 与非 ​ = a b , l 或非 ​ = a + b ​ 异或与同或： a ⊕ b = a ˉ b + a b ˉ , a ⊙ b = a ⊕ b ​ = a b + a ˉ b ˉ 德·摩根定理： a ⋅ b = a ˉ + b ˉ , a + b ​ = a ˉ ⋅ b ˉ 常用吸收律： a + a b = a , a + a ˉ b = a + b , a b + a ˉ c + b c = a b + a ˉ c">
@@ -8781,6 +9514,56 @@ function updateLabScrollSpy() {
   setActiveLabPill(activeId);
 }
 
+/* LOGIC_GATE_CHART_JS_START */
+let activeGateFilter = 'all';
+function filterGateChart(group, btn) {
+  activeGateFilter = group || 'all';
+  document.querySelectorAll('.gate-fpill').forEach((b) => {
+    b.classList.toggle('active', b.dataset.gateFilter === activeGateFilter);
+  });
+  syncGateChartVisibility();
+}
+function syncGateChartVisibility(terms) {
+  const card = document.getElementById('gateRefCard');
+  if (!card) return 0;
+  const searchTerms = Array.isArray(terms) ? terms : ((state.search || '').trim().toLowerCase().split(/\s+/).filter(Boolean));
+  let visibleRows = 0;
+  card.querySelectorAll('.gate-row').forEach((tr) => {
+    const grpOk = activeGateFilter === 'all' || tr.dataset.gateGroup === activeGateFilter;
+    const hay = tr.dataset.gateSearch || '';
+    const txtOk = !searchTerms.length || searchTerms.every((t) => hay.includes(t));
+    const show = grpOk && txtOk;
+    tr.hidden = !show;
+    if (show) visibleRows++;
+  });
+  // Hide entire chart only when user is actively searching and 0 gate rows match
+  card.hidden = searchTerms.length > 0 && visibleRows === 0;
+  return visibleRows;
+}
+function copyGateChartFormulas(btn) {
+  const lines = [];
+  document.querySelectorAll('#gateTableBody .gate-row:not([hidden])').forEach((tr) => {
+    const name = (tr.querySelector('.gate-name') || {}).textContent || '';
+    const en = (tr.querySelector('.gate-en') || {}).textContent || '';
+    const k = tr.querySelector('.gate-expr .katex[data-tex]');
+    if (name && k && k.dataset.tex) {
+      lines.push('- **' + name + ' (' + en + ')**：$' + k.dataset.tex + '$');
+    }
+  });
+  if (!lines.length) return;
+  const out = '### 常用逻辑门图形符号与逻辑表达式总表（康华光第六版）\n' + lines.join('\n');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(out).then(() => {
+      if (btn) {
+        btn.classList.add('copied');
+        setTimeout(() => btn.classList.remove('copied'), 1300);
+      }
+      showToast('已复制全部逻辑门表达式 (Markdown/LaTeX)', 'ok');
+    }).catch(() => {});
+  }
+}
+/* LOGIC_GATE_CHART_JS_END */
+
 function copyChapterFormulas(chNum, btn) {
   const card = document.querySelector('.cs-card[data-cs-ch="' + chNum + '"]');
   if (!card) return;
@@ -9450,8 +10233,9 @@ function applyFilters() {
     card.hidden = !ok;
     if (ok) csVisible++;
   });
+  const gateVisible = typeof syncGateChartVisibility === 'function' ? syncGateChartVisibility(terms) : 0;
   const csEmpty = document.getElementById('csEmptyState');
-  if (csEmpty) csEmpty.style.display = csVisible === 0 ? 'block' : 'none';
+  if (csEmpty) csEmpty.style.display = (csVisible === 0 && gateVisible === 0) ? 'block' : 'none';
   const csSub = document.getElementById('csHeroSub');
   if (csSub) {
     csSub.textContent = terms.length
@@ -12272,7 +13056,7 @@ function exportStandaloneHtml() {
     clone.querySelectorAll('.seg-tab').forEach((b) => b.classList.toggle('active', b.dataset.view === 'review'));
     clone.querySelectorAll('.f-pill').forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
     clone.querySelectorAll('.nav-row').forEach((b) => b.classList.toggle('active', b.dataset.ch === 'all'));
-    clone.querySelectorAll('.cs-card').forEach((c) => c.removeAttribute('hidden'));
+    clone.querySelectorAll('.cs-card, .gate-ref-card, .gate-row').forEach((c) => c.removeAttribute('hidden'));
     clone.querySelectorAll('.ch-thought').forEach((d) => {
       d.setAttribute('open', '');
       d.removeAttribute('data-closing');
@@ -13922,7 +14706,7 @@ function toggleShortcutSheet(force) {
 
 // One-click copy LaTeX on display equations (.math-block[data-tex-block]) and core formula list (.formula-list .katex[data-tex])
 document.addEventListener('click', (e) => {
-  const mb = e.target && e.target.closest ? e.target.closest('.math-block[data-tex-block], .formula-list .katex[data-tex]') : null;
+  const mb = e.target && e.target.closest ? e.target.closest('.math-block[data-tex-block], .formula-list .katex[data-tex], .gate-expr .katex[data-tex]') : null;
   if (mb) {
     if (window.getSelection && String(window.getSelection()).trim()) return;
     const tex = mb.dataset.texBlock || mb.dataset.tex;
@@ -15428,7 +16212,7 @@ function playSubjectEntrance(forceFromHub) {
           ? document.getElementById('view-cheatsheet')
           : document.getElementById('view-lab');
       if (activeView) {
-        const targets = Array.from(activeView.querySelectorAll('.ch-head, .q-card, .page-hero, .cs-card, .lab-jump-dock, .lab-card'))
+        const targets = Array.from(activeView.querySelectorAll('.ch-head, .q-card, .page-hero, .gate-ref-card, .cs-card, .lab-jump-dock, .lab-card'))
           .filter((el) => !el.hidden && !el.closest('[hidden]') && el.offsetParent !== null)
           .slice(0, 6);
         targets.forEach((el, i) => {
