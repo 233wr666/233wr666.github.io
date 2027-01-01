@@ -4,8 +4,8 @@
   "pageTitle": "热力学与统计物理 · 分章节交互式复习工作台",
   "brandTitle": "热力学与统计物理",
   "courseFullName": "热力学与统计物理",
-  "courseDesc": "林宗涵教材 · 83 道期末核心考题（含 16 道 ★ 重点）、全章知识公式总览与 6 项交互物理演示",
-  "textbook": "林宗涵《热力学与统计物理学》",
+  "courseDesc": "林宗涵第 2 版课本分章（Ch 1–4, 6–8）· 83 道期末核心考题（含 16 道 ★ 重点）、公式总览与 6 项物理演示",
+  "textbook": "林宗涵《热力学与统计物理学》（第二版）",
   "theme": "emerald",
   "accentLightBgGrad": "radial-gradient(60% 260px at 50% 0%, rgba(16, 185, 129, 0.06), rgba(20, 184, 166, 0.03) 45%, transparent 100%), #ffffff",
   "storeKey": "thermo_review_state_v1",
@@ -18,13 +18,13 @@
       "ch": 1,
       "title": "热力学的基本概念与基本规律",
       "short": "热力学基本规律",
-      "textbookRef": "林宗涵 第 1 章",
+      "textbookRef": "林宗涵第 2 版 · 第 1 章 (§1.1–§1.13)",
       "chips": [
         "系统分类与平衡态",
         "准静态与绝热过程",
         "热力学第一/二定律",
         "卡诺循环与熵增加原理",
-        "自由能 F 与吉布斯函数 G"
+        "最大功与自由能/吉布斯函数"
       ],
       "formulas": [
         "dU = \\bar{d}Q + \\bar{d}W = TdS - pdV",
@@ -37,13 +37,13 @@
       "ch": 2,
       "title": "均匀系的平衡性质",
       "short": "均匀系平衡性质",
-      "textbookRef": "林宗涵 第 2 章",
+      "textbookRef": "林宗涵第 2 版 · 第 2 章 (§2.1–§2.8)",
       "chips": [
         "麦克斯韦关系",
-        "能态与焓态方程",
-        "Cp − Cv 普遍关系",
-        "焦耳-汤姆孙效应",
-        "特性函数与热辐射"
+        "节流与焦耳-汤姆孙效应",
+        "绝热去磁降温",
+        "热辐射的热力学理论",
+        "气体热力学函数与特性函数"
       ],
       "formulas": [
         "\\left(\\dfrac{\\partial S}{\\partial V}\\right)_T = \\left(\\dfrac{\\partial p}{\\partial T}\\right)_V,\\quad \\left(\\dfrac{\\partial S}{\\partial p}\\right)_T = -\\left(\\dfrac{\\partial V}{\\partial T}\\right)_p",
@@ -54,96 +54,94 @@
     },
     {
       "ch": 3,
-      "title": "平衡判据、相变与多元系",
-      "short": "平衡判据与相变多元系",
-      "textbookRef": "林宗涵 第 3–4 章",
+      "title": "相变的热力学理论",
+      "short": "相变的热力学理论",
+      "textbookRef": "林宗涵第 2 版 · 第 3 章 (§3.1–§3.10)",
       "chips": [
         "热动平衡判据",
-        "开系与化学势",
-        "相图与克拉珀龙方程",
-        "麦克斯韦等面积法则",
-        "吉布斯相律与第三定律"
+        "粒子数可变系统与化学势",
+        "平衡稳定性条件",
+        "单元系复相平衡与克拉珀龙方程",
+        "范德瓦尔斯等温线与埃伦费斯特方程"
       ],
       "formulas": [
-        "dU = TdS - pdV + \\sum_i \\mu_i dn_i,\\quad J = F - \\mu n = -pV",
+        "dU = TdS - pdV + \\mu dn,\\quad J = F - \\mu n = -pV",
+        "\\delta S \\le 0\\ (U,V),\\quad \\delta F \\ge 0\\ (T,V),\\quad \\delta G \\ge 0\\ (T,p)",
         "\\dfrac{dp}{dT} = \\dfrac{L}{T(v^\\beta - v^\\alpha)},\\quad \\int_{v_A}^{v_B}(p - p_A)\\,dv = 0",
-        "f = k + 2 - \\varphi,\\quad \\sum_i \\nu_i \\mu_i = 0,\\quad \\prod_i p_i^{\\nu_i} = K_p(T)",
-        "SdT - Vdp + \\sum_i n_i d\\mu_i = 0,\\quad \\lim_{T\\to 0}(\\Delta S)_T = 0"
+        "\\dfrac{dp}{dT} = \\dfrac{\\Delta c_p}{Tv\\,\\Delta\\alpha} = \\dfrac{\\Delta\\alpha}{\\Delta\\kappa_T}\\ (\\text{二级相变})"
       ]
     },
     {
       "ch": 4,
-      "title": "统计基本概念与近独立分布",
-      "short": "统计基础与三大分布",
-      "textbookRef": "林宗涵 第 6–7 章",
+      "title": "多元系的复相平衡与化学平衡 热力学第三定律",
+      "short": "多元系与第三定律",
+      "textbookRef": "林宗涵第 2 版 · 第 4 章 (§4.1–§4.7)",
       "chips": [
-        "相空间与态密度",
-        "等概率原理",
-        "三种微观状态数",
-        "三大最概然分布",
-        "经典极限与非简并条件"
+        "多元均匀系基本微分方程",
+        "多元系复相平衡与吉布斯相律",
+        "化学平衡与质量作用定律",
+        "混合理想气体与吉布斯佯谬",
+        "能斯特定理与热力学第三定律"
       ],
       "formulas": [
-        "D_{1\\text{D}}(\\varepsilon)d\\varepsilon = \\dfrac{L}{h}(2m)^{1/2}\\varepsilon^{-1/2}d\\varepsilon,\\quad D_{2\\text{D}}(\\varepsilon)d\\varepsilon = \\dfrac{2\\pi m L^2}{h^2}d\\varepsilon",
-        "D_{3\\text{D}}(\\varepsilon)d\\varepsilon = \\dfrac{2\\pi V}{h^3}(2m)^{3/2}\\varepsilon^{1/2}d\\varepsilon\\ (\\text{不计自旋})",
-        "a_l^{\\text{M.B.}} = \\omega_l e^{-\\alpha - \\beta\\varepsilon_l},\\quad a_l^{\\text{B.E./F.D.}} = \\dfrac{\\omega_l}{e^{\\alpha+\\beta\\varepsilon_l}\\mp 1}",
-        "S = k\\ln\\Omega,\\quad e^\\alpha \\gg 1 \\iff n\\lambda^3 \\ll 1\\ \\left(\\lambda = \\dfrac{h}{\\sqrt{2\\pi mkT}}\\right)"
-      ]
-    },
-    {
-      "ch": 5,
-      "title": "玻耳兹曼统计与热容理论",
-      "short": "玻耳兹曼统计与热容",
-      "textbookRef": "林宗涵 第 7 章",
-      "chips": [
-        "配分函数 Z₁",
-        "麦克斯韦分布与泻流",
-        "能量均分定理",
-        "双原子气体热容",
-        "爱因斯坦固体模型"
-      ],
-      "formulas": [
-        "U = -N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta},\\quad Y = -\\dfrac{N}{\\beta}\\dfrac{\\partial\\ln Z_1}{\\partial y},\\quad F = -NkT\\ln Z_1",
-        "v_m = \\sqrt{\\dfrac{2kT}{m}},\\quad \\bar{v} = \\sqrt{\\dfrac{8kT}{\\pi m}},\\quad v_s = \\sqrt{\\dfrac{3kT}{m}},\\quad \\Gamma = \\dfrac{1}{4}n\\bar{v}",
-        "C_V = \\dfrac{3}{2}Nk\\ (\\text{低温}) \\to \\dfrac{5}{2}Nk\\ (\\theta_r \\ll T \\ll \\theta_v) \\to \\dfrac{7}{2}Nk\\ (T \\gg \\theta_v)",
-        "U_{\\text{E}} = \\dfrac{3}{2}N\\hbar\\omega + \\dfrac{3N\\hbar\\omega}{e^{\\beta\\hbar\\omega}-1},\\quad C_{V,\\text{E}} = 3Nk\\left(\\dfrac{\\theta_E}{T}\\right)^2\\dfrac{e^{\\theta_E/T}}{(e^{\\theta_E/T}-1)^2}"
+        "dU = TdS - pdV + \\sum_i \\mu_i dn_i,\\quad SdT - Vdp + \\sum_i n_i d\\mu_i = 0",
+        "f = k + 2 - \\varphi\\ (\\text{无化学反应}),\\quad \\mu_i^\\alpha = \\mu_i^\\beta = \\cdots = \\mu_i^\\varphi",
+        "\\sum_i \\nu_i \\mu_i = 0,\\quad \\prod_i p_i^{\\nu_i} = K_p(T)",
+        "\\lim_{T\\to 0}(\\Delta S)_T = 0,\\quad \\lim_{T\\to 0} C_V = \\lim_{T\\to 0} C_p = \\lim_{T\\to 0}\\alpha = 0"
       ]
     },
     {
       "ch": 6,
-      "title": "玻色统计与费米统计",
-      "short": "玻色与费米统计",
-      "textbookRef": "林宗涵 第 7 章",
+      "title": "统计物理学的基本概念",
+      "short": "统计物理基本概念",
+      "textbookRef": "林宗涵第 2 版 · 第 6 章 (§6.1–§6.4)",
       "chips": [
-        "巨配分函数 Ξ",
-        "弱简并统计关联",
-        "玻色-爱因斯坦凝聚",
-        "普朗克黑体辐射",
-        "强简并自由电子气"
+        "微观状态的经典与量子描写",
+        "相空间与自由粒子态密度",
+        "宏观量的统计性质",
+        "等概率原理"
       ],
       "formulas": [
-        "\\bar{N} = -\\dfrac{\\partial\\ln\\Xi}{\\partial\\alpha},\\quad U = -\\dfrac{\\partial\\ln\\Xi}{\\partial\\beta},\\quad S = k\\left(\\ln\\Xi - \\alpha\\dfrac{\\partial\\ln\\Xi}{\\partial\\alpha} - \\beta\\dfrac{\\partial\\ln\\Xi}{\\partial\\beta}\\right)",
-        "U(\\omega, T)d\\omega = \\dfrac{V}{\\pi^2 c^3}\\dfrac{\\hbar\\omega^3}{e^{\\hbar\\omega/kT}-1}d\\omega,\\quad \\ln\\Xi_{\\text{光}} = \\dfrac{\\pi^2 V}{45(\\beta\\hbar c)^3}",
-        "T_c = \\dfrac{2\\pi\\hbar^2}{2.612^{2/3}mk}n^{2/3},\\quad \\dfrac{N_0}{N} = 1 - \\left(\\dfrac{T}{T_c}\\right)^{3/2}",
-        "\\mu(0) = \\dfrac{\\hbar^2}{2m}(3\\pi^2 n)^{2/3},\\quad \\bar{v} = \\dfrac{3}{4m}p_F,\\quad C_V^e = Nk\\dfrac{\\pi^2 kT}{2\\mu(0)}"
+        "D_{1\\text{D}}(\\varepsilon)d\\varepsilon = \\dfrac{L}{h}(2m)^{1/2}\\varepsilon^{-1/2}d\\varepsilon,\\quad D_{2\\text{D}}(\\varepsilon)d\\varepsilon = \\dfrac{2\\pi m L^2}{h^2}d\\varepsilon",
+        "D_{3\\text{D}}(\\varepsilon)d\\varepsilon = \\dfrac{2\\pi V}{h^3}(2m)^{3/2}\\varepsilon^{1/2}d\\varepsilon\\ (\\text{不计自旋})",
+        "d\\omega = \\dfrac{d^3\\mathbf{r}\\,d^3\\mathbf{p}}{h^3},\\quad P_s = \\dfrac{1}{\\Omega}\\ (\\text{孤立平衡态等概率原理})"
       ]
     },
     {
       "ch": 7,
-      "title": "统计系综理论与涨落",
-      "short": "系综理论与涨落",
-      "textbookRef": "林宗涵 第 8、11 章",
+      "title": "近独立子系组成的系统",
+      "short": "近独立子系系统",
+      "textbookRef": "林宗涵第 2 版 · 第 7 章 (§7.1–§7.20)",
+      "chips": [
+        "三大统计分布推导 (M.B./B.E./F.D.)",
+        "配分函数与二能级/固体热容 (爱因斯坦/德拜)",
+        "麦克斯韦分布、能量均分与理想气体热容",
+        "玻色-爱因斯坦凝聚 (BEC) 与光子气体",
+        "强简并自由电子气"
+      ],
+      "formulas": [
+        "a_l^{\\text{M.B.}} = \\omega_l e^{-\\alpha - \\beta\\varepsilon_l},\\quad a_l^{\\text{B.E./F.D.}} = \\dfrac{\\omega_l}{e^{\\alpha+\\beta\\varepsilon_l}\\mp 1},\\quad S = k\\ln\\Omega",
+        "U = -N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta},\\quad C_{V,\\text{E}} = 3Nk\\left(\\dfrac{\\theta_E}{T}\\right)^2\\dfrac{e^{\\theta_E/T}}{(e^{\\theta_E/T}-1)^2},\\quad C_{V,\\text{D}} = 3Nk\\dfrac{4\\pi^4}{5}\\left(\\dfrac{T}{\\theta_D}\\right)^3",
+        "e^\\alpha \\gg 1 \\iff n\\lambda^3 \\ll 1,\\quad U(\\omega,T)d\\omega = \\dfrac{V}{\\pi^2 c^3}\\dfrac{\\hbar\\omega^3}{e^{\\hbar\\omega/kT}-1}d\\omega",
+        "T_c = \\dfrac{2\\pi\\hbar^2}{2.612^{2/3}mk}n^{2/3},\\quad \\mu(0) = \\dfrac{\\hbar^2}{2m}(3\\pi^2 n)^{2/3},\\quad C_V^e = Nk\\dfrac{\\pi^2 kT}{2\\mu(0)}"
+      ]
+    },
+    {
+      "ch": 8,
+      "title": "统计系综理论",
+      "short": "统计系综理论",
+      "textbookRef": "林宗涵第 2 版 · 第 8 章 (§8.1–§8.10)",
       "chips": [
         "相空间与刘维尔定理",
         "微正则系综与理想气体熵",
-        "正则系综与德拜 T³ 律",
-        "巨正则系综与表面吸附",
-        "能量与粒子数涨落"
+        "正则系综与能量涨落",
+        "非理想气体位形积分",
+        "巨正则系综、表面吸附与粒子数涨落"
       ],
       "formulas": [
         "\\rho(q,p,t) = \\dfrac{D(q,p,t)}{\\mathcal{N}},\\quad \\dfrac{d\\rho}{dt} = \\dfrac{\\partial\\rho}{\\partial t} + \\{\\rho, H\\} = 0",
-        "S = Nk\\ln\\left[\\dfrac{V}{N}\\left(\\dfrac{4\\pi mE}{3Nh^2}\\right)^{3/2}\\right] + \\dfrac{5}{2}Nk",
-        "Z = \\sum_s e^{-\\beta E_s},\\quad \\overline{(E-\\bar{E})^2} = kT^2 C_V,\\quad C_{V,\\text{D}} = 3Nk\\dfrac{4\\pi^4}{5}\\left(\\dfrac{T}{\\theta_D}\\right)^3",
+        "S = Nk\\ln\\left[\\dfrac{V}{N}\\left(\\dfrac{4\\pi mE}{3Nh^2}\\right)^{3/2}\\right] + \\dfrac{5}{2}Nk\\ (\\text{微正则})",
+        "Z = \\sum_s e^{-\\beta E_s},\\quad F = -kT\\ln Z,\\quad \\overline{(E-\\bar{E})^2} = kT^2 C_V",
         "\\Xi = \\sum_{N=0}^\\infty\\sum_s e^{-\\alpha N - \\beta E_s},\\quad \\dfrac{\\overline{(N-\\bar{N})^2}}{\\bar{N}^2} = \\dfrac{kT}{V}\\kappa_T"
       ]
     }
@@ -430,7 +428,6 @@
     {
       "ch": 3,
       "laSub": "热动平衡边界条件与相变级数辨析",
-      "diagram": "ch3_phase_and_maxwell",
       "items": [
         {
           "id": "f3-1",
@@ -501,6 +498,34 @@
           ]
         },
         {
+          "id": "f3-la1",
+          "tier": "la",
+          "title": "化学势偏导下标极易挖坑",
+          "body": "写出 $\\mu = \\left(\\dfrac{\\partial\\Phi}{\\partial n}\\right)_{\\dots}$ 时，固定变量**必须是该特性函数 $\\Phi$ 的其余自然变量**：$U$ 固定 $(S,V)$（绝不是 $(p,V)$！），$H$ 固定 $(S,p)$，$F$ 固定 $(T,V)$，$G$ 固定 $(T,p)$。",
+          "kw": [
+            "化学势",
+            "自然变量",
+            "偏导下标"
+          ]
+        },
+        {
+          "id": "f3-la2",
+          "tier": "la",
+          "title": "吉布斯判据条件勿写错",
+          "body": "自由能判据条件是**定温定容**（$T,V$ 不变，$\\Delta F > 0$）；吉布斯函数判据条件是**定温定压**（$T,p$ 不变，$\\Delta G > 0$）；熵判据条件是**孤立系**（$U,V$ 不变，$\\Delta S < 0$）。",
+          "kw": [
+            "判据",
+            "定温定压",
+            "定温定容"
+          ]
+        }
+      ]
+    },
+    {
+      "ch": 4,
+      "laSub": "独立组元数计数与第三定律边界",
+      "items": [
+        {
           "id": "f3-6",
           "tier": "s",
           "title": "多元系复相平衡、吉布斯-杜亥姆关系与吉布斯相律",
@@ -539,32 +564,23 @@
           ]
         },
         {
-          "id": "f3-la1",
+          "id": "f4-ch4-la1",
           "tier": "la",
-          "title": "化学势偏导下标极易挖坑",
-          "body": "写出 $\\mu = \\left(\\dfrac{\\partial\\Phi}{\\partial n}\\right)_{\\dots}$ 时，固定变量**必须是该特性函数 $\\Phi$ 的其余自然变量**：$U$ 固定 $(S,V)$（绝不是 $(p,V)$！），$H$ 固定 $(S,p)$，$F$ 固定 $(T,V)$，$G$ 固定 $(T,p)$。",
+          "title": "吉布斯相律独立组元数与热力学第三定律适用前提",
+          "body": "存在 $r$ 个独立化学反应及 $s$ 个附加浓度约束时，独立组元数 $k = c - r - s$，相律写作 $f = (c - r - s) + 2 - \\varphi$。热力学第三定律仅适用于**内部达到完全平衡态的凝聚系**；玻璃态等冻结非平衡态存在剩余熵，经典理想气体在 $T \\to 0$ 失效（须用量子简并统计修正）。",
           "kw": [
-            "化学势",
-            "自然变量",
-            "偏导下标"
-          ]
-        },
-        {
-          "id": "f3-la2",
-          "tier": "la",
-          "title": "吉布斯判据条件勿写错",
-          "body": "自由能判据条件是**定温定容**（$T,V$ 不变，$\\Delta F > 0$）；吉布斯函数判据条件是**定温定压**（$T,p$ 不变，$\\Delta G > 0$）；熵判据条件是**孤立系**（$U,V$ 不变，$\\Delta S < 0$）。",
-          "kw": [
-            "判据",
-            "定温定压",
-            "定温定容"
+            "独立组元数",
+            "相律",
+            "剩余熵",
+            "玻璃态",
+            "第三定律前提"
           ]
         }
       ]
     },
     {
-      "ch": 4,
-      "laSub": "相空间体积元、动量矢量 vs 大小与 1/N! 因子",
+      "ch": 6,
+      "laSub": "相空间体积元与动量矢量 vs 大小 2 倍差",
       "items": [
         {
           "id": "f4-1",
@@ -602,6 +618,36 @@
             "混乱度"
           ]
         },
+        {
+          "id": "f4-la1",
+          "tier": "la",
+          "title": "一维动量区间 p_x~p_x+dp_x 与 大小 p~p+dp 的 2 倍差",
+          "body": "一维自由粒子动量坐标 $p_x \\in (-\\infty,+\\infty)$ 区间 $p_x \\sim p_x + dp_x$ 仅覆盖单方向，量子态数为 $\\dfrac{L}{h}dp_x$；若问动量**大小** $p = |p_x| \\in (p, p+dp)$，含 $\\pm p$ 两个方向，故为 $\\dfrac{2L}{h}dp$！",
+          "kw": [
+            "一维",
+            "动量大小",
+            "2L/h",
+            "L/h"
+          ]
+        },
+        {
+          "id": "f4-la2",
+          "tier": "la",
+          "title": "三维球壳与二维圆环体积元速查",
+          "body": "相空间动量壳层：1D 长度 $2dp$；2D 圆环 $2\\pi p\\,dp$（因 $pdp = m d\\varepsilon$，故二维态密度与能量无关！）；3D 球壳 $4\\pi p^2 dp$（非相对论 $\\varepsilon = p^2/2m$，极端相对论/光子 $\\varepsilon = pc$）。",
+          "kw": [
+            "球壳",
+            "圆环",
+            "态密度",
+            "相空间"
+          ]
+        }
+      ]
+    },
+    {
+      "ch": 7,
+      "laSub": "特征温度冻结判据、高斯/量子积分与简并因子",
+      "items": [
         {
           "id": "f4-4",
           "tier": "s",
@@ -643,37 +689,6 @@
           ]
         },
         {
-          "id": "f4-la1",
-          "tier": "la",
-          "title": "一维动量区间 p_x~p_x+dp_x 与 大小 p~p+dp 的 2 倍差",
-          "body": "一维自由粒子动量坐标 $p_x \\in (-\\infty,+\\infty)$ 区间 $p_x \\sim p_x + dp_x$ 仅覆盖单方向，量子态数为 $\\dfrac{L}{h}dp_x$；若问动量**大小** $p = |p_x| \\in (p, p+dp)$，含 $\\pm p$ 两个方向，故为 $\\dfrac{2L}{h}dp$！",
-          "kw": [
-            "一维",
-            "动量大小",
-            "2L/h",
-            "L/h"
-          ]
-        },
-        {
-          "id": "f4-la2",
-          "tier": "la",
-          "title": "三维球壳与二维圆环体积元速查",
-          "body": "相空间动量壳层：1D 长度 $2dp$；2D 圆环 $2\\pi p\\,dp$（因 $pdp = m d\\varepsilon$，故二维态密度与能量无关！）；3D 球壳 $4\\pi p^2 dp$（非相对论 $\\varepsilon = p^2/2m$，极端相对论/光子 $\\varepsilon = pc$）。",
-          "kw": [
-            "球壳",
-            "圆环",
-            "态密度",
-            "相空间"
-          ]
-        }
-      ]
-    },
-    {
-      "ch": 5,
-      "laSub": "特征温度冻结判据、高斯积分与定域因子",
-      "diagram": "ch5_wall_collision",
-      "items": [
-        {
           "id": "f5-1",
           "tier": "s",
           "title": "单粒子配分函数 Z₁ 与玻耳兹曼热力学量统计表达式",
@@ -686,6 +701,46 @@
             "熵",
             "自由能",
             "玻耳兹曼关系"
+          ]
+        },
+        {
+          "id": "f5-8",
+          "tier": "b",
+          "title": "顺磁性固体在极限条件下的热力学性质",
+          "body": "二态自旋顺磁体：弱场/高温极限（$\\frac{\\mu B}{kT} \\ll 1$）下 $\\tanh x \\approx x$，单位体积熵 $s \\approx nk\\ln 2 = k\\ln 2^n$（微观态数 $2^n$，磁矩完全无序）；强场/低温极限（$\\frac{\\mu B}{kT} \\gg 1$）下 $\\tanh x \\approx 1$，$s \\to 0$（微观态数为 1，自旋完全同向排列，符合热力学第三定律）。",
+          "kw": [
+            "顺磁性",
+            "强场",
+            "弱场",
+            "微观态数"
+          ]
+        },
+        {
+          "id": "f5-7",
+          "tier": "s",
+          "title": "固体热容量的爱因斯坦模型（内能、热容与熵）",
+          "body": "将 $N$ 个原子视为 $3N$ 个同频独立定域线性谐振子（$\\varepsilon_n = (n+\\frac{1}{2})\\hbar\\omega$），单振子配分函数 $Z_1 = \\dfrac{e^{-\\beta\\hbar\\omega/2}}{1 - e^{-\\beta\\hbar\\omega}}$。**内能** $U = \\dfrac{3}{2}N\\hbar\\omega + \\dfrac{3N\\hbar\\omega}{e^{\\beta\\hbar\\omega}-1}$；引入爱因斯坦温度 $\\theta_E = \\hbar\\omega/k$，**热容** $C_V = 3Nk\\left(\\dfrac{\\theta_E}{T}\\right)^2\\dfrac{e^{\\theta_E/T}}{(e^{\\theta_E/T}-1)^2}$；**熵** $S = 3Nk\\left[\\dfrac{\\beta\\hbar\\omega}{e^{\\beta\\hbar\\omega}-1} - \\ln(1 - e^{-\\beta\\hbar\\omega})\\right]$。",
+          "kw": [
+            "爱因斯坦",
+            "固体",
+            "谐振子",
+            "爱因斯坦温度",
+            "热容量",
+            "熵"
+          ]
+        },
+        {
+          "id": "f7-debye",
+          "tier": "s",
+          "title": "固体热容量的德拜模型与低温 T³ 律（§7.6.3）",
+          "body": "将固体视作连续弹性介质（1 支纵波 + 2 支横波），振动态密度 $g(\\omega) = B\\omega^2$，由总自由度 $\\int_0^{\\omega_D} B\\omega^2\\,d\\omega = 3N$ 引入德拜截止频率 $\\omega_D$ 与德拜温度 $\\theta_D = \\hbar\\omega_D/k$。低温极限（$T \\ll \\theta_D$）得**德拜 $T^3$ 律**：$U = U_0 + 3Nk\\dfrac{\\pi^4 T^4}{5\\theta_D^3}$，$C_V = 3Nk\\dfrac{4\\pi^4}{5}\\left(\\dfrac{T}{\\theta_D}\\right)^3$；高温（$T \\gg \\theta_D$）趋于杜隆-珀蒂值 $3Nk$。",
+          "kw": [
+            "德拜模型",
+            "德拜温度",
+            "T3律",
+            "固体热容",
+            "声子",
+            "截止频率"
           ]
         },
         {
@@ -751,61 +806,6 @@
           ]
         },
         {
-          "id": "f5-7",
-          "tier": "s",
-          "title": "固体热容量的爱因斯坦模型（内能、热容与熵）",
-          "body": "将 $N$ 个原子视为 $3N$ 个同频独立定域线性谐振子（$\\varepsilon_n = (n+\\frac{1}{2})\\hbar\\omega$），单振子配分函数 $Z_1 = \\dfrac{e^{-\\beta\\hbar\\omega/2}}{1 - e^{-\\beta\\hbar\\omega}}$。**内能** $U = \\dfrac{3}{2}N\\hbar\\omega + \\dfrac{3N\\hbar\\omega}{e^{\\beta\\hbar\\omega}-1}$；引入爱因斯坦温度 $\\theta_E = \\hbar\\omega/k$，**热容** $C_V = 3Nk\\left(\\dfrac{\\theta_E}{T}\\right)^2\\dfrac{e^{\\theta_E/T}}{(e^{\\theta_E/T}-1)^2}$；**熵** $S = 3Nk\\left[\\dfrac{\\beta\\hbar\\omega}{e^{\\beta\\hbar\\omega}-1} - \\ln(1 - e^{-\\beta\\hbar\\omega})\\right]$。",
-          "kw": [
-            "爱因斯坦",
-            "固体",
-            "谐振子",
-            "爱因斯坦温度",
-            "热容量",
-            "熵"
-          ]
-        },
-        {
-          "id": "f5-8",
-          "tier": "b",
-          "title": "顺磁性固体在极限条件下的热力学性质",
-          "body": "二态自旋顺磁体：弱场/高温极限（$\\frac{\\mu B}{kT} \\ll 1$）下 $\\tanh x \\approx x$，单位体积熵 $s \\approx nk\\ln 2 = k\\ln 2^n$（微观态数 $2^n$，磁矩完全无序）；强场/低温极限（$\\frac{\\mu B}{kT} \\gg 1$）下 $\\tanh x \\approx 1$，$s \\to 0$（微观态数为 1，自旋完全同向排列，符合热力学第三定律）。",
-          "kw": [
-            "顺磁性",
-            "强场",
-            "弱场",
-            "微观态数"
-          ]
-        },
-        {
-          "id": "f5-la1",
-          "tier": "la",
-          "title": "常用高斯积分速查表（计算速率与泻流必备）",
-          "body": "$I_0 = \\int_0^\\infty e^{-\\alpha v^2}dv = \\dfrac{1}{2}\\sqrt{\\dfrac{\\pi}{\\alpha}}$，$I_1 = \\int_0^\\infty v e^{-\\alpha v^2}dv = \\dfrac{1}{2\\alpha}$，$I_2 = \\dfrac{1}{4}\\sqrt{\\dfrac{\\pi}{\\alpha^3}}$，$I_3 = \\dfrac{1}{2\\alpha^2}$，$I_4 = \\dfrac{3}{8}\\sqrt{\\dfrac{\\pi}{\\alpha^5}}$，$I_5 = \\dfrac{1}{\\alpha^3}$。",
-          "kw": [
-            "高斯积分",
-            "泻流",
-            "平均速率"
-          ]
-        },
-        {
-          "id": "f5-la2",
-          "tier": "la",
-          "title": "爱因斯坦固体配分函数勿漏零点能与分母指数",
-          "body": "$Z_1 = \\sum_{n=0}^\\infty e^{-\\beta\\hbar\\omega(n+1/2)} = \\dfrac{e^{-\\beta\\hbar\\omega/2}}{1 - e^{-\\beta\\hbar\\omega}}$（分母是 $e^{-\\beta\\hbar\\omega}$ 而非 $e^{-\\beta\\hbar\\omega/2}$！）；$N$ 个原子对应 **$3N$** 个一维振子，故求 $U, C_V, S$ 时乘以 **$3N$**。",
-          "kw": [
-            "零点能",
-            "3N",
-            "爱因斯坦",
-            "分母"
-          ]
-        }
-      ]
-    },
-    {
-      "ch": 6,
-      "laSub": "化学势符号、光子偏振简并度与电子自旋因子 2",
-      "items": [
-        {
           "id": "f6-1",
           "tier": "s",
           "title": "玻色与费米系统巨配分函数 Ξ 及热力学量",
@@ -870,6 +870,29 @@
           ]
         },
         {
+          "id": "f5-la1",
+          "tier": "la",
+          "title": "常用高斯积分速查表（计算速率与泻流必备）",
+          "body": "$I_0 = \\int_0^\\infty e^{-\\alpha v^2}dv = \\dfrac{1}{2}\\sqrt{\\dfrac{\\pi}{\\alpha}}$，$I_1 = \\int_0^\\infty v e^{-\\alpha v^2}dv = \\dfrac{1}{2\\alpha}$，$I_2 = \\dfrac{1}{4}\\sqrt{\\dfrac{\\pi}{\\alpha^3}}$，$I_3 = \\dfrac{1}{2\\alpha^2}$，$I_4 = \\dfrac{3}{8}\\sqrt{\\dfrac{\\pi}{\\alpha^5}}$，$I_5 = \\dfrac{1}{\\alpha^3}$。",
+          "kw": [
+            "高斯积分",
+            "泻流",
+            "平均速率"
+          ]
+        },
+        {
+          "id": "f5-la2",
+          "tier": "la",
+          "title": "爱因斯坦固体配分函数勿漏零点能与分母指数",
+          "body": "$Z_1 = \\sum_{n=0}^\\infty e^{-\\beta\\hbar\\omega(n+1/2)} = \\dfrac{e^{-\\beta\\hbar\\omega/2}}{1 - e^{-\\beta\\hbar\\omega}}$（分母是 $e^{-\\beta\\hbar\\omega}$ 而非 $e^{-\\beta\\hbar\\omega/2}$！）；$N$ 个原子对应 **$3N$** 个一维振子，故求 $U, C_V, S$ 时乘以 **$3N$**。",
+          "kw": [
+            "零点能",
+            "3N",
+            "爱因斯坦",
+            "分母"
+          ]
+        },
+        {
           "id": "f6-la1",
           "tier": "la",
           "title": "电子与光子态密度中的因子 2 来源不同但数值相同",
@@ -896,8 +919,8 @@
       ]
     },
     {
-      "ch": 7,
-      "laSub": "三种系综宏观约束对照与涨落公式记忆",
+      "ch": 8,
+      "laSub": "三种系综宏观约束对照与热力学极限",
       "items": [
         {
           "id": "f7-1",
@@ -954,15 +977,14 @@
         {
           "id": "f7-5",
           "tier": "s",
-          "title": "实际气体位形积分、第二位力系数与固体德拜 T³ 律",
-          "body": "**实际气体**：$Z = \\dfrac{1}{N!}\\left(\\dfrac{2\\pi m}{\\beta h^2}\\right)^{3N/2}Q$，位形积分 $Q = \\int\\cdots\\int e^{-\\beta\\sum_{i<j}\\phi(r_{ij})}d\\tau_1\\cdots d\\tau_N$，第二位力系数 $B(T) = -\\dfrac{N_A}{2}\\int (e^{-\\beta\\phi(r)}-1)d\\mathbf{r}$。**固体简正振动与德拜模型**：$3N$ 个独立简正坐标，将固体视作连续弹性介质（1 纵波 + 2 横波），引入截止频率 $\\omega_D$（$\\int_0^{\\omega_D}B\\omega^2 d\\omega = 3N$）及德拜温度 $\\theta_D = \\hbar\\omega_D/k$，低温（$T \\ll \\theta_D$）得**德拜 $T^3$ 律**：$U = U_0 + 3Nk\\dfrac{\\pi^4 T^4}{5\\theta_D^3}$，$C_V = 3Nk\\dfrac{4\\pi^4}{5}\\left(\\dfrac{T}{\\theta_D}\\right)^3$。",
+          "title": "非理想气体位形积分与第二位力系数（§8.5）",
+          "body": "经典正则系综下非理想气体配分函数 $Z = \\dfrac{1}{N!}\\left(\\dfrac{2\\pi m}{\\beta h^2}\\right)^{3N/2}Q$，位形积分 $Q = \\int\\cdots\\int e^{-\\beta\\sum_{i<j}\\phi(r_{ij})}d\\tau_1\\cdots d\\tau_N$。稀薄气体按密度展开得第二位力系数 $B_2(T) = -\\dfrac{1}{2}\\int \\left(e^{-\\beta\\phi(r)}-1\\right)d\\mathbf{r}$（摩尔形式 $B(T) = N_A B_2(T)$），对应物态方程 $\\dfrac{pV}{NkT} = 1 + B_2(T)\\dfrac{N}{V} + \\cdots$。",
           "kw": [
+            "非理想气体",
             "位形积分",
             "第二位力系数",
-            "简正坐标",
-            "德拜",
-            "T3律",
-            "德拜温度"
+            "正则系综",
+            "B2"
           ]
         },
         {
@@ -1600,9 +1622,81 @@
       ]
     },
     {
-      "id": "th03-q1",
+      "id": "th03-q7",
       "ch": 3,
       "num": 1,
+      "type": "简述题",
+      "typeKey": "short",
+      "shortTitle": "平衡态的自由能判据",
+      "stem": "写出系统处在平衡态的自由能判据。",
+      "answer": "一个处在**温度和体积不变**条件下的系统，处在稳定平衡态的充要条件是：对于各种可能的有限虚变动，所引起的自由能改变均大于零，即 $\\Delta F > 0$（平衡态自由能取极小值；必要条件 $\\delta F = 0$，稳定充分条件 $\\delta^2 F > 0$）。",
+      "solution": "在等温（$T=T_0$）、等容（$\\Delta V = 0$）条件下，无非体积功时由热力学第二定律（最大功原理）有 $\\Delta F \\le 0$，即一切自发过程都朝自由能减小的方向进行。因此当系统处于稳定平衡态时，任何偏离平衡态的可能虚变动都必使自由能增加：$\\Delta F > 0$。",
+      "points": [
+        "适用条件：$T, V$ 恒定且无非体积功。",
+        "稳定平衡对应全局最小极值，亚稳平衡对应局部极小值，中性平衡 $\\Delta F = 0$。"
+      ],
+      "pitfall": "切记区分“自发过程 $\\Delta F < 0$”与“平衡态虚变动判据 $\\Delta F > 0$”的方向，切勿写反不等号！",
+      "tags": [
+        "自由能判据",
+        "热动平衡判据"
+      ],
+      "formulas": [
+        "f3-1",
+        "f3-la2"
+      ]
+    },
+    {
+      "id": "th03-q8",
+      "ch": 3,
+      "num": 2,
+      "type": "简述题",
+      "typeKey": "short",
+      "shortTitle": "平衡态的吉布斯函数判据",
+      "stem": "写出系统处在平衡态的吉布斯函数判据。",
+      "answer": "一个处在**温度和压强不变**条件下的系统，处在稳定平衡态的充要条件是：对于各种可能的有限虚变动，所引起的吉布斯函数改变均大于零，即 $\\Delta G > 0$（平衡态吉布斯函数取极小值；必要条件 $\\delta G = 0$，稳定充分条件 $\\delta^2 G > 0$）。",
+      "solution": "在等温（$T=T_0$）、等压（$p=p_0$）且无非体积功条件下，系统发生的一切自发过程均朝吉布斯函数减小的方向进行（$\\Delta G \\le 0$）。因此稳定平衡态时 $G$ 达极小值，任何可能的有限虚变动均满足 $\\Delta G > 0$。",
+      "points": [
+        "适用条件：$T, p$ 恒定且无非体积功（相变与化学反应最常用判据）。",
+        "单元/多元复相平衡条件 $\\mu^\\alpha = \\mu^\\beta$ 与化学平衡条件 $\\sum\\nu_i\\mu_i = 0$ 皆由 $\\delta G = 0$ 直接推出。"
+      ],
+      "pitfall": "前提是**温度和压强**不变（$T, p$），绝不是 $p, V$ 不变。",
+      "tags": [
+        "吉布斯函数判据",
+        "热动平衡判据"
+      ],
+      "formulas": [
+        "f3-1",
+        "f3-la2"
+      ]
+    },
+    {
+      "id": "th03-q9",
+      "ch": 3,
+      "num": 3,
+      "type": "简述题",
+      "typeKey": "short",
+      "shortTitle": "平衡态的熵判据",
+      "stem": "写出系统处在平衡态的熵判据。",
+      "answer": "一个处在**内能和体积不变**条件下的孤立系统，处在稳定平衡态的充要条件是：对于各种可能的有限虚变动，所引起的熵变均小于零，即 $\\Delta S < 0$（平衡态熵取极大值；必要条件 $\\delta S = 0$，稳定充分条件 $\\delta^2 S < 0$）。",
+      "solution": "由熵增加原理，孤立系统（$U, V$ 不变）中一切自发过程都朝熵增大的方向进行（$\\Delta S \\ge 0$）。当系统达到稳定平衡态时熵已达极大值，因此对任意可能的有限虚变动，熵必定减小：$\\Delta S < 0$。",
+      "points": [
+        "五大判据中只有熵判据是取**极大值**（虚变动 $\\Delta S < 0$），其余 $U, H, F, G$ 判据均取**极小值**（虚变动 $> 0$）。"
+      ],
+      "pitfall": "虚变动是对平衡态的假想偏离，故熵判据是 $\\Delta S < 0$（与自发过程 $\\Delta S > 0$ 相反）。",
+      "tags": [
+        "熵判据",
+        "热动平衡判据",
+        "孤立系"
+      ],
+      "formulas": [
+        "f1-8",
+        "f3-1"
+      ]
+    },
+    {
+      "id": "th03-q1",
+      "ch": 3,
+      "num": 4,
       "type": "选择题",
       "typeKey": "choice",
       "shortTitle": "化学势偏导表达式辨析",
@@ -1627,7 +1721,7 @@
     {
       "id": "th03-q2",
       "ch": 3,
-      "num": 2,
+      "num": 5,
       "type": "选择题",
       "typeKey": "choice",
       "shortTitle": "均匀开系的热力学基本方程",
@@ -1648,9 +1742,57 @@
       ]
     },
     {
+      "id": "th03-q4",
+      "ch": 3,
+      "num": 6,
+      "type": "填空题",
+      "typeKey": "blank",
+      "shortTitle": "均匀开系的四个热力学微分方程",
+      "stem": "均匀开系的四个基本热力学微分方程为：______________，______________，______________，______________。",
+      "answer": "$dU = TdS - pdV + \\mu dn$，$dH = TdS + Vdp + \\mu dn$，$dG = -SdT + Vdp + \\mu dn$，$dF = -SdT - pdV + \\mu dn$。",
+      "solution": "从 $dU = TdS - pdV + \\mu dn$ 出发，依次对 $H = U + pV$、$F = U - TS$、$G = H - TS$ 取全微分即可写出全部四式，化学势项始终为 $+\\mu dn$。",
+      "points": [
+        "无论变换到 $U, H, F$ 还是 $G$，粒子数项都是相同的 $+\\mu dn$（而巨热力学势 $J = F - \\mu n$ 为 $-nd\\mu$）。"
+      ],
+      "pitfall": "四式中 $\\mu dn$ 项符号全部为正，唯独 $dJ = -SdT - pdV - nd\\mu$ 中是 $-nd\\mu$。",
+      "tags": [
+        "均匀开系",
+        "热力学微分方程",
+        "化学势"
+      ],
+      "formulas": [
+        "f3-3"
+      ]
+    },
+    {
+      "id": "th03-q10",
+      "ch": 3,
+      "num": 7,
+      "type": "推导证明",
+      "typeKey": "proof",
+      "shortTitle": "证明化学势对压强偏导等于偏摩尔体积",
+      "stem": "证明：\n$$\\left(\\dfrac{\\partial \\mu}{\\partial p}\\right)_{T, n} = \\left(\\dfrac{\\partial V}{\\partial n}\\right)_{T, p}$$",
+      "answer": "选 $(T, p, n)$ 为独立变量，由开系吉布斯函数全微分 $dG = -SdT + Vdp + \\mu dn$ 的二阶混合偏导相等即证。",
+      "solution": "**证明**：\n\n选 $T, p, n$ 为独立状态参量。均匀开系吉布斯函数的全微分为：\n$$dG = -SdT + Vdp + \\mu dn$$\n由此得：\n$$\\mu = \\left(\\dfrac{\\partial G}{\\partial n}\\right)_{T, p},\\qquad V = \\left(\\dfrac{\\partial G}{\\partial p}\\right)_{T, n}$$\n因 $G(T, p, n)$ 为状态函数，二阶混合偏导与求导次序无关：\n$$\\left(\\dfrac{\\partial \\mu}{\\partial p}\\right)_{T, n} = \\left[\\dfrac{\\partial}{\\partial p}\\left(\\dfrac{\\partial G}{\\partial n}\\right)_{T, p}\\right]_{T, n} = \\left[\\dfrac{\\partial}{\\partial n}\\left(\\dfrac{\\partial G}{\\partial p}\\right)_{T, n}\\right]_{T, p} = \\left(\\dfrac{\\partial V}{\\partial n}\\right)_{T, p}$$\n证毕。",
+      "points": [
+        "右侧 $\\left(\\frac{\\partial V}{\\partial n}\\right)_{T, p}$ 即偏摩尔体积（单元系中等于摩尔体积 $v$），故单元系直接有 $\\left(\\frac{\\partial\\mu}{\\partial p}\\right)_T = v$。",
+        "同理可得 $\\left(\\frac{\\partial\\mu}{\\partial T}\\right)_{p, n} = -\\left(\\frac{\\partial S}{\\partial n}\\right)_{T, p} = -s$，两式结合即推导出克拉珀龙方程。"
+      ],
+      "pitfall": "独立变量必须选 **$T, p, n$**（对应 $G$ 的自然变量），切勿误写成 $T, V$。",
+      "tags": [
+        "化学势",
+        "吉布斯函数",
+        "开系麦氏关系"
+      ],
+      "formulas": [
+        "f3-3",
+        "f3-4"
+      ]
+    },
+    {
       "id": "th03-q3",
       "ch": 3,
-      "num": 3,
+      "num": 8,
       "type": "填空题",
       "typeKey": "blank",
       "shortTitle": "均匀系平衡条件与稳定性条件",
@@ -1677,32 +1819,9 @@
       }
     },
     {
-      "id": "th03-q4",
-      "ch": 3,
-      "num": 4,
-      "type": "填空题",
-      "typeKey": "blank",
-      "shortTitle": "均匀开系的四个热力学微分方程",
-      "stem": "均匀开系的四个基本热力学微分方程为：______________，______________，______________，______________。",
-      "answer": "$dU = TdS - pdV + \\mu dn$，$dH = TdS + Vdp + \\mu dn$，$dG = -SdT + Vdp + \\mu dn$，$dF = -SdT - pdV + \\mu dn$。",
-      "solution": "从 $dU = TdS - pdV + \\mu dn$ 出发，依次对 $H = U + pV$、$F = U - TS$、$G = H - TS$ 取全微分即可写出全部四式，化学势项始终为 $+\\mu dn$。",
-      "points": [
-        "无论变换到 $U, H, F$ 还是 $G$，粒子数项都是相同的 $+\\mu dn$（而巨热力学势 $J = F - \\mu n$ 为 $-nd\\mu$）。"
-      ],
-      "pitfall": "四式中 $\\mu dn$ 项符号全部为正，唯独 $dJ = -SdT - pdV - nd\\mu$ 中是 $-nd\\mu$。",
-      "tags": [
-        "均匀开系",
-        "热力学微分方程",
-        "化学势"
-      ],
-      "formulas": [
-        "f3-3"
-      ]
-    },
-    {
       "id": "th03-q5",
       "ch": 3,
-      "num": 5,
+      "num": 9,
       "type": "填空题",
       "typeKey": "blank",
       "shortTitle": "单元复相系热量与物质迁移方向",
@@ -1725,130 +1844,9 @@
       ]
     },
     {
-      "id": "th03-q6",
-      "ch": 3,
-      "num": 6,
-      "type": "填空题",
-      "typeKey": "blank",
-      "shortTitle": "多元复相系平衡条件",
-      "stem": "设一多元复相系有 $\\varphi$ 相，每相有 $k$ 组元，组元之间不起化学反应。此系统平衡时必同时满足条件：______________、______________、______________。",
-      "answer": "$T^\\alpha = T^\\beta = \\cdots = T^\\varphi$、$p^\\alpha = p^\\beta = \\cdots = p^\\varphi$、$\\mu_i^\\alpha = \\mu_i^\\beta = \\cdots = \\mu_i^\\varphi\\ (i = 1, 2, \\cdots, k)$。",
-      "solution": "由孤立复合系熵极大（或定温定压总吉布斯函数极小 $\\delta G = \\sum_{\\text{相}}\\sum_i \\mu_i^{\\text{相}}\\delta n_i^{\\text{相}} = 0$，配以各组元总摩尔数守恒 $\\sum_{\\text{相}} \\delta n_i^{\\text{相}} = 0$），即得热平衡、力学平衡以及**每一种组元**在各相中的化学势分别相等。",
-      "points": [
-        "由此平衡条件直接导出吉布斯相律：自由度数 $f = (k+1)\\varphi - (k+2)(\\varphi - 1) = k + 2 - \\varphi$。",
-        "若某组元在某相不存在，则该组元只须满足未出现相的化学势不低于已出现相。"
-      ],
-      "pitfall": "化学势相等是**对同一组元 $i$ 在不同相之间相等**（$\\mu_i^\\alpha = \\mu_i^\\beta$），不同组元之间化学势无需相等。",
-      "tags": [
-        "多元复相系",
-        "相平衡条件",
-        "吉布斯相律"
-      ],
-      "formulas": [
-        "f3-6"
-      ]
-    },
-    {
-      "id": "th03-q7",
-      "ch": 3,
-      "num": 7,
-      "type": "简述题",
-      "typeKey": "short",
-      "shortTitle": "平衡态的自由能判据",
-      "stem": "写出系统处在平衡态的自由能判据。",
-      "answer": "一个处在**温度和体积不变**条件下的系统，处在稳定平衡态的充要条件是：对于各种可能的有限虚变动，所引起的自由能改变均大于零，即 $\\Delta F > 0$（平衡态自由能取极小值；必要条件 $\\delta F = 0$，稳定充分条件 $\\delta^2 F > 0$）。",
-      "solution": "在等温（$T=T_0$）、等容（$\\Delta V = 0$）条件下，无非体积功时由热力学第二定律（最大功原理）有 $\\Delta F \\le 0$，即一切自发过程都朝自由能减小的方向进行。因此当系统处于稳定平衡态时，任何偏离平衡态的可能虚变动都必使自由能增加：$\\Delta F > 0$。",
-      "points": [
-        "适用条件：$T, V$ 恒定且无非体积功。",
-        "稳定平衡对应全局最小极值，亚稳平衡对应局部极小值，中性平衡 $\\Delta F = 0$。"
-      ],
-      "pitfall": "切记区分“自发过程 $\\Delta F < 0$”与“平衡态虚变动判据 $\\Delta F > 0$”的方向，切勿写反不等号！",
-      "tags": [
-        "自由能判据",
-        "热动平衡判据"
-      ],
-      "formulas": [
-        "f3-1",
-        "f3-la2"
-      ]
-    },
-    {
-      "id": "th03-q8",
-      "ch": 3,
-      "num": 8,
-      "type": "简述题",
-      "typeKey": "short",
-      "shortTitle": "平衡态的吉布斯函数判据",
-      "stem": "写出系统处在平衡态的吉布斯函数判据。",
-      "answer": "一个处在**温度和压强不变**条件下的系统，处在稳定平衡态的充要条件是：对于各种可能的有限虚变动，所引起的吉布斯函数改变均大于零，即 $\\Delta G > 0$（平衡态吉布斯函数取极小值；必要条件 $\\delta G = 0$，稳定充分条件 $\\delta^2 G > 0$）。",
-      "solution": "在等温（$T=T_0$）、等压（$p=p_0$）且无非体积功条件下，系统发生的一切自发过程均朝吉布斯函数减小的方向进行（$\\Delta G \\le 0$）。因此稳定平衡态时 $G$ 达极小值，任何可能的有限虚变动均满足 $\\Delta G > 0$。",
-      "points": [
-        "适用条件：$T, p$ 恒定且无非体积功（相变与化学反应最常用判据）。",
-        "单元/多元复相平衡条件 $\\mu^\\alpha = \\mu^\\beta$ 与化学平衡条件 $\\sum\\nu_i\\mu_i = 0$ 皆由 $\\delta G = 0$ 直接推出。"
-      ],
-      "pitfall": "前提是**温度和压强**不变（$T, p$），绝不是 $p, V$ 不变。",
-      "tags": [
-        "吉布斯函数判据",
-        "热动平衡判据"
-      ],
-      "formulas": [
-        "f3-1",
-        "f3-la2"
-      ]
-    },
-    {
-      "id": "th03-q9",
-      "ch": 3,
-      "num": 9,
-      "type": "简述题",
-      "typeKey": "short",
-      "shortTitle": "平衡态的熵判据",
-      "stem": "写出系统处在平衡态的熵判据。",
-      "answer": "一个处在**内能和体积不变**条件下的孤立系统，处在稳定平衡态的充要条件是：对于各种可能的有限虚变动，所引起的熵变均小于零，即 $\\Delta S < 0$（平衡态熵取极大值；必要条件 $\\delta S = 0$，稳定充分条件 $\\delta^2 S < 0$）。",
-      "solution": "由熵增加原理，孤立系统（$U, V$ 不变）中一切自发过程都朝熵增大的方向进行（$\\Delta S \\ge 0$）。当系统达到稳定平衡态时熵已达极大值，因此对任意可能的有限虚变动，熵必定减小：$\\Delta S < 0$。",
-      "points": [
-        "五大判据中只有熵判据是取**极大值**（虚变动 $\\Delta S < 0$），其余 $U, H, F, G$ 判据均取**极小值**（虚变动 $> 0$）。"
-      ],
-      "pitfall": "虚变动是对平衡态的假想偏离，故熵判据是 $\\Delta S < 0$（与自发过程 $\\Delta S > 0$ 相反）。",
-      "tags": [
-        "熵判据",
-        "热动平衡判据",
-        "孤立系"
-      ],
-      "formulas": [
-        "f1-8",
-        "f3-1"
-      ]
-    },
-    {
-      "id": "th03-q10",
-      "ch": 3,
-      "num": 10,
-      "type": "推导证明",
-      "typeKey": "proof",
-      "shortTitle": "证明化学势对压强偏导等于偏摩尔体积",
-      "stem": "证明：\n$$\\left(\\dfrac{\\partial \\mu}{\\partial p}\\right)_{T, n} = \\left(\\dfrac{\\partial V}{\\partial n}\\right)_{T, p}$$",
-      "answer": "选 $(T, p, n)$ 为独立变量，由开系吉布斯函数全微分 $dG = -SdT + Vdp + \\mu dn$ 的二阶混合偏导相等即证。",
-      "solution": "**证明**：\n\n选 $T, p, n$ 为独立状态参量。均匀开系吉布斯函数的全微分为：\n$$dG = -SdT + Vdp + \\mu dn$$\n由此得：\n$$\\mu = \\left(\\dfrac{\\partial G}{\\partial n}\\right)_{T, p},\\qquad V = \\left(\\dfrac{\\partial G}{\\partial p}\\right)_{T, n}$$\n因 $G(T, p, n)$ 为状态函数，二阶混合偏导与求导次序无关：\n$$\\left(\\dfrac{\\partial \\mu}{\\partial p}\\right)_{T, n} = \\left[\\dfrac{\\partial}{\\partial p}\\left(\\dfrac{\\partial G}{\\partial n}\\right)_{T, p}\\right]_{T, n} = \\left[\\dfrac{\\partial}{\\partial n}\\left(\\dfrac{\\partial G}{\\partial p}\\right)_{T, n}\\right]_{T, p} = \\left(\\dfrac{\\partial V}{\\partial n}\\right)_{T, p}$$\n证毕。",
-      "points": [
-        "右侧 $\\left(\\frac{\\partial V}{\\partial n}\\right)_{T, p}$ 即偏摩尔体积（单元系中等于摩尔体积 $v$），故单元系直接有 $\\left(\\frac{\\partial\\mu}{\\partial p}\\right)_T = v$。",
-        "同理可得 $\\left(\\frac{\\partial\\mu}{\\partial T}\\right)_{p, n} = -\\left(\\frac{\\partial S}{\\partial n}\\right)_{T, p} = -s$，两式结合即推导出克拉珀龙方程。"
-      ],
-      "pitfall": "独立变量必须选 **$T, p, n$**（对应 $G$ 的自然变量），切勿误写成 $T, V$。",
-      "tags": [
-        "化学势",
-        "吉布斯函数",
-        "开系麦氏关系"
-      ],
-      "formulas": [
-        "f3-3",
-        "f3-4"
-      ]
-    },
-    {
       "id": "th03-q11",
       "ch": 3,
-      "num": 11,
+      "num": 10,
       "type": "推导证明",
       "typeKey": "proof",
       "examKey": true,
@@ -1877,35 +1875,9 @@
       }
     },
     {
-      "id": "th03-q12",
-      "ch": 3,
-      "num": 12,
-      "type": "推导证明",
-      "typeKey": "proof",
-      "shortTitle": "吉布斯相律推导与单元系相图自由度分析",
-      "stem": "设一个多元复相系含有 $k$ 种组元、共有 $\\varphi$ 个相共存，且各组元之间不发生化学反应。\n\n1. 推导**吉布斯相律** $f = k + 2 - \\varphi$；\n2. 利用相律说明单元系（$k = 1$）最多可几相平衡共存，并解释 $p\\text{-}T$ 相图中单相区、相平衡线与三相点的自由度数。",
-      "answer": "1. 强度参量总数 $\\varphi(k+1)$ 减去热、力、相变平衡方程数 $(k+2)(\\varphi-1)$，得自由度数 $f = k + 2 - \\varphi$；\n2. 单元系 $f = 3 - \\varphi \\ge 0 \\implies \\varphi \\le 3$（最多三相共存）：单相区 $f = 2$（平面区域），两相共存 $f = 1$（相界线），三相点 $f = 0$（孤立点）。",
-      "solution": "**证明与分析**：\n\n1. **吉布斯相律推导**：\n   - **独立强度参量总数**：每个相的平衡状态由该相的温度 $T^\\alpha$、压强 $p^\\alpha$ 以及 $k$ 个组元的摩尔分数 $x_1^\\alpha, \\dots, x_k^\\alpha$ 决定；因满足归一化约束 $\\sum_{i=1}^k x_i^\\alpha = 1$，每相有 $k - 1$ 个独立组分参量，加上 $T^\\alpha, p^\\alpha$ 共 $k + 1$ 个强度参量。全系统 $\\varphi$ 个相共有 $\\varphi(k + 1)$ 个强度参量。\n   - **独立平衡条件方程数**：\n     - 热平衡（$T^1 = T^2 = \\cdots = T^\\varphi$）：$\\varphi - 1$ 个方程；\n     - 力学平衡（$p^1 = p^2 = \\cdots = p^\\varphi$）：$\\varphi - 1$ 个方程；\n     - 相变平衡（对每种组元 $i = 1, \\dots, k$ 有 $\\mu_i^1 = \\mu_i^2 = \\cdots = \\mu_i^\\varphi$）：$k(\\varphi - 1)$ 个方程。\n     共计 $(k + 2)(\\varphi - 1)$ 个独立方程。\n   - **系统自由度数 $f$**（可独立变化的强度参量数目）：\n     $$f = \\varphi(k + 1) - (k + 2)(\\varphi - 1) = k + 2 - \\varphi$$\n\n2. **单元系（$k = 1$）相图解释**：\n   代入 $k = 1$ 得 $f = 3 - \\varphi$。因 $f \\ge 0$，必有 $\\varphi \\le 3$，即单元系最多三相平衡共存：\n   - **单相（$\\varphi = 1$）**：$f = 2$，$T, p$ 均可独立变化，对应 $p\\text{-}T$ 图上的**二维区域**；\n   - **两相共存（$\\varphi = 2$）**：$f = 1$，$p = p(T)$，对应相图上的**一维相平衡曲线**；\n   - **三相共存（$\\varphi = 3$）**：$f = 0$，$T, p$ 完全唯一确定，对应相图上的**孤立三相点**。",
-      "points": [
-        "若系统内存在 $r$ 个独立化学反应，则额外增加 $r$ 个化学平衡条件 $\\sum_i \\nu_i \\mu_i = 0$，相律推广为 $f = k - r + 2 - \\varphi$。",
-        "相律仅计及**强度量**自由度，不涉及各相的质量或总体积等广延量。"
-      ],
-      "pitfall": "若误把每相组分自由度算成 $k$ 而忘记归一化条件 $\\sum x_i = 1$，会多算出 $\\varphi$ 个变量导致结果出错。",
-      "tags": [
-        "吉布斯相律",
-        "多元复相平衡",
-        "三相点",
-        "自由度"
-      ],
-      "formulas": [
-        "f3-4",
-        "f3-6"
-      ]
-    },
-    {
       "id": "th03-q13",
       "ch": 3,
-      "num": 13,
+      "num": 11,
       "type": "推导证明",
       "typeKey": "proof",
       "shortTitle": "二级相变的埃伦费斯特方程推导",
@@ -1930,9 +1902,59 @@
       ]
     },
     {
+      "id": "th03-q6",
+      "ch": 4,
+      "num": 1,
+      "type": "填空题",
+      "typeKey": "blank",
+      "shortTitle": "多元复相系平衡条件",
+      "stem": "设一多元复相系有 $\\varphi$ 相，每相有 $k$ 组元，组元之间不起化学反应。此系统平衡时必同时满足条件：______________、______________、______________。",
+      "answer": "$T^\\alpha = T^\\beta = \\cdots = T^\\varphi$、$p^\\alpha = p^\\beta = \\cdots = p^\\varphi$、$\\mu_i^\\alpha = \\mu_i^\\beta = \\cdots = \\mu_i^\\varphi\\ (i = 1, 2, \\cdots, k)$。",
+      "solution": "由孤立复合系熵极大（或定温定压总吉布斯函数极小 $\\delta G = \\sum_{\\text{相}}\\sum_i \\mu_i^{\\text{相}}\\delta n_i^{\\text{相}} = 0$，配以各组元总摩尔数守恒 $\\sum_{\\text{相}} \\delta n_i^{\\text{相}} = 0$），即得热平衡、力学平衡以及**每一种组元**在各相中的化学势分别相等。",
+      "points": [
+        "由此平衡条件直接导出吉布斯相律：自由度数 $f = (k+1)\\varphi - (k+2)(\\varphi - 1) = k + 2 - \\varphi$。",
+        "若某组元在某相不存在，则该组元只须满足未出现相的化学势不低于已出现相。"
+      ],
+      "pitfall": "化学势相等是**对同一组元 $i$ 在不同相之间相等**（$\\mu_i^\\alpha = \\mu_i^\\beta$），不同组元之间化学势无需相等。",
+      "tags": [
+        "多元复相系",
+        "相平衡条件",
+        "吉布斯相律"
+      ],
+      "formulas": [
+        "f3-6"
+      ]
+    },
+    {
+      "id": "th03-q12",
+      "ch": 4,
+      "num": 2,
+      "type": "推导证明",
+      "typeKey": "proof",
+      "shortTitle": "吉布斯相律推导与单元系相图自由度分析",
+      "stem": "设一个多元复相系含有 $k$ 种组元、共有 $\\varphi$ 个相共存，且各组元之间不发生化学反应。\n\n1. 推导**吉布斯相律** $f = k + 2 - \\varphi$；\n2. 利用相律说明单元系（$k = 1$）最多可几相平衡共存，并解释 $p\\text{-}T$ 相图中单相区、相平衡线与三相点的自由度数。",
+      "answer": "1. 强度参量总数 $\\varphi(k+1)$ 减去热、力、相变平衡方程数 $(k+2)(\\varphi-1)$，得自由度数 $f = k + 2 - \\varphi$；\n2. 单元系 $f = 3 - \\varphi \\ge 0 \\implies \\varphi \\le 3$（最多三相共存）：单相区 $f = 2$（平面区域），两相共存 $f = 1$（相界线），三相点 $f = 0$（孤立点）。",
+      "solution": "**证明与分析**：\n\n1. **吉布斯相律推导**：\n   - **独立强度参量总数**：每个相的平衡状态由该相的温度 $T^\\alpha$、压强 $p^\\alpha$ 以及 $k$ 个组元的摩尔分数 $x_1^\\alpha, \\dots, x_k^\\alpha$ 决定；因满足归一化约束 $\\sum_{i=1}^k x_i^\\alpha = 1$，每相有 $k - 1$ 个独立组分参量，加上 $T^\\alpha, p^\\alpha$ 共 $k + 1$ 个强度参量。全系统 $\\varphi$ 个相共有 $\\varphi(k + 1)$ 个强度参量。\n   - **独立平衡条件方程数**：\n     - 热平衡（$T^1 = T^2 = \\cdots = T^\\varphi$）：$\\varphi - 1$ 个方程；\n     - 力学平衡（$p^1 = p^2 = \\cdots = p^\\varphi$）：$\\varphi - 1$ 个方程；\n     - 相变平衡（对每种组元 $i = 1, \\dots, k$ 有 $\\mu_i^1 = \\mu_i^2 = \\cdots = \\mu_i^\\varphi$）：$k(\\varphi - 1)$ 个方程。\n     共计 $(k + 2)(\\varphi - 1)$ 个独立方程。\n   - **系统自由度数 $f$**（可独立变化的强度参量数目）：\n     $$f = \\varphi(k + 1) - (k + 2)(\\varphi - 1) = k + 2 - \\varphi$$\n\n2. **单元系（$k = 1$）相图解释**：\n   代入 $k = 1$ 得 $f = 3 - \\varphi$。因 $f \\ge 0$，必有 $\\varphi \\le 3$，即单元系最多三相平衡共存：\n   - **单相（$\\varphi = 1$）**：$f = 2$，$T, p$ 均可独立变化，对应 $p\\text{-}T$ 图上的**二维区域**；\n   - **两相共存（$\\varphi = 2$）**：$f = 1$，$p = p(T)$，对应相图上的**一维相平衡曲线**；\n   - **三相共存（$\\varphi = 3$）**：$f = 0$，$T, p$ 完全唯一确定，对应相图上的**孤立三相点**。",
+      "points": [
+        "若系统内存在 $r$ 个独立化学反应，则额外增加 $r$ 个化学平衡条件 $\\sum_i \\nu_i \\mu_i = 0$，相律推广为 $f = k - r + 2 - \\varphi$。",
+        "相律仅计及**强度量**自由度，不涉及各相的质量或总体积等广延量。"
+      ],
+      "pitfall": "若误把每相组分自由度算成 $k$ 而忘记归一化条件 $\\sum x_i = 1$，会多算出 $\\varphi$ 个变量导致结果出错。",
+      "tags": [
+        "吉布斯相律",
+        "多元复相平衡",
+        "三相点",
+        "自由度"
+      ],
+      "formulas": [
+        "f3-4",
+        "f3-6"
+      ]
+    },
+    {
       "id": "th03-q14",
-      "ch": 3,
-      "num": 14,
+      "ch": 4,
+      "num": 3,
       "type": "简述题",
       "typeKey": "short",
       "shortTitle": "能斯特定理、热力学第三定律及低温推论",
@@ -1956,67 +1978,9 @@
       ]
     },
     {
-      "id": "th04-q1",
-      "ch": 4,
-      "num": 1,
-      "type": "选择题",
-      "typeKey": "choice",
-      "shortTitle": "气体的非简并条件",
-      "stem": "气体的非简并条件是（　　）。\n\n- （A）气体分子平均动能远远大于 $kT$\n- （B）气体分子间平均距离远远大于分子德布罗意波的平均热波长\n- （C）气体分子数密度远远小于 $1$\n- （D）气体分子间平均距离极大大于它的尺度",
-      "answer": "**（B）气体分子间平均距离远远大于分子德布罗意波的平均热波长**",
-      "solution": "非简并条件（经典极限条件）为 $e^\\alpha \\gg 1$，对理想气体等价于：\n$$n\\lambda^3 = \\dfrac{N}{V}\\left(\\dfrac{h}{\\sqrt{2\\pi mkT}}\\right)^3 \\ll 1 \\iff d \\sim \\left(\\dfrac{V}{N}\\right)^{1/3} \\gg \\lambda$$\n即分子间平均距离远大于分子的平均热德布罗意波长，此时粒子波包几乎不重叠，量子统计关联可忽略，故选 **（B）**。",
-      "points": [
-        "高温、低密度、大粒子质量有利于满足非简并条件 $n\\lambda^3 \\ll 1$。",
-        "反之 $n\\lambda^3 \\gtrsim 1$ 时必须使用玻色或费米量子统计（如低温液氦、金属自由电子气）。"
-      ],
-      "pitfall": "选项（C）的“数密度远小于 1”没有量纲基准，无物理意义；必须与热波长 $\\lambda^3$ 乘积构成无量纲量 $n\\lambda^3 \\ll 1$。",
-      "tags": [
-        "非简并条件",
-        "经典极限",
-        "热德布罗意波长"
-      ],
-      "formulas": [
-        "f4-6"
-      ],
-      "lab": {
-        "id": "lab-dist",
-        "label": "分布演示"
-      }
-    },
-    {
-      "id": "th04-q2",
-      "ch": 4,
-      "num": 2,
-      "type": "选择题",
-      "typeKey": "choice",
-      "shortTitle": "经典极限下的分布过渡",
-      "stem": "当经典极限条件成立时，玻色分布和费米分布均过渡到（　　）。\n\n- （A）麦克斯韦分布\n- （B）微正则分布\n- （C）正则分布\n- （D）玻耳兹曼分布",
-      "answer": "**（D）玻耳兹曼分布**",
-      "solution": "经典极限条件为 $e^\\alpha \\gg 1$（即 $e^{-\\alpha} \\ll 1$），因 $\\varepsilon_l \\ge 0$ 恒有 $e^{\\alpha + \\beta\\varepsilon_l} \\gg 1$，故分母中的 $\\mp 1$ 可略去：\n$$a_l = \\dfrac{\\omega_l}{e^{\\alpha + \\beta\\varepsilon_l} \\mp 1} \\approx \\omega_l e^{-\\alpha - \\beta\\varepsilon_l}$$\n两者均过渡到**玻耳兹曼分布**，故选 **（D）**。",
-      "points": [
-        "经典极限下单量子态平均占据数 $\\bar{n}_l = a_l/\\omega_l \\ll 1$，泡利不相容与玻色聚集效应均可忽略。",
-        "麦克斯韦分布是玻耳兹曼分布应用到三维经典理想气体自由粒子速度空间的特例。"
-      ],
-      "pitfall": "不要误选（A）麦克斯韦分布：玻耳兹曼分布适用于任意能量谱（含势场、振动、转动），更具普遍性。",
-      "tags": [
-        "经典极限",
-        "玻耳兹曼分布",
-        "玻色分布",
-        "费米分布"
-      ],
-      "formulas": [
-        "f4-5",
-        "f4-6"
-      ],
-      "lab": {
-        "id": "lab-dist",
-        "label": "分布演示"
-      }
-    },
-    {
       "id": "th04-q3",
-      "ch": 4,
-      "num": 3,
+      "ch": 6,
+      "num": 1,
       "type": "选择题",
       "typeKey": "choice",
       "shortTitle": "一维自由粒子动量区间量子态数",
@@ -2038,160 +2002,9 @@
       ]
     },
     {
-      "id": "th04-q4",
-      "ch": 4,
-      "num": 4,
-      "type": "填空题",
-      "typeKey": "blank",
-      "shortTitle": "三大统计分布与过渡条件",
-      "stem": "玻色分布表为 ______________；费米分布表为 ______________；玻耳兹曼分布表为 ______________。当满足条件 ______________ 时，玻色分布和费米分布均过渡到玻耳兹曼分布。",
-      "answer": "$a_l = \\dfrac{\\omega_l}{e^{\\alpha + \\beta\\varepsilon_l} - 1}$；$a_l = \\dfrac{\\omega_l}{e^{\\alpha + \\beta\\varepsilon_l} + 1}$；$a_l = \\omega_l e^{-\\alpha - \\beta\\varepsilon_l}$；$e^{-\\alpha} \\ll 1$（或 $e^{\\alpha} \\gg 1$）。",
-      "solution": "在约束 $\\sum a_l = N, \\sum a_l\\varepsilon_l = E$ 下对三种微观状态数 $\\ln\\Omega$ 用拉格朗日乘子法求极值即得上述三式。当 $e^{-\\alpha} \\ll 1$（等价于 $e^\\alpha \\gg 1$）时，对所有非负能级 $\\varepsilon_l \\ge 0$ 皆有 $e^{\\alpha + \\beta\\varepsilon_l} \\gg 1$，分母中 $\\mp 1$ 可忽略，退化为玻耳兹曼分布。",
-      "points": [
-        "玻色分母为 **$-1$**（允许单态无限聚集），费米分母为 **$+1$**（保证 $a_l/\\omega_l \\le 1$，满足泡利不相容原理）。",
-        "参数关系：$\\beta = 1/(kT)$，$\\alpha = -\\mu/(kT)$。"
-      ],
-      "pitfall": "别写反玻色与费米分母中的正负号：记住“费米加 1 保小于 1（泡利不相容）”。",
-      "tags": [
-        "玻色分布",
-        "费米分布",
-        "玻耳兹曼分布",
-        "经典极限"
-      ],
-      "formulas": [
-        "f4-5",
-        "f4-6"
-      ],
-      "lab": {
-        "id": "lab-dist",
-        "label": "分布演示"
-      }
-    },
-    {
-      "id": "th04-q5",
-      "ch": 4,
-      "num": 5,
-      "type": "填空题",
-      "typeKey": "blank",
-      "shortTitle": "费米分布的物理定义",
-      "stem": "费米分布是指，处在 ______________、______________ 的费米系统，粒子在 ______________ 的 ______________ 分布。",
-      "answer": "**平衡态**；**孤立**；**能级上**；**最概然**。",
-      "solution": "费米-狄拉克分布是通过对平衡态孤立全同近独立费米系统的微观状态数 $\\Omega_{\\text{F.D.}}$ 在总粒子数和总能量约束下求极大值得到的，因此它描述的是粒子在各能级上的**最概然分布**（在热力学极限下亦等于平均分布）。",
-      "points": [
-        "近独立粒子统计基于微正则（孤立系）用最概然法导出三大分布；巨正则系综则直接导出平均分布，两者在热力学极限下完全一致。"
-      ],
-      "pitfall": "四个关键词缺一不可：平衡态、孤立、能级上、最概然。",
-      "tags": [
-        "费米分布",
-        "最概然分布",
-        "近独立子系"
-      ],
-      "formulas": [
-        "f4-5"
-      ]
-    },
-    {
-      "id": "th04-q6",
-      "ch": 4,
-      "num": 6,
-      "type": "填空题",
-      "typeKey": "blank",
-      "shortTitle": "玻色分布的物理定义",
-      "stem": "玻色分布是指，处在 ______________、______________ 的玻色系统，粒子在 ______________ 的 ______________ 分布。",
-      "answer": "**平衡态**；**孤立**；**能级上**；**最概然**。",
-      "solution": "玻色-爱因斯坦分布描述处于平衡态的孤立全同近独立玻色子系统中，使系统微观状态数 $\\Omega_{\\text{B.E.}}$ 达到极大的粒子在各能级上的**最概然分布**。",
-      "points": [
-        "玻色子自旋为整数（如光子、声子、$^4\\mathrm{He}$ 原子），不受泡利不相容原理限制。"
-      ],
-      "pitfall": "当系统粒子数不守恒（如光子、声子）时，约束条件中去掉 $\\delta N = 0$，即令 $\\alpha = 0$。",
-      "tags": [
-        "玻色分布",
-        "最概然分布",
-        "近独立子系"
-      ],
-      "formulas": [
-        "f4-5"
-      ]
-    },
-    {
-      "id": "th04-q7",
-      "ch": 4,
-      "num": 7,
-      "type": "填空题",
-      "typeKey": "blank",
-      "shortTitle": "三种系统的微观状态数及近似关系",
-      "stem": "与分布 $\\{a_l\\}$ 相应的，玻色系统微观状态数为 ______________；费米系统的微观状态数为 ______________；玻耳兹曼系统微观状态数为 ______________。当满足经典近似条件时，三种微观状态数之间的关系为 ______________。",
-      "answer": "$\\Omega_{\\text{B.E.}} = \\prod_l \\dfrac{(\\omega_l + a_l - 1)!}{a_l!(\\omega_l - 1)!}$；$\\Omega_{\\text{F.D.}} = \\prod_l \\dfrac{\\omega_l!}{a_l!(\\omega_l - a_l)!}$；$\\Omega_{\\text{M.B.}} = \\dfrac{N!}{\\prod_l a_l!}\\prod_l \\omega_l^{a_l}$；$\\Omega_{\\text{B.E.}} \\approx \\Omega_{\\text{F.D.}} \\approx \\dfrac{1}{N!}\\Omega_{\\text{M.B.}}$。",
-      "solution": "- **玻色**（$a_l$ 个不可分辨球放进 $\\omega_l$ 个不同盒子，允许空盒）：隔板法得 $\\binom{\\omega_l + a_l - 1}{a_l} = \\dfrac{(\\omega_l + a_l - 1)!}{a_l!(\\omega_l - 1)!}$；\n- **费米**（每盒至多 1 个不可分辨球）：组合数 $\\binom{\\omega_l}{a_l} = \\dfrac{\\omega_l!}{a_l!(\\omega_l - a_l)!}$；\n- **玻耳兹曼**（$N$ 个可分辨球先分组再各自选态）：$\\dfrac{N!}{\\prod_l a_l!}\\prod_l \\omega_l^{a_l}$。\n\n在经典近似 $a_l \\ll \\omega_l$ 下，$\\dfrac{(\\omega_l + a_l - 1)!}{(\\omega_l - 1)!} \\approx \\omega_l^{a_l}$ 且 $\\dfrac{\\omega_l!}{(\\omega_l - a_l)!} \\approx \\omega_l^{a_l}$，从而 $\\Omega_{\\text{B.E.}} \\approx \\Omega_{\\text{F.D.}} \\approx \\prod_l \\dfrac{\\omega_l^{a_l}}{a_l!} = \\dfrac{1}{N!}\\Omega_{\\text{M.B.}}$。",
-      "points": [
-        "因子 $\\dfrac{1}{N!}$ 源于非定域全同粒子的不可分辨性，这正是消除吉布斯佯谬的关键。",
-        "定域系统（如晶体格点上的原子）可通过空间位置区分，不除以 $N!$。"
-      ],
-      "pitfall": "书写符号时务必区分下标 $\\Omega_{\\text{B.E.}}, \\Omega_{\\text{F.D.}}, \\Omega_{\\text{M.B.}}$，费米公式分子不要漏掉下标 $l$（$\\omega_l!$）。",
-      "tags": [
-        "微观状态数",
-        "玻色统计",
-        "费米统计",
-        "玻耳兹曼统计",
-        "吉布斯因子"
-      ],
-      "formulas": [
-        "f4-4"
-      ]
-    },
-    {
-      "id": "th04-q8",
-      "ch": 4,
-      "num": 8,
-      "type": "简述题",
-      "typeKey": "short",
-      "shortTitle": "熵的统计解释",
-      "stem": "简述熵的统计解释。",
-      "answer": "由玻耳兹曼关系 $S = k\\ln\\Omega$ 可知，系统熵的大小反映出系统在该宏观状态下所具有的可能微观状态数 $\\Omega$ 的多少；而可能微观状态数的多少反映该宏观平衡态下系统内部无序（混乱）程度的大小。因此，**熵是系统内部混乱度的量度**。",
-      "solution": "宏观状态对应大量微观状态，微观状态数 $\\Omega$ 越大，系统内部的微观排列方式越多样、无序度越高。通过玻耳兹曼关系 $S = k\\ln\\Omega$，对数函数既保证了孤立复合系熵的可加性（$\\Omega = \\Omega_1\\Omega_2 \\implies S = S_1 + S_2$），又将热力学第二定律的熵增加原理解释为孤立系统自发从微观状态数少的较有序态向微观状态数最多的最概然（最混乱）平衡态演化的统计规律。",
-      "points": [
-        "核心公式：$S = k\\ln\\Omega$，连接微观统计力学与宏观热力学的第一座桥梁。",
-        "孤立系熵增本质上是从小概率宏观态向极大概率平衡态的演化。"
-      ],
-      "pitfall": "答题时须紧扣三层逻辑：写出 $S = k\\ln\\Omega$ → $\\Omega$ 代表宏观态对应的微观态数目 → 反映系统内部混乱（无序）度。",
-      "tags": [
-        "熵的统计解释",
-        "玻耳兹曼关系",
-        "混乱度"
-      ],
-      "formulas": [
-        "f4-3"
-      ]
-    },
-    {
-      "id": "th04-q9",
-      "ch": 4,
-      "num": 9,
-      "type": "简述题",
-      "typeKey": "short",
-      "shortTitle": "等概率原理的表述",
-      "stem": "简述等概率原理。",
-      "answer": "对于处在**平衡态的孤立系统**，系统的各种可能的微观状态出现的概率是相等的。",
-      "solution": "等概率原理是平衡态统计物理学最基本的统计假设（与微正则分布等价）。它并不是说所有宏观分布出现的概率相等，而是指满足相同宏观守恒条件（固定 $N, V, E$）的**每一个具体微观状态**具有完全相等的先验概率 $1/\\Omega$。",
-      "points": [
-        "适用前提必须同时满足两个条件：**平衡态**且**孤立系统**。",
-        "由此推论：包含微观状态数 $\\Omega$ 最多的宏观分布（最概然分布）出现概率最大。"
-      ],
-      "pitfall": "不要说成“所有宏观状态概率相等”或漏掉“平衡态”和“孤立系统”前提。",
-      "tags": [
-        "等概率原理",
-        "微正则分布",
-        "统计基本假设"
-      ],
-      "formulas": [
-        "f4-3",
-        "f7-3"
-      ]
-    },
-    {
       "id": "th04-q10",
-      "ch": 4,
-      "num": 10,
+      "ch": 6,
+      "num": 2,
       "type": "推导证明",
       "typeKey": "proof",
       "shortTitle": "证明一维自由粒子态密度公式",
@@ -2216,8 +2029,8 @@
     },
     {
       "id": "th04-q11",
-      "ch": 4,
-      "num": 11,
+      "ch": 6,
+      "num": 3,
       "type": "推导证明",
       "typeKey": "proof",
       "shortTitle": "证明二维自由粒子态密度公式",
@@ -2240,9 +2053,60 @@
       ]
     },
     {
+      "id": "th04-q9",
+      "ch": 6,
+      "num": 4,
+      "type": "简述题",
+      "typeKey": "short",
+      "shortTitle": "等概率原理的表述",
+      "stem": "简述等概率原理。",
+      "answer": "对于处在**平衡态的孤立系统**，系统的各种可能的微观状态出现的概率是相等的。",
+      "solution": "等概率原理是平衡态统计物理学最基本的统计假设（与微正则分布等价）。它并不是说所有宏观分布出现的概率相等，而是指满足相同宏观守恒条件（固定 $N, V, E$）的**每一个具体微观状态**具有完全相等的先验概率 $1/\\Omega$。",
+      "points": [
+        "适用前提必须同时满足两个条件：**平衡态**且**孤立系统**。",
+        "由此推论：包含微观状态数 $\\Omega$ 最多的宏观分布（最概然分布）出现概率最大。"
+      ],
+      "pitfall": "不要说成“所有宏观状态概率相等”或漏掉“平衡态”和“孤立系统”前提。",
+      "tags": [
+        "等概率原理",
+        "微正则分布",
+        "统计基本假设"
+      ],
+      "formulas": [
+        "f4-3",
+        "f7-3"
+      ]
+    },
+    {
+      "id": "th04-q7",
+      "ch": 7,
+      "num": 1,
+      "type": "填空题",
+      "typeKey": "blank",
+      "shortTitle": "三种系统的微观状态数及近似关系",
+      "stem": "与分布 $\\{a_l\\}$ 相应的，玻色系统微观状态数为 ______________；费米系统的微观状态数为 ______________；玻耳兹曼系统微观状态数为 ______________。当满足经典近似条件时，三种微观状态数之间的关系为 ______________。",
+      "answer": "$\\Omega_{\\text{B.E.}} = \\prod_l \\dfrac{(\\omega_l + a_l - 1)!}{a_l!(\\omega_l - 1)!}$；$\\Omega_{\\text{F.D.}} = \\prod_l \\dfrac{\\omega_l!}{a_l!(\\omega_l - a_l)!}$；$\\Omega_{\\text{M.B.}} = \\dfrac{N!}{\\prod_l a_l!}\\prod_l \\omega_l^{a_l}$；$\\Omega_{\\text{B.E.}} \\approx \\Omega_{\\text{F.D.}} \\approx \\dfrac{1}{N!}\\Omega_{\\text{M.B.}}$。",
+      "solution": "- **玻色**（$a_l$ 个不可分辨球放进 $\\omega_l$ 个不同盒子，允许空盒）：隔板法得 $\\binom{\\omega_l + a_l - 1}{a_l} = \\dfrac{(\\omega_l + a_l - 1)!}{a_l!(\\omega_l - 1)!}$；\n- **费米**（每盒至多 1 个不可分辨球）：组合数 $\\binom{\\omega_l}{a_l} = \\dfrac{\\omega_l!}{a_l!(\\omega_l - a_l)!}$；\n- **玻耳兹曼**（$N$ 个可分辨球先分组再各自选态）：$\\dfrac{N!}{\\prod_l a_l!}\\prod_l \\omega_l^{a_l}$。\n\n在经典近似 $a_l \\ll \\omega_l$ 下，$\\dfrac{(\\omega_l + a_l - 1)!}{(\\omega_l - 1)!} \\approx \\omega_l^{a_l}$ 且 $\\dfrac{\\omega_l!}{(\\omega_l - a_l)!} \\approx \\omega_l^{a_l}$，从而 $\\Omega_{\\text{B.E.}} \\approx \\Omega_{\\text{F.D.}} \\approx \\prod_l \\dfrac{\\omega_l^{a_l}}{a_l!} = \\dfrac{1}{N!}\\Omega_{\\text{M.B.}}$。",
+      "points": [
+        "因子 $\\dfrac{1}{N!}$ 源于非定域全同粒子的不可分辨性，这正是消除吉布斯佯谬的关键。",
+        "定域系统（如晶体格点上的原子）可通过空间位置区分，不除以 $N!$。"
+      ],
+      "pitfall": "书写符号时务必区分下标 $\\Omega_{\\text{B.E.}}, \\Omega_{\\text{F.D.}}, \\Omega_{\\text{M.B.}}$，费米公式分子不要漏掉下标 $l$（$\\omega_l!$）。",
+      "tags": [
+        "微观状态数",
+        "玻色统计",
+        "费米统计",
+        "玻耳兹曼统计",
+        "吉布斯因子"
+      ],
+      "formulas": [
+        "f4-4"
+      ]
+    },
+    {
       "id": "th04-q12",
-      "ch": 4,
-      "num": 12,
+      "ch": 7,
+      "num": 2,
       "type": "推导证明",
       "typeKey": "proof",
       "examKey": true,
@@ -2275,9 +2139,331 @@
       }
     },
     {
-      "id": "th04-q13",
-      "ch": 4,
+      "id": "th05-q11",
+      "ch": 7,
+      "num": 3,
+      "type": "推导证明",
+      "typeKey": "proof",
+      "examKey": true,
+      "shortTitle": "二态顺磁固体的配分函数、居里定律、热容与熵极限",
+      "stem": "一顺磁性晶体含 $N$ 个定域自旋 $\\dfrac{1}{2}$ 磁离子，在外磁场 $B$ 中每个磁离子的磁矩只能平行或反平行于磁场，对应两个非简并能级 $\\varepsilon_{\\pm} = \\mp \\mu_B B$。试求：\n\n1. 单粒子配分函数 $Z_1$、系统总内能 $U$ 与总磁矩 $M$；\n2. 弱场高温极限（$\\mu_B B \\ll kT$）下的居里定律；\n3. 定磁场热容量 $C_B$ 与系统的熵 $S$，并分析高温弱场与低温强场极限下熵的统计意义。",
+      "answer": "1. $Z_1 = 2\\cosh(\\beta\\mu_B B)$，$U = -N\\mu_B B\\tanh(\\beta\\mu_B B)$，$M = N\\mu_B\\tanh(\\beta\\mu_B B)$；\n2. 弱场高温极限 $M \\approx \\dfrac{N\\mu_B^2}{kT}B$（居里定律）；\n3. $C_B = Nk\\left(\\dfrac{\\mu_B B}{kT}\\right)^2\\dfrac{1}{\\cosh^2(\\mu_B B/kT)}$，$S = Nk\\left[\\ln(2\\cosh x) - x\\tanh x\\right]$（$x = \\dfrac{\\mu_B B}{kT}$）；$x\\to 0$ 时 $S\\to Nk\\ln 2$，$x\\to\\infty$ 时 $S\\to 0$。",
+      "solution": "**解**：\n\n1. **配分函数、内能与总磁矩**：\n   单粒子只有两个能级 $\\varepsilon_1 = -\\mu_B B$、$\\varepsilon_2 = +\\mu_B B$（$\\omega_1 = \\omega_2 = 1$），故配分函数为：\n   $$Z_1 = e^{\\beta\\mu_B B} + e^{-\\beta\\mu_B B} = 2\\cosh(\\beta\\mu_B B)$$\n   取对数 $\\ln Z_1 = \\ln\\left[2\\cosh(\\beta\\mu_B B)\\right]$。由定域玻耳兹曼统计公式：\n   $$U = -N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta} = -N\\mu_B B\\tanh(\\beta\\mu_B B)$$\n   因磁场广义功为 $B\\,dM$（或直接由 $U = -MB$），系统总磁矩为：\n   $$M = \\dfrac{N}{\\beta}\\dfrac{\\partial\\ln Z_1}{\\partial B} = N\\mu_B\\tanh(\\beta\\mu_B B)$$\n\n2. **弱场高温极限（居里定律）**：\n   令无量纲参数 $x = \\beta\\mu_B B = \\dfrac{\\mu_B B}{kT}$。当 $x \\ll 1$ 时，$\\tanh x \\approx x$，得：\n   $$M \\approx \\dfrac{N\\mu_B^2}{kT}B \\propto \\dfrac{B}{T}$$\n   磁化率 $\\chi \\propto 1/T$，即居里定律。\n\n3. **定场热容、熵与极限统计意义**：\n   对内能求定场温度偏导，得定场热容（肖特基热容峰）：\n   $$C_B = \\left(\\dfrac{\\partial U}{\\partial T}\\right)_B = -\\dfrac{1}{kT^2}\\left(\\dfrac{\\partial U}{\\partial\\beta}\\right)_B = Nk\\left(\\dfrac{\\mu_B B}{kT}\\right)^2\\dfrac{1}{\\cosh^2(\\mu_B B / kT)}$$\n   因晶体中磁离子定域可分辨，不除以 $N!$，熵为：\n   $$S = Nk\\left(\\ln Z_1 - \\beta\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}\\right) = Nk\\Big[\\ln(2\\cosh x) - x\\tanh x\\Big]$$\n   - **高温/弱场极限（$x \\to 0$）**：$\\cosh x \\to 1, x\\tanh x \\to 0$，得 $S \\to Nk\\ln 2 = k\\ln(2^N)$，表明每个自旋上下取向等概率，微观状态数为 $2^N$，系统处于完全无序态；\n   - **低温/强场极限（$x \\to \\infty$）**：$\\ln(2\\cosh x) = x + \\ln(1 + e^{-2x}) \\approx x$ 且 $x\\tanh x \\approx x$，得 $S \\to 0 = k\\ln 1$，表明所有自旋均顺磁场排列于唯一基态，符合热力学第三定律。",
+      "points": [
+        "二能级系统热容 $C_B$ 在 $T \\to 0$ 和 $T \\to \\infty$ 时均趋于零，在 $x \\approx 1.2$ 处出现特征极大峰（肖特基反常），这是能级有上界系统的典型特征。",
+        "此题与第 2 章绝热去磁相呼应：等熵过程即保持 $x = \\mu_B B/(kT) = \\text{常量}$，因此 $T \\propto B$，撤场直接降温！"
+      ],
+      "pitfall": "二能级配分函数求和只有两项（$2\\cosh x$），勿与无穷多能级的谐振子配分函数混淆；同时晶体磁离子为定域系，算熵不减 $k\\ln N!$。",
+      "tags": [
+        "顺磁性固体",
+        "二能级系统",
+        "配分函数",
+        "居里定律",
+        "肖特基热容"
+      ],
+      "formulas": [
+        "f5-1",
+        "f5-8"
+      ]
+    },
+    {
+      "id": "th05-q2",
+      "ch": 7,
+      "num": 4,
+      "type": "选择题",
+      "typeKey": "choice",
+      "shortTitle": "玻耳兹曼统计内能的配分函数表达式",
+      "stem": "玻耳兹曼统计中用粒子配分函数 $Z_1$ 表示的内能是（　　）。\n\n- （A）$U = -Z_1\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$\n- （B）$U = -N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$\n- （C）$U = -\\dfrac{1}{\\beta}\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$\n- （D）$U = -\\dfrac{N}{\\beta}\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$",
+      "answer": "**（B）$U = -N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$**",
+      "solution": "由 $Z_1 = \\sum_l \\omega_l e^{-\\beta\\varepsilon_l}$ 与 $a_l = \\dfrac{N}{Z_1}\\omega_l e^{-\\beta\\varepsilon_l}$，系统内能为：\n$$U = \\sum_l a_l\\varepsilon_l = \\dfrac{N}{Z_1}\\sum_l \\varepsilon_l\\omega_l e^{-\\beta\\varepsilon_l} = \\dfrac{N}{Z_1}\\left(-\\dfrac{\\partial Z_1}{\\partial\\beta}\\right) = -N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$$\n故选 **（B）**。",
+      "points": [
+        "利用量纲检验也可秒杀：$\\beta = 1/(kT)$ 量纲为能量倒数，故 $\\partial\\ln Z_1/\\partial\\beta$ 已有能量量纲，前系数必为无量纲粒子数 $-N$。",
+        "对比广义力 $Y = -\\dfrac{N}{\\beta}\\dfrac{\\partial\\ln Z_1}{\\partial y}$（对广义坐标 $y$ 求导，需除以 $\\beta$）。"
+      ],
+      "pitfall": "别把广义力中的因子 $1/\\beta$ 错套到内能公式上而误选（D）。",
+      "tags": [
+        "配分函数",
+        "玻耳兹曼统计",
+        "内能"
+      ],
+      "formulas": [
+        "f5-1"
+      ]
+    },
+    {
+      "id": "th05-q4",
+      "ch": 7,
+      "num": 5,
+      "type": "填空题",
+      "typeKey": "blank",
+      "shortTitle": "玻耳兹曼系统热力学量统计表达式",
+      "stem": "玻耳兹曼系统（定域系统）粒子配分函数用 $Z_1$ 表示，内能统计表达式为 ______________，广义力统计表达式为 ______________，熵的统计表达式为 ______________，自由能的统计表达式为 ______________。",
+      "answer": "$U = -N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$，$Y = -\\dfrac{N}{\\beta}\\dfrac{\\partial\\ln Z_1}{\\partial y}$，$S = Nk\\left(\\ln Z_1 - \\beta\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}\\right)$，$F = -NkT\\ln Z_1$。",
+      "solution": "对定域玻耳兹曼系统，由 $F = -NkT\\ln Z_1$（或 $a_l = \\frac{N}{Z_1}\\omega_l e^{-\\beta\\varepsilon_l}$）直接求偏导即可写出内能、广义力与熵全部四式；若为满足经典极限的非定域全同气体，则 $S$ 需减去 $k\\ln N!$，$F$ 需加上 $kT\\ln N!$（$U, Y$ 不变）。",
+      "points": [
+        "$F = U - TS$ 可直接作为验算：$U - TS = -N\\partial_\\beta\\ln Z_1 - NkT(\\ln Z_1 - \\beta\\partial_\\beta\\ln Z_1) = -NkT\\ln Z_1$。"
+      ],
+      "pitfall": "区分定域与非定域：$U$ 和 $Y$ 两式完全相同，唯有 $S$ 和 $F$ 相差一个 $N!$ 修正项。",
+      "tags": [
+        "玻耳兹曼统计",
+        "配分函数",
+        "热力学量"
+      ],
+      "formulas": [
+        "f5-1"
+      ]
+    },
+    {
+      "id": "th04-q8",
+      "ch": 7,
+      "num": 6,
+      "type": "简述题",
+      "typeKey": "short",
+      "shortTitle": "熵的统计解释",
+      "stem": "简述熵的统计解释。",
+      "answer": "由玻耳兹曼关系 $S = k\\ln\\Omega$ 可知，系统熵的大小反映出系统在该宏观状态下所具有的可能微观状态数 $\\Omega$ 的多少；而可能微观状态数的多少反映该宏观平衡态下系统内部无序（混乱）程度的大小。因此，**熵是系统内部混乱度的量度**。",
+      "solution": "宏观状态对应大量微观状态，微观状态数 $\\Omega$ 越大，系统内部的微观排列方式越多样、无序度越高。通过玻耳兹曼关系 $S = k\\ln\\Omega$，对数函数既保证了孤立复合系熵的可加性（$\\Omega = \\Omega_1\\Omega_2 \\implies S = S_1 + S_2$），又将热力学第二定律的熵增加原理解释为孤立系统自发从微观状态数少的较有序态向微观状态数最多的最概然（最混乱）平衡态演化的统计规律。",
+      "points": [
+        "核心公式：$S = k\\ln\\Omega$，连接微观统计力学与宏观热力学的第一座桥梁。",
+        "孤立系熵增本质上是从小概率宏观态向极大概率平衡态的演化。"
+      ],
+      "pitfall": "答题时须紧扣三层逻辑：写出 $S = k\\ln\\Omega$ → $\\Omega$ 代表宏观态对应的微观态数目 → 反映系统内部混乱（无序）度。",
+      "tags": [
+        "熵的统计解释",
+        "玻耳兹曼关系",
+        "混乱度"
+      ],
+      "formulas": [
+        "f4-3"
+      ]
+    },
+    {
+      "id": "th05-q10",
+      "ch": 7,
+      "num": 7,
+      "type": "推导证明",
+      "typeKey": "proof",
+      "shortTitle": "由玻耳兹曼系统导出 S = k ln Ω",
+      "stem": "已知处在平衡态的孤立玻耳兹曼系统，其可能微观运动状态数由麦克斯韦-玻耳兹曼统计公式给出：\n$$\\Omega = \\dfrac{N!}{\\prod_l a_l!}\\prod_l \\omega_l^{a_l}$$\n试由玻耳兹曼系统的熵的统计表达式 $S = Nk\\left(\\ln Z_1 - \\beta\\dfrac{\\partial}{\\partial\\beta}\\ln Z_1\\right)$，导出玻耳兹曼关系 $S = k\\ln\\Omega$。",
+      "answer": "对 $\\ln\\Omega$ 用斯特林公式展开，代入玻耳兹曼最概然分布 $a_l = \\dfrac{N}{Z_1}\\omega_l e^{-\\beta\\varepsilon_l}$ 以及 $\\sum a_l = N$、$\\sum a_l\\varepsilon_l = U = -N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$，立得 $k\\ln\\Omega = S$。",
+      "solution": "**证明**：\n\n1. 对 $\\Omega = \\dfrac{N!}{\\prod_l a_l!}\\prod_l \\omega_l^{a_l}$ 取对数，并在 $N\\gg 1, a_l\\gg 1$ 下应用斯特林公式 $\\ln X! \\approx X\\ln X - X$：\n   $$\\ln\\Omega = (N\\ln N - N) - \\sum_l (a_l\\ln a_l - a_l) + \\sum_l a_l\\ln\\omega_l$$\n   因 $\\sum_l a_l = N$，两项线性项抵消，得：\n   $$\\ln\\Omega = N\\ln N - \\sum_l a_l\\ln\\dfrac{a_l}{\\omega_l} \\tag{1}$$\n\n2. 平衡态玻耳兹曼分布为 $a_l = \\omega_l e^{-\\alpha - \\beta\\varepsilon_l}$。由归一化条件 $N = \\sum_l a_l = e^{-\\alpha}\\sum_l \\omega_l e^{-\\beta\\varepsilon_l} = e^{-\\alpha} Z_1$，得 $e^{-\\alpha} = \\dfrac{N}{Z_1}$，故：\n   $$\\ln\\dfrac{a_l}{\\omega_l} = \\ln N - \\ln Z_1 - \\beta\\varepsilon_l \\tag{2}$$\n\n3. 将 (2) 代入 (1)，并利用 $\\sum_l a_l = N$ 和内能 $U = \\sum_l a_l\\varepsilon_l = -N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$：\n   $$\\ln\\Omega = N\\ln N - \\sum_l a_l(\\ln N - \\ln Z_1 - \\beta\\varepsilon_l) = N\\ln Z_1 + \\beta U = N\\left(\\ln Z_1 - \\beta\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}\\right)$$\n\n4. 两边同乘玻耳兹曼常数 $k$，即得玻耳兹曼关系：\n   $$S = k\\ln\\Omega$$\n证毕。",
+      "points": [
+        "此推导是“三大统计均验证 $S = k\\ln\\Omega$”的玻耳兹曼版本，关键一步是把 $\\ln(a_l/\\omega_l)$ 化为 $\\ln N - \\ln Z_1 - \\beta\\varepsilon_l$。",
+        "若为非定域全同粒子系统，将 $\\Omega$ 换成 $\\Omega/N!$，对应 $S$ 减去 $k\\ln N!$，玻耳兹曼关系同样成立。"
+      ],
+      "pitfall": "注意 $\\Omega$ 中是 $\\omega_l^{a_l}$（底数是简并度 $\\omega_l$，指数是粒子数 $a_l$），切勿写反。",
+      "tags": [
+        "玻耳兹曼关系",
+        "斯特林公式",
+        "微观状态数",
+        "配分函数"
+      ],
+      "formulas": [
+        "f4-4",
+        "f5-1"
+      ]
+    },
+    {
+      "id": "th06-q4",
+      "ch": 7,
+      "num": 8,
+      "type": "推导证明",
+      "typeKey": "proof",
+      "shortTitle": "导出普朗克黑体辐射公式",
+      "stem": "将空窖辐射视为平衡态光子气体系统，光子是能量为 $\\hbar\\omega$ 的玻色子。试由玻色分布导出普朗克黑体辐射公式：\n$$U(\\omega, T)d\\omega = \\dfrac{V}{\\pi^2 c^3}\\dfrac{\\hbar\\omega^3}{e^{\\hbar\\omega/kT} - 1}d\\omega$$",
+      "answer": "利用光子双偏振态密度 $D(\\omega)d\\omega = \\dfrac{V}{\\pi^2 c^3}\\omega^2 d\\omega$、光子数不守恒（$\\alpha = 0$）的玻色分布 $f = \\dfrac{1}{e^{\\hbar\\omega/kT}-1}$ 及单光子能量 $\\hbar\\omega$ 相乘即得。",
+      "solution": "**证明**：\n\n1. **单量子态平均光子数**：光子为玻色子，空窖中光子可被器壁任意吸收与发射，光子数不守恒，故化学势 $\\mu = 0$（$\\alpha = 0$）。由玻色分布，频率为 $\\omega$ 的每个量子态上平均光子数为：\n   $$f(\\omega) = \\dfrac{1}{e^{\\hbar\\omega/kT} - 1}$$\n\n2. **光子频率态密度**：光子为横波，具有 **2 个独立偏振态**，故体积 $V$ 内动量大小在 $p \\sim p + dp$ 范围内的量子态数为：\n   $$D(p)dp = 2\\cdot\\dfrac{4\\pi V p^2 dp}{h^3} = \\dfrac{8\\pi V}{h^3}p^2 dp$$\n   由光子色散关系 $\\omega = ck$ 与德布罗意关系得 $p = \\dfrac{\\varepsilon}{c} = \\dfrac{\\hbar\\omega}{c}$，代入（注意 $h = 2\\pi\\hbar$）：\n   $$D(\\omega)d\\omega = \\dfrac{8\\pi V}{(2\\pi\\hbar)^3}\\cdot\\dfrac{\\hbar^3\\omega^2}{c^3}d\\omega = \\dfrac{V}{\\pi^2 c^3}\\omega^2 d\\omega$$\n\n3. **辐射能量分布**：角频率在 $\\omega \\sim \\omega + d\\omega$ 范围内的平均光子数为 $N_\\omega d\\omega = f(\\omega)D(\\omega)d\\omega$，乘以单光子能量 $\\hbar\\omega$ 即得普朗克黑体辐射公式：\n   $$U(\\omega, T)d\\omega = \\hbar\\omega\\cdot N_\\omega d\\omega = \\dfrac{V}{\\pi^2 c^3}\\dfrac{\\hbar\\omega^3}{e^{\\hbar\\omega/kT} - 1}d\\omega$$\n证毕。",
+      "points": [
+        "推导三大支柱：①光子数不守恒 $\\implies \\mu = 0$；②横波 2 个独立偏振 $\\implies 8\\pi V p^2 dp / h^3$；③相对论线性色散 $p = \\hbar\\omega/c$。",
+        "对全频段积分 $\\int_0^\\infty U(\\omega,T)d\\omega$ 并利用 $\\int_0^\\infty \\frac{x^3 dx}{e^x-1} = \\frac{\\pi^4}{15}$ 即得斯特藩-玻耳兹曼定律。"
+      ],
+      "pitfall": "注意角频率 $\\omega$ 版分母是 $\\pi^2 c^3$，而频率 $\\nu$ 版是 $\\frac{8\\pi V h\\nu^3}{c^3}$；换算时 $\\omega = 2\\pi\\nu$ 且 $h = 2\\pi\\hbar$ 切勿混用。",
+      "tags": [
+        "普朗克公式",
+        "黑体辐射",
+        "光子气体",
+        "玻色分布"
+      ],
+      "formulas": [
+        "f6-4",
+        "f6-la1",
+        "f6-la2"
+      ],
+      "lab": {
+        "id": "lab-planck",
+        "label": "黑体演示"
+      },
+      "examKey": true
+    },
+    {
+      "id": "th05-q8",
+      "ch": 7,
+      "num": 9,
+      "type": "推导证明",
+      "typeKey": "proof",
+      "shortTitle": "导出爱因斯坦固体内能与热容量",
+      "stem": "导出含有 $N$ 个原子的爱因斯坦固体的内能和热容量表达式：\n$$U = \\dfrac{3}{2}N\\hbar\\omega + \\dfrac{3N\\hbar\\omega}{e^{\\beta\\hbar\\omega} - 1},\\qquad C_V = 3Nk\\left(\\dfrac{\\theta_E}{T}\\right)^2\\dfrac{e^{\\theta_E/T}}{\\left(e^{\\theta_E/T} - 1\\right)^2}$$",
+      "answer": "将 $N$ 个原子视作 $3N$ 个同频独立定域线性谐振子，先求单振子配分函数 $Z_1 = \\dfrac{e^{-\\beta\\hbar\\omega/2}}{1 - e^{-\\beta\\hbar\\omega}}$，再由 $U = -3N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$ 与 $C_V = \\left(\\dfrac{\\partial U}{\\partial T}\\right)_V$ 导出。",
+      "solution": "**解**：\n\n1. **模型与能级**：按爱因斯坦假设，将 $N$ 个原子的热运动视为 $3N$ 个振动频率均为 $\\omega$ 的独立定域线性谐振子。每个振子的量子能级为：\n   $$\\varepsilon_n = \\left(n + \\dfrac{1}{2}\\right)\\hbar\\omega\\quad (n = 0, 1, 2, \\cdots)$$\n\n2. **单振子配分函数**：\n   $$Z_1 = \\sum_{n=0}^{\\infty} e^{-\\beta\\hbar\\omega(n + 1/2)} = e^{-\\beta\\hbar\\omega/2}\\sum_{n=0}^{\\infty}\\left(e^{-\\beta\\hbar\\omega}\\right)^n = \\dfrac{e^{-\\beta\\hbar\\omega/2}}{1 - e^{-\\beta\\hbar\\omega}}$$\n   取对数得：\n   $$\\ln Z_1 = -\\dfrac{1}{2}\\beta\\hbar\\omega - \\ln\\left(1 - e^{-\\beta\\hbar\\omega}\\right)$$\n\n3. **固体内能**：因共有 $3N$ 个振子，\n   $$U = -3N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta} = \\dfrac{3}{2}N\\hbar\\omega + \\dfrac{3N\\hbar\\omega e^{-\\beta\\hbar\\omega}}{1 - e^{-\\beta\\hbar\\omega}} = \\dfrac{3}{2}N\\hbar\\omega + \\dfrac{3N\\hbar\\omega}{e^{\\beta\\hbar\\omega} - 1}$$\n   （第一项为零点能，第二项为热激发能量。）\n\n4. **定容热容量**：\n   $$C_V = \\left(\\dfrac{\\partial U}{\\partial T}\\right)_V = -\\dfrac{1}{kT^2}\\left(\\dfrac{\\partial U}{\\partial\\beta}\\right)_V = 3Nk\\left(\\dfrac{\\hbar\\omega}{kT}\\right)^2\\dfrac{e^{\\beta\\hbar\\omega}}{\\left(e^{\\beta\\hbar\\omega} - 1\\right)^2}$$\n   引入爱因斯坦特征温度 $\\theta_E = \\dfrac{\\hbar\\omega}{k}$，即得：\n   $$C_V = 3Nk\\left(\\dfrac{\\theta_E}{T}\\right)^2\\dfrac{e^{\\theta_E/T}}{\\left(e^{\\theta_E/T} - 1\\right)^2}$$",
+      "points": [
+        "高温极限（$T \\gg \\theta_E$）：$C_V \\to 3Nk$（杜隆-珀蒂定律）。",
+        "低温极限（$T \\ll \\theta_E$）：$C_V \\approx 3Nk(\\theta_E/T)^2 e^{-\\theta_E/T} \\to 0$（指数衰减，比实验的德拜 $T^3$ 律下降过快）。"
+      ],
+      "pitfall": "别漏掉“$3N$ 个振子”的系数 $3$，且等比级数求和分母是 $1 - e^{-\\beta\\hbar\\omega}$。",
+      "tags": [
+        "爱因斯坦固体",
+        "配分函数",
+        "固体热容",
+        "零点能"
+      ],
+      "formulas": [
+        "f5-7",
+        "f5-la2"
+      ],
+      "lab": {
+        "id": "lab-heatcap",
+        "label": "热容演示"
+      },
+      "examKey": true
+    },
+    {
+      "id": "th05-q9",
+      "ch": 7,
+      "num": 10,
+      "type": "推导证明",
+      "typeKey": "proof",
+      "shortTitle": "导出爱因斯坦固体的熵表达式",
+      "stem": "导出含有 $N$ 个原子的爱因斯坦固体的熵表达式：\n$$S = 3Nk\\left[\\dfrac{\\beta\\hbar\\omega}{e^{\\beta\\hbar\\omega} - 1} - \\ln\\left(1 - e^{-\\beta\\hbar\\omega}\\right)\\right]$$",
+      "answer": "由单振子配分函数 $\\ln Z_1 = -\\dfrac{1}{2}\\beta\\hbar\\omega - \\ln(1 - e^{-\\beta\\hbar\\omega})$ 代入定域系统熵公式 $S = 3Nk\\left(\\ln Z_1 - \\beta\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}\\right)$，零点能项相消即得。",
+      "solution": "**解**：\n\n1. 按爱因斯坦模型，含 $N$ 个原子的固体等效于 $3N$ 个同频独立定域线性谐振子，能级 $\\varepsilon_n = \\left(n + \\dfrac{1}{2}\\right)\\hbar\\omega\\ (n = 0,1,2,\\cdots)$。\n\n2. 单振子配分函数：\n   $$Z_1 = \\sum_{n=0}^{\\infty} e^{-\\beta\\hbar\\omega(n+1/2)} = \\dfrac{e^{-\\beta\\hbar\\omega/2}}{1 - e^{-\\beta\\hbar\\omega}}$$\n   取对数并求对 $\\beta$ 的偏导：\n   $$\\ln Z_1 = -\\dfrac{1}{2}\\beta\\hbar\\omega - \\ln\\left(1 - e^{-\\beta\\hbar\\omega}\\right)$$\n   $$\\dfrac{\\partial\\ln Z_1}{\\partial\\beta} = -\\dfrac{1}{2}\\hbar\\omega - \\dfrac{\\hbar\\omega e^{-\\beta\\hbar\\omega}}{1 - e^{-\\beta\\hbar\\omega}} = -\\dfrac{1}{2}\\hbar\\omega - \\dfrac{\\hbar\\omega}{e^{\\beta\\hbar\\omega} - 1}$$\n\n3. 代入定域玻耳兹曼系统熵表达式 $S = 3Nk\\left(\\ln Z_1 - \\beta\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}\\right)$：\n   $$S = 3Nk\\left[-\\dfrac{1}{2}\\beta\\hbar\\omega - \\ln\\left(1 - e^{-\\beta\\hbar\\omega}\\right) + \\dfrac{1}{2}\\beta\\hbar\\omega + \\dfrac{\\beta\\hbar\\omega}{e^{\\beta\\hbar\\omega} - 1}\\right] = 3Nk\\left[\\dfrac{\\beta\\hbar\\omega}{e^{\\beta\\hbar\\omega} - 1} - \\ln\\left(1 - e^{-\\beta\\hbar\\omega}\\right)\\right]$$\n证毕。",
+      "points": [
+        "零点能 $-\\frac{1}{2}\\beta\\hbar\\omega$ 在熵表达式中精确抵消——零点运动不产生无序度。",
+        "当 $T \\to 0$（$\\beta\\to\\infty$）时 $S \\to 0$，自然满足热力学第三定律。"
+      ],
+      "pitfall": "晶体中各原子定域在格点附近、彼此可分辨，因此熵不减去 $k\\ln(3N)!$。",
+      "tags": [
+        "爱因斯坦固体",
+        "熵",
+        "配分函数",
+        "热力学第三定律"
+      ],
+      "formulas": [
+        "f5-1",
+        "f5-7",
+        "f5-la2"
+      ]
+    },
+    {
+      "id": "th07-q9",
+      "ch": 7,
+      "num": 11,
+      "type": "推导证明",
+      "typeKey": "proof",
+      "shortTitle": "固体热容量的德拜模型与低温 T³ 律",
+      "stem": "德拜模型将含 $N$ 个原子的固体视作体积为 $V$ 的连续弹性介质，存在 $1$ 支纵波（声速 $c_l$）与 $2$ 支横波（声速 $c_t$），引入德拜截止频率 $\\omega_D$ 以满足总独立简正振动模式数为 $3N$。\n\n1. 导出弹性波频谱态密度 $D(\\omega)d\\omega = \\dfrac{9N}{\\omega_D^3}\\omega^2 d\\omega\\ (0 \\le \\omega \\le \\omega_D)$；\n2. 导出低温极限（$T \\ll \\theta_D = \\dfrac{\\hbar\\omega_D}{k}$）下的固体内能与**德拜 $T^3$ 律**（已知 $\\int_0^\\infty \\dfrac{x^3\\,dx}{e^x - 1} = \\dfrac{\\pi^4}{15}$）：\n$$C_V = 3Nk\\dfrac{4\\pi^4}{5}\\left(\\dfrac{T}{\\theta_D}\\right)^3$$",
+      "answer": "1. 由波矢态数叠加 1 纵 2 横声波并由 $\\int_0^{\\omega_D} B\\omega^2 d\\omega = 3N$ 定出 $B = \\dfrac{9N}{\\omega_D^3}$，即得 $D(\\omega)d\\omega = \\dfrac{9N}{\\omega_D^3}\\omega^2 d\\omega$；\n2. 低温极限内能 $U = U_0 + 3Nk\\dfrac{\\pi^4 T^4}{5\\theta_D^3}$，求导即得 $C_V = 3Nk\\dfrac{4\\pi^4}{5}\\left(\\dfrac{T}{\\theta_D}\\right)^3$。",
+      "solution": "**证明**：\n\n1. **德拜频谱态密度**：\n   在体积 $V$ 的连续弹性介质中，单支偏振波在波矢大小 $q \\sim q + dq$ 内的简正模式数为 $\\dfrac{V\\cdot 4\\pi q^2 dq}{(2\\pi)^3} = \\dfrac{V}{2\\pi^2}q^2 dq$。利用线色散关系 $\\omega = c_l q$（1 支纵波）和 $\\omega = c_t q$（2 支横波），总模式态密度为：\n   $$D(\\omega)d\\omega = \\dfrac{V}{2\\pi^2}\\left(\\dfrac{1}{c_l^3} + \\dfrac{2}{c_t^3}\\right)\\omega^2 d\\omega \\equiv B\\omega^2 d\\omega$$\n   由晶体总振动自由度为 $3N$ 确定德拜截止频率 $\\omega_D$ 与系数 $B$：\n   $$\\int_0^{\\omega_D} B\\omega^2 d\\omega = \\dfrac{1}{3}B\\omega_D^3 = 3N \\implies B = \\dfrac{9N}{\\omega_D^3}$$\n   故得德拜态密度：\n   $$D(\\omega)d\\omega = \\dfrac{9N}{\\omega_D^3}\\omega^2 d\\omega\\quad (0 \\le \\omega \\le \\omega_D)$$\n\n2. **低温内能与德拜 $T^3$ 律**：\n   将每个简正模式视作角频率为 $\\omega$ 的量子谐振子，其平均能量为 $\\dfrac{1}{2}\\hbar\\omega + \\dfrac{\\hbar\\omega}{e^{\\beta\\hbar\\omega} - 1}$，总内能为：\n   $$U = U_0 + \\int_0^{\\omega_D} \\dfrac{\\hbar\\omega}{e^{\\beta\\hbar\\omega} - 1}\\cdot\\dfrac{9N}{\\omega_D^3}\\omega^2 d\\omega$$\n   （$U_0 = \\int_0^{\\omega_D}\\frac{1}{2}\\hbar\\omega D(\\omega)d\\omega = \\frac{9}{8}N\\hbar\\omega_D$ 为零点能。）令 $x = \\beta\\hbar\\omega$，引入德拜温度 $\\theta_D = \\dfrac{\\hbar\\omega_D}{k}$：\n   $$U = U_0 + 9NkT\\left(\\dfrac{T}{\\theta_D}\\right)^3\\int_0^{\\theta_D/T} \\dfrac{x^3\\,dx}{e^x - 1}$$\n   在低温极限 $T \\ll \\theta_D$ 下，积分上限 $\\dfrac{\\theta_D}{T} \\to \\infty$，代入 $\\int_0^\\infty \\dfrac{x^3\\,dx}{e^x - 1} = \\dfrac{\\pi^4}{15}$：\n   $$U \\approx U_0 + 9NkT\\left(\\dfrac{T}{\\theta_D}\\right)^3\\cdot\\dfrac{\\pi^4}{15} = U_0 + 3Nk\\dfrac{\\pi^4 T^4}{5\\theta_D^3}$$\n   对温度求偏导，即得著名的**德拜 $T^3$ 律**：\n   $$C_V = \\left(\\dfrac{\\partial U}{\\partial T}\\right)_V = 3Nk\\dfrac{4\\pi^4}{5}\\left(\\dfrac{T}{\\theta_D}\\right)^3$$",
+      "points": [
+        "相比爱因斯坦模型（单一频率、低温指数衰减过快），德拜模型保留了低频长波声子（$\\omega \\to 0$ 连续谱），完美解释了非金属固体低温 $C_V \\propto T^3$ 实验规律。",
+        "高温极限 $T \\gg \\theta_D$ 时，$x \\ll 1, e^x - 1 \\approx x$，积分给出 $\\dfrac{1}{3}(\\theta_D/T)^3$，自动回到杜隆-珀蒂定律 $C_V \\to 3Nk$。"
+      ],
+      "pitfall": "弹性固体中是 **1 支纵波 + 2 支横波**（共 3 支偏振），而真空电磁波/光子仅有 2 支横波；且晶格有最高截止频率 $\\omega_D$ 以保证模式总数为 $3N$。",
+      "tags": [
+        "德拜模型",
+        "德拜T³律",
+        "简正振动",
+        "固体热容"
+      ],
+      "formulas": [
+        "f5-7",
+        "f7-debye",
+        "f6-la2"
+      ],
+      "lab": {
+        "id": "lab-heatcap",
+        "label": "热容演示"
+      }
+    },
+    {
+      "id": "th04-q4",
+      "ch": 7,
+      "num": 12,
+      "type": "填空题",
+      "typeKey": "blank",
+      "shortTitle": "三大统计分布与过渡条件",
+      "stem": "玻色分布表为 ______________；费米分布表为 ______________；玻耳兹曼分布表为 ______________。当满足条件 ______________ 时，玻色分布和费米分布均过渡到玻耳兹曼分布。",
+      "answer": "$a_l = \\dfrac{\\omega_l}{e^{\\alpha + \\beta\\varepsilon_l} - 1}$；$a_l = \\dfrac{\\omega_l}{e^{\\alpha + \\beta\\varepsilon_l} + 1}$；$a_l = \\omega_l e^{-\\alpha - \\beta\\varepsilon_l}$；$e^{-\\alpha} \\ll 1$（或 $e^{\\alpha} \\gg 1$）。",
+      "solution": "在约束 $\\sum a_l = N, \\sum a_l\\varepsilon_l = E$ 下对三种微观状态数 $\\ln\\Omega$ 用拉格朗日乘子法求极值即得上述三式。当 $e^{-\\alpha} \\ll 1$（等价于 $e^\\alpha \\gg 1$）时，对所有非负能级 $\\varepsilon_l \\ge 0$ 皆有 $e^{\\alpha + \\beta\\varepsilon_l} \\gg 1$，分母中 $\\mp 1$ 可忽略，退化为玻耳兹曼分布。",
+      "points": [
+        "玻色分母为 **$-1$**（允许单态无限聚集），费米分母为 **$+1$**（保证 $a_l/\\omega_l \\le 1$，满足泡利不相容原理）。",
+        "参数关系：$\\beta = 1/(kT)$，$\\alpha = -\\mu/(kT)$。"
+      ],
+      "pitfall": "别写反玻色与费米分母中的正负号：记住“费米加 1 保小于 1（泡利不相容）”。",
+      "tags": [
+        "玻色分布",
+        "费米分布",
+        "玻耳兹曼分布",
+        "经典极限"
+      ],
+      "formulas": [
+        "f4-5",
+        "f4-6"
+      ],
+      "lab": {
+        "id": "lab-dist",
+        "label": "分布演示"
+      }
+    },
+    {
+      "id": "th04-q5",
+      "ch": 7,
       "num": 13,
+      "type": "填空题",
+      "typeKey": "blank",
+      "shortTitle": "费米分布的物理定义",
+      "stem": "费米分布是指，处在 ______________、______________ 的费米系统，粒子在 ______________ 的 ______________ 分布。",
+      "answer": "**平衡态**；**孤立**；**能级上**；**最概然**。",
+      "solution": "费米-狄拉克分布是通过对平衡态孤立全同近独立费米系统的微观状态数 $\\Omega_{\\text{F.D.}}$ 在总粒子数和总能量约束下求极大值得到的，因此它描述的是粒子在各能级上的**最概然分布**（在热力学极限下亦等于平均分布）。",
+      "points": [
+        "近独立粒子统计基于微正则（孤立系）用最概然法导出三大分布；巨正则系综则直接导出平均分布，两者在热力学极限下完全一致。"
+      ],
+      "pitfall": "四个关键词缺一不可：平衡态、孤立、能级上、最概然。",
+      "tags": [
+        "费米分布",
+        "最概然分布",
+        "近独立子系"
+      ],
+      "formulas": [
+        "f4-5"
+      ]
+    },
+    {
+      "id": "th04-q6",
+      "ch": 7,
+      "num": 14,
+      "type": "填空题",
+      "typeKey": "blank",
+      "shortTitle": "玻色分布的物理定义",
+      "stem": "玻色分布是指，处在 ______________、______________ 的玻色系统，粒子在 ______________ 的 ______________ 分布。",
+      "answer": "**平衡态**；**孤立**；**能级上**；**最概然**。",
+      "solution": "玻色-爱因斯坦分布描述处于平衡态的孤立全同近独立玻色子系统中，使系统微观状态数 $\\Omega_{\\text{B.E.}}$ 达到极大的粒子在各能级上的**最概然分布**。",
+      "points": [
+        "玻色子自旋为整数（如光子、声子、$^4\\mathrm{He}$ 原子），不受泡利不相容原理限制。"
+      ],
+      "pitfall": "当系统粒子数不守恒（如光子、声子）时，约束条件中去掉 $\\delta N = 0$，即令 $\\alpha = 0$。",
+      "tags": [
+        "玻色分布",
+        "最概然分布",
+        "近独立子系"
+      ],
+      "formulas": [
+        "f4-5"
+      ]
+    },
+    {
+      "id": "th04-q13",
+      "ch": 7,
+      "num": 15,
       "type": "推导证明",
       "typeKey": "proof",
       "examKey": true,
@@ -2311,8 +2497,8 @@
     },
     {
       "id": "th04-q14",
-      "ch": 4,
-      "num": 14,
+      "ch": 7,
+      "num": 16,
       "type": "推导证明",
       "typeKey": "proof",
       "examKey": true,
@@ -2345,328 +2531,142 @@
       }
     },
     {
-      "id": "th05-q1",
-      "ch": 5,
-      "num": 1,
-      "type": "选择题",
-      "typeKey": "choice",
-      "shortTitle": "能量均分定理配方法求平均能量",
-      "stem": "已知粒子能量表达式为\n$$\\varepsilon = \\dfrac{1}{2m}(p_x^2 + p_y^2 + p_z^2) + ax^2 + bx$$\n其中 $a\\ (>0)$、$b$ 为常量，则依据能量均分定理粒子的平均能量为（　　）。\n\n- （A）$\\dfrac{3}{2}kT$\n- （B）$2kT$\n- （C）$2kT - \\dfrac{b^2}{4a}$\n- （D）$\\dfrac{5}{2}kT$",
-      "answer": "**（C）$2kT - \\dfrac{b^2}{4a}$**",
-      "solution": "对含一次项的势能进行配方：\n$$ax^2 + bx = a\\left(x + \\dfrac{b}{2a}\\right)^2 - \\dfrac{b^2}{4a}$$\n令 $x' = x + \\dfrac{b}{2a}$，能量化为 4 个独立平方项与一个常量之和：\n$$\\varepsilon = \\dfrac{p_x^2}{2m} + \\dfrac{p_y^2}{2m} + \\dfrac{p_z^2}{2m} + a(x')^2 - \\dfrac{b^2}{4a}$$\n由能量均分定理，每个独立平方项的平均值为 $\\dfrac{1}{2}kT$，常量的平均值等于其自身，故：\n$$\\bar{\\varepsilon} = 4\\times\\dfrac{1}{2}kT - \\dfrac{b^2}{4a} = 2kT - \\dfrac{b^2}{4a}$$\n故选 **（C）**。",
-      "points": [
-        "能量均分定理仅适用于**独立平方项**；出现线性项 $bx$ 时必须先配方平移坐标原点。",
-        "平移后的常量项 $-\\dfrac{b^2}{4a}$ 代表势能最低点偏移，直接计入平均能量，但不贡献热容量 $C_V = \\partial U/\\partial T$。"
-      ],
-      "pitfall": "最容易直接漏掉常数项误选（B）$2kT$，或错把 $bx$ 也当一个自由度误选（D）。",
-      "tags": [
-        "能量均分定理",
-        "配方法",
-        "平均能量"
-      ],
-      "formulas": [
-        "f5-4"
-      ]
-    },
-    {
-      "id": "th05-q2",
-      "ch": 5,
-      "num": 2,
-      "type": "选择题",
-      "typeKey": "choice",
-      "shortTitle": "玻耳兹曼统计内能的配分函数表达式",
-      "stem": "玻耳兹曼统计中用粒子配分函数 $Z_1$ 表示的内能是（　　）。\n\n- （A）$U = -Z_1\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$\n- （B）$U = -N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$\n- （C）$U = -\\dfrac{1}{\\beta}\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$\n- （D）$U = -\\dfrac{N}{\\beta}\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$",
-      "answer": "**（B）$U = -N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$**",
-      "solution": "由 $Z_1 = \\sum_l \\omega_l e^{-\\beta\\varepsilon_l}$ 与 $a_l = \\dfrac{N}{Z_1}\\omega_l e^{-\\beta\\varepsilon_l}$，系统内能为：\n$$U = \\sum_l a_l\\varepsilon_l = \\dfrac{N}{Z_1}\\sum_l \\varepsilon_l\\omega_l e^{-\\beta\\varepsilon_l} = \\dfrac{N}{Z_1}\\left(-\\dfrac{\\partial Z_1}{\\partial\\beta}\\right) = -N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$$\n故选 **（B）**。",
-      "points": [
-        "利用量纲检验也可秒杀：$\\beta = 1/(kT)$ 量纲为能量倒数，故 $\\partial\\ln Z_1/\\partial\\beta$ 已有能量量纲，前系数必为无量纲粒子数 $-N$。",
-        "对比广义力 $Y = -\\dfrac{N}{\\beta}\\dfrac{\\partial\\ln Z_1}{\\partial y}$（对广义坐标 $y$ 求导，需除以 $\\beta$）。"
-      ],
-      "pitfall": "别把广义力中的因子 $1/\\beta$ 错套到内能公式上而误选（D）。",
-      "tags": [
-        "配分函数",
-        "玻耳兹曼统计",
-        "内能"
-      ],
-      "formulas": [
-        "f5-1"
-      ]
-    },
-    {
-      "id": "th05-q3",
-      "ch": 5,
-      "num": 3,
+      "id": "th06-q1",
+      "ch": 7,
+      "num": 17,
       "type": "填空题",
       "typeKey": "blank",
-      "shortTitle": "双原子理想气体各温区定容热容",
-      "stem": "对于含 $N$ 个分子的双原子分子理想气体，在一般温度下，原子内部电子的运动对热容量 ______________；温度远大于振动特征温度时，______________；温度远小于转动特征温度时，______________；温度远大于转动特征温度而远小于振动特征温度时，______________。",
-      "answer": "**无贡献**；$C_V = \\dfrac{7}{2}Nk$；$C_V = \\dfrac{3}{2}Nk$；$C_V = \\dfrac{5}{2}Nk$。",
-      "solution": "双原子分子包含 3 个平动、2 个转动、1 个振动（动能+势能共 2 个平方项）自由度：\n- 一般温度远低于电子激发特征温度（$10^4\\sim 10^5\\,\\mathrm{K}$），电子冻结，对热容**无贡献**；\n- $T \\ll \\theta_r$：仅平动激发（3 个平方项），$C_V = \\dfrac{3}{2}Nk$；\n- $\\theta_r \\ll T \\ll \\theta_v$（常温典型区）：平动 + 转动（5 个平方项），$C_V = \\dfrac{5}{2}Nk$；\n- $T \\gg \\theta_v$：平动 + 转动 + 振动（7 个平方项），$C_V = \\dfrac{7}{2}Nk$。",
+      "shortTitle": "量子系统巨配分函数热力学表达式",
+      "stem": "玻色系统和费米系统的巨配分函数用 $\\Xi$ 表示，系统平均粒子数为 ______________，内能表为 ______________，广义力表为 ______________，熵表为 ______________。",
+      "answer": "$\\bar{N} = -\\dfrac{\\partial\\ln\\Xi}{\\partial\\alpha}$，$U = -\\dfrac{\\partial\\ln\\Xi}{\\partial\\beta}$，$Y = -\\dfrac{1}{\\beta}\\dfrac{\\partial\\ln\\Xi}{\\partial y}$，$S = k\\left(\\ln\\Xi - \\alpha\\dfrac{\\partial\\ln\\Xi}{\\partial\\alpha} - \\beta\\dfrac{\\partial\\ln\\Xi}{\\partial\\beta}\\right)$。",
+      "solution": "无论玻色系统 $\\ln\\Xi = -\\sum_l \\omega_l\\ln(1 - e^{-\\alpha-\\beta\\varepsilon_l})$ 还是费米系统 $\\ln\\Xi = \\sum_l \\omega_l\\ln(1 + e^{-\\alpha-\\beta\\varepsilon_l})$，特性函数 $\\ln\\Xi(\\alpha, \\beta, y)$ 对应的四个统计表达式形式完全一致。",
       "points": [
-        "自由度“量子冻结”现象无法用经典能量均分定理解释，是量子统计的经典胜利之一。",
-        "特征温度排序：$\\theta_t \\ll \\theta_r (1\\sim 100\\,\\mathrm{K}) \\ll \\theta_v (\\sim 10^3\\,\\mathrm{K}) \\ll \\theta_e (10^4\\sim 10^5\\,\\mathrm{K})$。"
+        "相比玻耳兹曼单粒子配分函数 $Z_1$，巨配分函数 $\\Xi$ 已涵盖全部粒子数（不再乘以 $N$），且熵中多出 $-\\alpha\\partial_\\alpha\\ln\\Xi = \\alpha\\bar{N}$ 项。",
+        "压强特例：$p = -Y = \\dfrac{1}{\\beta}\\dfrac{\\partial\\ln\\Xi}{\\partial V}$。"
       ],
-      "pitfall": "看清每空对应的温区顺序（题目先问“远大于振动特征温度”，再问“远小于转动”，最后问“中间温区”），切忌不看题干按 3/2、5/2、7/2 顺填！",
+      "pitfall": "切勿在 $\\ln\\Xi$ 的热力学公式前再多乘一个 $N$！",
       "tags": [
-        "双原子分子",
-        "定容热容",
-        "特征温度",
-        "自由度冻结"
-      ],
-      "formulas": [
-        "f5-5"
-      ],
-      "lab": {
-        "id": "lab-heatcap",
-        "label": "热容演示"
-      }
-    },
-    {
-      "id": "th05-q4",
-      "ch": 5,
-      "num": 4,
-      "type": "填空题",
-      "typeKey": "blank",
-      "shortTitle": "玻耳兹曼系统热力学量统计表达式",
-      "stem": "玻耳兹曼系统（定域系统）粒子配分函数用 $Z_1$ 表示，内能统计表达式为 ______________，广义力统计表达式为 ______________，熵的统计表达式为 ______________，自由能的统计表达式为 ______________。",
-      "answer": "$U = -N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$，$Y = -\\dfrac{N}{\\beta}\\dfrac{\\partial\\ln Z_1}{\\partial y}$，$S = Nk\\left(\\ln Z_1 - \\beta\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}\\right)$，$F = -NkT\\ln Z_1$。",
-      "solution": "对定域玻耳兹曼系统，由 $F = -NkT\\ln Z_1$（或 $a_l = \\frac{N}{Z_1}\\omega_l e^{-\\beta\\varepsilon_l}$）直接求偏导即可写出内能、广义力与熵全部四式；若为满足经典极限的非定域全同气体，则 $S$ 需减去 $k\\ln N!$，$F$ 需加上 $kT\\ln N!$（$U, Y$ 不变）。",
-      "points": [
-        "$F = U - TS$ 可直接作为验算：$U - TS = -N\\partial_\\beta\\ln Z_1 - NkT(\\ln Z_1 - \\beta\\partial_\\beta\\ln Z_1) = -NkT\\ln Z_1$。"
-      ],
-      "pitfall": "区分定域与非定域：$U$ 和 $Y$ 两式完全相同，唯有 $S$ 和 $F$ 相差一个 $N!$ 修正项。",
-      "tags": [
-        "玻耳兹曼统计",
-        "配分函数",
+        "巨配分函数",
+        "玻色统计",
+        "费米统计",
         "热力学量"
       ],
       "formulas": [
-        "f5-1"
+        "f6-1"
       ]
     },
     {
-      "id": "th05-q5",
-      "ch": 5,
-      "num": 5,
-      "type": "简述题",
-      "typeKey": "short",
-      "shortTitle": "常温或低温下原子内电子无热容贡献的原因",
-      "stem": "为什么在常温或低温下原子内部的电子对热容量没有贡献？",
-      "answer": "不考虑能级精细结构时，原子内电子第一激发态与基态的能量差约为 $1\\sim 10\\,\\mathrm{eV}$，对应的特征温度高达 $10^4\\sim 10^5\\,\\mathrm{K}$。在常温或低温下（$kT \\ll \\Delta\\varepsilon$），电子通过热运动获得如此大能量而跃迁到激发态的概率几乎为零，平均而言电子被冻结在基态，因此对热容量没有贡献。",
-      "solution": "按玻耳兹曼因子 $e^{-\\Delta\\varepsilon/(kT)}$，常温 $T \\approx 300\\,\\mathrm{K}$ 时 $kT \\approx 0.026\\,\\mathrm{eV}$，而原子电子激发能 $\\Delta\\varepsilon \\sim 1\\sim 10\\,\\mathrm{eV}$，故 $e^{-\\Delta\\varepsilon/(kT)} \\lesssim e^{-40} \\approx 10^{-18} \\to 0$。电子几乎全部处于基态，内能不随温度变化，故 $C_V^e = \\partial U_e/\\partial T \\approx 0$。",
-      "points": [
-        "定量量级：$\\Delta\\varepsilon \\sim 1\\sim 10\\,\\mathrm{eV} \\iff \\theta_e = \\Delta\\varepsilon/k \\sim 10^4\\sim 10^5\\,\\mathrm{K}$。",
-        "物理关键词：热运动能量远小于能级差、跃迁概率趋零、冻结在基态。"
-      ],
-      "pitfall": "注意本题问的是**原子内部的束缚电子**（能级分立、跃迁能隙大），与金属中强简并自由电子气（泡利不相容仅费米面附近 $kT/\\mu(0)$ 比例参与激发）的机制不同，切勿混答。",
-      "tags": [
-        "电子热容",
-        "特征温度",
-        "能级冻结"
-      ],
-      "formulas": [
-        "f5-5"
-      ],
-      "lab": {
-        "id": "lab-heatcap",
-        "label": "热容演示"
-      }
-    },
-    {
-      "id": "th05-q6",
-      "ch": 5,
-      "num": 6,
-      "type": "简述题",
-      "typeKey": "short",
-      "shortTitle": "常温或低温下双原子分子振动可忽略的原因",
-      "stem": "为什么在常温或低温下双原子分子的振动对热容量贡献可以忽略？",
-      "answer": "因为双原子分子的振动特征温度 $\\theta_v = \\dfrac{\\hbar\\omega}{k} \\sim 10^3\\,\\mathrm{K}$，在常温或低温下满足 $kT \\ll k\\theta_v = \\hbar\\omega$，振子通过热运动获得能量 $\\hbar\\omega$ 跃迁到激发态的概率极小（振动自由度被冻结在基态），因此对热容量的贡献可以忽略。",
-      "solution": "双原子分子振动能级间距 $\\Delta\\varepsilon = \\hbar\\omega = k\\theta_v$（典型值如 $\\mathrm{N}_2: 3374\\,\\mathrm{K}$，$\\mathrm{O}_2: 2256\\,\\mathrm{K}$，$\\mathrm{H}_2: 6332\\,\\mathrm{K}$）。振动热容为 $C_V^v = Nk(\\theta_v/T)^2\\frac{e^{\\theta_v/T}}{(e^{\\theta_v/T}-1)^2}$，当 $T \\ll \\theta_v$ 时按 $e^{-\\theta_v/T}$ 指数衰减趋于零。",
-      "points": [
-        "关键量级：$\\theta_v = \\hbar\\omega/k \\sim 10^3\\,\\mathrm{K}$；当 $T \\ll \\theta_v$ 时激发概率 $e^{-\\theta_v/T} \\ll 1$。",
-        "常温下双原子气体呈现 $C_V \\approx \\frac{5}{2}Nk$（仅平动 3 + 转动 2）。"
-      ],
-      "pitfall": "必须明确写出特征温度量级 $\\theta_v \\sim 10^3\\,\\mathrm{K}$ 和能级间距 $\\hbar\\omega = k\\theta_v$。",
-      "tags": [
-        "双原子分子",
-        "振动特征温度",
-        "热容量"
-      ],
-      "formulas": [
-        "f5-5"
-      ],
-      "lab": {
-        "id": "lab-heatcap",
-        "label": "热容演示"
-      }
-    },
-    {
-      "id": "th05-q7",
-      "ch": 5,
-      "num": 7,
-      "type": "简述题",
-      "typeKey": "short",
-      "shortTitle": "能量均分定理的表述",
-      "stem": "简述能量均分定理。",
-      "answer": "对于处在**平衡态的经典系统**，当系统的温度为 $T$ 时，粒子能量 $\\varepsilon$ 的表达式中的**每一个独立平方项**的统计平均值均为 $\\dfrac{1}{2}kT$。",
-      "solution": "若经典体系哈密顿量（或单粒子能量）可分解为 $\\varepsilon = c\\xi^2 + \\varepsilon'$（其中 $\\xi$ 为某一广义坐标或广义动量，取值范围为 $(-\\infty,+\\infty)$，且 $\\varepsilon'$ 不含 $\\xi$），则由经典玻耳兹曼分布直接积分可得 $\\overline{c\\xi^2} = \\dfrac{\\int_{-\\infty}^{\\infty} c\\xi^2 e^{-\\beta c\\xi^2}d\\xi}{\\int_{-\\infty}^{\\infty} e^{-\\beta c\\xi^2}d\\xi} = \\dfrac{1}{2\\beta} = \\dfrac{1}{2}kT$。",
-      "points": [
-        "成立前提：①平衡态；②经典统计适用（$kT \\gg \\Delta\\varepsilon$，无量子冻结）；③能量中的**独立平方项**。"
-      ],
-      "pitfall": "不可遗漏“经典系统”“平衡态”“独立平方项”三个核心定语。",
-      "tags": [
-        "能量均分定理",
-        "经典统计"
-      ],
-      "formulas": [
-        "f5-4"
-      ]
-    },
-    {
-      "id": "th05-q8",
-      "ch": 5,
-      "num": 8,
+      "id": "th06-q5",
+      "ch": 7,
+      "num": 18,
       "type": "推导证明",
       "typeKey": "proof",
-      "shortTitle": "导出爱因斯坦固体内能与热容量",
-      "stem": "导出含有 $N$ 个原子的爱因斯坦固体的内能和热容量表达式：\n$$U = \\dfrac{3}{2}N\\hbar\\omega + \\dfrac{3N\\hbar\\omega}{e^{\\beta\\hbar\\omega} - 1},\\qquad C_V = 3Nk\\left(\\dfrac{\\theta_E}{T}\\right)^2\\dfrac{e^{\\theta_E/T}}{\\left(e^{\\theta_E/T} - 1\\right)^2}$$",
-      "answer": "将 $N$ 个原子视作 $3N$ 个同频独立定域线性谐振子，先求单振子配分函数 $Z_1 = \\dfrac{e^{-\\beta\\hbar\\omega/2}}{1 - e^{-\\beta\\hbar\\omega}}$，再由 $U = -3N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$ 与 $C_V = \\left(\\dfrac{\\partial U}{\\partial T}\\right)_V$ 导出。",
-      "solution": "**解**：\n\n1. **模型与能级**：按爱因斯坦假设，将 $N$ 个原子的热运动视为 $3N$ 个振动频率均为 $\\omega$ 的独立定域线性谐振子。每个振子的量子能级为：\n   $$\\varepsilon_n = \\left(n + \\dfrac{1}{2}\\right)\\hbar\\omega\\quad (n = 0, 1, 2, \\cdots)$$\n\n2. **单振子配分函数**：\n   $$Z_1 = \\sum_{n=0}^{\\infty} e^{-\\beta\\hbar\\omega(n + 1/2)} = e^{-\\beta\\hbar\\omega/2}\\sum_{n=0}^{\\infty}\\left(e^{-\\beta\\hbar\\omega}\\right)^n = \\dfrac{e^{-\\beta\\hbar\\omega/2}}{1 - e^{-\\beta\\hbar\\omega}}$$\n   取对数得：\n   $$\\ln Z_1 = -\\dfrac{1}{2}\\beta\\hbar\\omega - \\ln\\left(1 - e^{-\\beta\\hbar\\omega}\\right)$$\n\n3. **固体内能**：因共有 $3N$ 个振子，\n   $$U = -3N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta} = \\dfrac{3}{2}N\\hbar\\omega + \\dfrac{3N\\hbar\\omega e^{-\\beta\\hbar\\omega}}{1 - e^{-\\beta\\hbar\\omega}} = \\dfrac{3}{2}N\\hbar\\omega + \\dfrac{3N\\hbar\\omega}{e^{\\beta\\hbar\\omega} - 1}$$\n   （第一项为零点能，第二项为热激发能量。）\n\n4. **定容热容量**：\n   $$C_V = \\left(\\dfrac{\\partial U}{\\partial T}\\right)_V = -\\dfrac{1}{kT^2}\\left(\\dfrac{\\partial U}{\\partial\\beta}\\right)_V = 3Nk\\left(\\dfrac{\\hbar\\omega}{kT}\\right)^2\\dfrac{e^{\\beta\\hbar\\omega}}{\\left(e^{\\beta\\hbar\\omega} - 1\\right)^2}$$\n   引入爱因斯坦特征温度 $\\theta_E = \\dfrac{\\hbar\\omega}{k}$，即得：\n   $$C_V = 3Nk\\left(\\dfrac{\\theta_E}{T}\\right)^2\\dfrac{e^{\\theta_E/T}}{\\left(e^{\\theta_E/T} - 1\\right)^2}$$",
+      "shortTitle": "由玻色系统导出 S = k ln Ω",
+      "stem": "平衡态玻色系统可能的微观运动状态数由玻-爱统计公式给出：\n$$\\Omega = \\prod_l \\dfrac{(\\omega_l + a_l - 1)!}{a_l!(\\omega_l - 1)!}$$\n试由此和玻色系统的熵的统计表达式 $S = k\\left(\\ln\\Xi - \\alpha\\dfrac{\\partial}{\\partial\\alpha}\\ln\\Xi - \\beta\\dfrac{\\partial}{\\partial\\beta}\\ln\\Xi\\right)$ 导出玻耳兹曼关系 $S = k\\ln\\Omega$。",
+      "answer": "对 $\\ln\\Omega$ 应用斯特林公式化简，代入玻色分布 $1 + \\dfrac{\\omega_l}{a_l} = e^{\\alpha+\\beta\\varepsilon_l}$、$1 + \\dfrac{a_l}{\\omega_l} = (1 - e^{-\\alpha-\\beta\\varepsilon_l})^{-1}$ 及 $\\ln\\Xi$、$\\bar{N}$、$U$ 的偏导表达式，即得 $k\\ln\\Omega = S$。",
+      "solution": "**证明**：\n\n1. 在宏观系统 $\\omega_l \\gg 1, a_l \\gg 1$ 下略去 $-1$ 并对 $\\ln\\Omega$ 应用斯特林公式 $\\ln X! \\approx X\\ln X - X$：\n   $$\\ln\\Omega = \\sum_l \\left[(\\omega_l + a_l)\\ln(\\omega_l + a_l) - a_l\\ln a_l - \\omega_l\\ln\\omega_l\\right]$$\n   合并对数项：\n   $$\\ln\\Omega = \\sum_l \\left[a_l\\ln\\left(1 + \\dfrac{\\omega_l}{a_l}\\right) + \\omega_l\\ln\\left(1 + \\dfrac{a_l}{\\omega_l}\\right)\\right] \\tag{1}$$\n\n2. 由平衡态玻色分布 $a_l = \\dfrac{\\omega_l}{e^{\\alpha+\\beta\\varepsilon_l} - 1}$，立得：\n   $$1 + \\dfrac{\\omega_l}{a_l} = e^{\\alpha + \\beta\\varepsilon_l},\\qquad 1 + \\dfrac{a_l}{\\omega_l} = \\dfrac{e^{\\alpha+\\beta\\varepsilon_l}}{e^{\\alpha+\\beta\\varepsilon_l} - 1} = \\dfrac{1}{1 - e^{-\\alpha - \\beta\\varepsilon_l}} \\tag{2}$$\n\n3. 将 (2) 代入 (1)，注意玻色系统巨配分函数 $\\ln\\Xi = -\\sum_l \\omega_l\\ln\\left(1 - e^{-\\alpha-\\beta\\varepsilon_l}\\right)$：\n   $$\\ln\\Omega = \\sum_l a_l(\\alpha + \\beta\\varepsilon_l) - \\sum_l \\omega_l\\ln\\left(1 - e^{-\\alpha - \\beta\\varepsilon_l}\\right) = \\alpha\\bar{N} + \\beta U + \\ln\\Xi$$\n\n4. 代入 $\\bar{N} = -\\dfrac{\\partial\\ln\\Xi}{\\partial\\alpha}$ 与 $U = -\\dfrac{\\partial\\ln\\Xi}{\\partial\\beta}$，两端同乘 $k$：\n   $$k\\ln\\Omega = k\\left(\\ln\\Xi - \\alpha\\dfrac{\\partial\\ln\\Xi}{\\partial\\alpha} - \\beta\\dfrac{\\partial\\ln\\Xi}{\\partial\\beta}\\right) = S$$\n证毕。",
       "points": [
-        "高温极限（$T \\gg \\theta_E$）：$C_V \\to 3Nk$（杜隆-珀蒂定律）。",
-        "低温极限（$T \\ll \\theta_E$）：$C_V \\approx 3Nk(\\theta_E/T)^2 e^{-\\theta_E/T} \\to 0$（指数衰减，比实验的德拜 $T^3$ 律下降过快）。"
+        "技巧核心：将 $(\\omega_l+a_l)\\ln(\\omega_l+a_l) - a_l\\ln a_l - \\omega_l\\ln\\omega_l$ 重排为 $a_l\\ln(1+\\omega_l/a_l) + \\omega_l\\ln(1+a_l/\\omega_l)$，两项分别精确对应 $\\alpha\\bar{N}+\\beta U$ 与 $\\ln\\Xi$。"
       ],
-      "pitfall": "别漏掉“$3N$ 个振子”的系数 $3$，且等比级数求和分母是 $1 - e^{-\\beta\\hbar\\omega}$。",
+      "pitfall": "注意玻色系统 $\\ln\\Xi$ 前面的负号：$\\ln\\frac{1}{1 - e^{-\\alpha-\\beta\\varepsilon_l}} = -\\ln(1 - e^{-\\alpha-\\beta\\varepsilon_l})$ 正好构成 $+\\ln\\Xi$。",
       "tags": [
-        "爱因斯坦固体",
-        "配分函数",
-        "固体热容",
-        "零点能"
-      ],
-      "formulas": [
-        "f5-7",
-        "f5-la2"
-      ],
-      "lab": {
-        "id": "lab-heatcap",
-        "label": "热容演示"
-      },
-      "examKey": true
-    },
-    {
-      "id": "th05-q9",
-      "ch": 5,
-      "num": 9,
-      "type": "推导证明",
-      "typeKey": "proof",
-      "shortTitle": "导出爱因斯坦固体的熵表达式",
-      "stem": "导出含有 $N$ 个原子的爱因斯坦固体的熵表达式：\n$$S = 3Nk\\left[\\dfrac{\\beta\\hbar\\omega}{e^{\\beta\\hbar\\omega} - 1} - \\ln\\left(1 - e^{-\\beta\\hbar\\omega}\\right)\\right]$$",
-      "answer": "由单振子配分函数 $\\ln Z_1 = -\\dfrac{1}{2}\\beta\\hbar\\omega - \\ln(1 - e^{-\\beta\\hbar\\omega})$ 代入定域系统熵公式 $S = 3Nk\\left(\\ln Z_1 - \\beta\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}\\right)$，零点能项相消即得。",
-      "solution": "**解**：\n\n1. 按爱因斯坦模型，含 $N$ 个原子的固体等效于 $3N$ 个同频独立定域线性谐振子，能级 $\\varepsilon_n = \\left(n + \\dfrac{1}{2}\\right)\\hbar\\omega\\ (n = 0,1,2,\\cdots)$。\n\n2. 单振子配分函数：\n   $$Z_1 = \\sum_{n=0}^{\\infty} e^{-\\beta\\hbar\\omega(n+1/2)} = \\dfrac{e^{-\\beta\\hbar\\omega/2}}{1 - e^{-\\beta\\hbar\\omega}}$$\n   取对数并求对 $\\beta$ 的偏导：\n   $$\\ln Z_1 = -\\dfrac{1}{2}\\beta\\hbar\\omega - \\ln\\left(1 - e^{-\\beta\\hbar\\omega}\\right)$$\n   $$\\dfrac{\\partial\\ln Z_1}{\\partial\\beta} = -\\dfrac{1}{2}\\hbar\\omega - \\dfrac{\\hbar\\omega e^{-\\beta\\hbar\\omega}}{1 - e^{-\\beta\\hbar\\omega}} = -\\dfrac{1}{2}\\hbar\\omega - \\dfrac{\\hbar\\omega}{e^{\\beta\\hbar\\omega} - 1}$$\n\n3. 代入定域玻耳兹曼系统熵表达式 $S = 3Nk\\left(\\ln Z_1 - \\beta\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}\\right)$：\n   $$S = 3Nk\\left[-\\dfrac{1}{2}\\beta\\hbar\\omega - \\ln\\left(1 - e^{-\\beta\\hbar\\omega}\\right) + \\dfrac{1}{2}\\beta\\hbar\\omega + \\dfrac{\\beta\\hbar\\omega}{e^{\\beta\\hbar\\omega} - 1}\\right] = 3Nk\\left[\\dfrac{\\beta\\hbar\\omega}{e^{\\beta\\hbar\\omega} - 1} - \\ln\\left(1 - e^{-\\beta\\hbar\\omega}\\right)\\right]$$\n证毕。",
-      "points": [
-        "零点能 $-\\frac{1}{2}\\beta\\hbar\\omega$ 在熵表达式中精确抵消——零点运动不产生无序度。",
-        "当 $T \\to 0$（$\\beta\\to\\infty$）时 $S \\to 0$，自然满足热力学第三定律。"
-      ],
-      "pitfall": "晶体中各原子定域在格点附近、彼此可分辨，因此熵不减去 $k\\ln(3N)!$。",
-      "tags": [
-        "爱因斯坦固体",
-        "熵",
-        "配分函数",
-        "热力学第三定律"
-      ],
-      "formulas": [
-        "f5-1",
-        "f5-7",
-        "f5-la2"
-      ]
-    },
-    {
-      "id": "th05-q10",
-      "ch": 5,
-      "num": 10,
-      "type": "推导证明",
-      "typeKey": "proof",
-      "shortTitle": "由玻耳兹曼系统导出 S = k ln Ω",
-      "stem": "已知处在平衡态的孤立玻耳兹曼系统，其可能微观运动状态数由麦克斯韦-玻耳兹曼统计公式给出：\n$$\\Omega = \\dfrac{N!}{\\prod_l a_l!}\\prod_l \\omega_l^{a_l}$$\n试由玻耳兹曼系统的熵的统计表达式 $S = Nk\\left(\\ln Z_1 - \\beta\\dfrac{\\partial}{\\partial\\beta}\\ln Z_1\\right)$，导出玻耳兹曼关系 $S = k\\ln\\Omega$。",
-      "answer": "对 $\\ln\\Omega$ 用斯特林公式展开，代入玻耳兹曼最概然分布 $a_l = \\dfrac{N}{Z_1}\\omega_l e^{-\\beta\\varepsilon_l}$ 以及 $\\sum a_l = N$、$\\sum a_l\\varepsilon_l = U = -N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$，立得 $k\\ln\\Omega = S$。",
-      "solution": "**证明**：\n\n1. 对 $\\Omega = \\dfrac{N!}{\\prod_l a_l!}\\prod_l \\omega_l^{a_l}$ 取对数，并在 $N\\gg 1, a_l\\gg 1$ 下应用斯特林公式 $\\ln X! \\approx X\\ln X - X$：\n   $$\\ln\\Omega = (N\\ln N - N) - \\sum_l (a_l\\ln a_l - a_l) + \\sum_l a_l\\ln\\omega_l$$\n   因 $\\sum_l a_l = N$，两项线性项抵消，得：\n   $$\\ln\\Omega = N\\ln N - \\sum_l a_l\\ln\\dfrac{a_l}{\\omega_l} \\tag{1}$$\n\n2. 平衡态玻耳兹曼分布为 $a_l = \\omega_l e^{-\\alpha - \\beta\\varepsilon_l}$。由归一化条件 $N = \\sum_l a_l = e^{-\\alpha}\\sum_l \\omega_l e^{-\\beta\\varepsilon_l} = e^{-\\alpha} Z_1$，得 $e^{-\\alpha} = \\dfrac{N}{Z_1}$，故：\n   $$\\ln\\dfrac{a_l}{\\omega_l} = \\ln N - \\ln Z_1 - \\beta\\varepsilon_l \\tag{2}$$\n\n3. 将 (2) 代入 (1)，并利用 $\\sum_l a_l = N$ 和内能 $U = \\sum_l a_l\\varepsilon_l = -N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}$：\n   $$\\ln\\Omega = N\\ln N - \\sum_l a_l(\\ln N - \\ln Z_1 - \\beta\\varepsilon_l) = N\\ln Z_1 + \\beta U = N\\left(\\ln Z_1 - \\beta\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}\\right)$$\n\n4. 两边同乘玻耳兹曼常数 $k$，即得玻耳兹曼关系：\n   $$S = k\\ln\\Omega$$\n证毕。",
-      "points": [
-        "此推导是“三大统计均验证 $S = k\\ln\\Omega$”的玻耳兹曼版本，关键一步是把 $\\ln(a_l/\\omega_l)$ 化为 $\\ln N - \\ln Z_1 - \\beta\\varepsilon_l$。",
-        "若为非定域全同粒子系统，将 $\\Omega$ 换成 $\\Omega/N!$，对应 $S$ 减去 $k\\ln N!$，玻耳兹曼关系同样成立。"
-      ],
-      "pitfall": "注意 $\\Omega$ 中是 $\\omega_l^{a_l}$（底数是简并度 $\\omega_l$，指数是粒子数 $a_l$），切勿写反。",
-      "tags": [
+        "玻色统计",
         "玻耳兹曼关系",
-        "斯特林公式",
-        "微观状态数",
-        "配分函数"
+        "巨配分函数",
+        "斯特林公式"
       ],
       "formulas": [
         "f4-4",
-        "f5-1"
+        "f6-1"
       ]
     },
     {
-      "id": "th05-q11",
-      "ch": 5,
-      "num": 11,
+      "id": "th06-q6",
+      "ch": 7,
+      "num": 19,
       "type": "推导证明",
       "typeKey": "proof",
-      "examKey": true,
-      "shortTitle": "二态顺磁固体的配分函数、居里定律、热容与熵极限",
-      "stem": "一顺磁性晶体含 $N$ 个定域自旋 $\\dfrac{1}{2}$ 磁离子，在外磁场 $B$ 中每个磁离子的磁矩只能平行或反平行于磁场，对应两个非简并能级 $\\varepsilon_{\\pm} = \\mp \\mu_B B$。试求：\n\n1. 单粒子配分函数 $Z_1$、系统总内能 $U$ 与总磁矩 $M$；\n2. 弱场高温极限（$\\mu_B B \\ll kT$）下的居里定律；\n3. 定磁场热容量 $C_B$ 与系统的熵 $S$，并分析高温弱场与低温强场极限下熵的统计意义。",
-      "answer": "1. $Z_1 = 2\\cosh(\\beta\\mu_B B)$，$U = -N\\mu_B B\\tanh(\\beta\\mu_B B)$，$M = N\\mu_B\\tanh(\\beta\\mu_B B)$；\n2. 弱场高温极限 $M \\approx \\dfrac{N\\mu_B^2}{kT}B$（居里定律）；\n3. $C_B = Nk\\left(\\dfrac{\\mu_B B}{kT}\\right)^2\\dfrac{1}{\\cosh^2(\\mu_B B/kT)}$，$S = Nk\\left[\\ln(2\\cosh x) - x\\tanh x\\right]$（$x = \\dfrac{\\mu_B B}{kT}$）；$x\\to 0$ 时 $S\\to Nk\\ln 2$，$x\\to\\infty$ 时 $S\\to 0$。",
-      "solution": "**解**：\n\n1. **配分函数、内能与总磁矩**：\n   单粒子只有两个能级 $\\varepsilon_1 = -\\mu_B B$、$\\varepsilon_2 = +\\mu_B B$（$\\omega_1 = \\omega_2 = 1$），故配分函数为：\n   $$Z_1 = e^{\\beta\\mu_B B} + e^{-\\beta\\mu_B B} = 2\\cosh(\\beta\\mu_B B)$$\n   取对数 $\\ln Z_1 = \\ln\\left[2\\cosh(\\beta\\mu_B B)\\right]$。由定域玻耳兹曼统计公式：\n   $$U = -N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta} = -N\\mu_B B\\tanh(\\beta\\mu_B B)$$\n   因磁场广义功为 $B\\,dM$（或直接由 $U = -MB$），系统总磁矩为：\n   $$M = \\dfrac{N}{\\beta}\\dfrac{\\partial\\ln Z_1}{\\partial B} = N\\mu_B\\tanh(\\beta\\mu_B B)$$\n\n2. **弱场高温极限（居里定律）**：\n   令无量纲参数 $x = \\beta\\mu_B B = \\dfrac{\\mu_B B}{kT}$。当 $x \\ll 1$ 时，$\\tanh x \\approx x$，得：\n   $$M \\approx \\dfrac{N\\mu_B^2}{kT}B \\propto \\dfrac{B}{T}$$\n   磁化率 $\\chi \\propto 1/T$，即居里定律。\n\n3. **定场热容、熵与极限统计意义**：\n   对内能求定场温度偏导，得定场热容（肖特基热容峰）：\n   $$C_B = \\left(\\dfrac{\\partial U}{\\partial T}\\right)_B = -\\dfrac{1}{kT^2}\\left(\\dfrac{\\partial U}{\\partial\\beta}\\right)_B = Nk\\left(\\dfrac{\\mu_B B}{kT}\\right)^2\\dfrac{1}{\\cosh^2(\\mu_B B / kT)}$$\n   因晶体中磁离子定域可分辨，不除以 $N!$，熵为：\n   $$S = Nk\\left(\\ln Z_1 - \\beta\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}\\right) = Nk\\Big[\\ln(2\\cosh x) - x\\tanh x\\Big]$$\n   - **高温/弱场极限（$x \\to 0$）**：$\\cosh x \\to 1, x\\tanh x \\to 0$，得 $S \\to Nk\\ln 2 = k\\ln(2^N)$，表明每个自旋上下取向等概率，微观状态数为 $2^N$，系统处于完全无序态；\n   - **低温/强场极限（$x \\to \\infty$）**：$\\ln(2\\cosh x) = x + \\ln(1 + e^{-2x}) \\approx x$ 且 $x\\tanh x \\approx x$，得 $S \\to 0 = k\\ln 1$，表明所有自旋均顺磁场排列于唯一基态，符合热力学第三定律。",
+      "shortTitle": "由费米系统导出 S = k ln Ω",
+      "stem": "平衡态费米系统可能的微观运动状态数由费-狄统计公式给出：\n$$\\Omega = \\prod_l \\dfrac{\\omega_l!}{a_l!(\\omega_l - a_l)!}$$\n试由此和费米系统的熵的统计表达式 $S = k\\left(\\ln\\Xi - \\alpha\\dfrac{\\partial}{\\partial\\alpha}\\ln\\Xi - \\beta\\dfrac{\\partial}{\\partial\\beta}\\ln\\Xi\\right)$ 导出玻耳兹曼关系 $S = k\\ln\\Omega$。",
+      "answer": "对 $\\ln\\Omega$ 应用斯特林公式化简，代入费米分布 $\\dfrac{\\omega_l}{a_l} - 1 = e^{\\alpha+\\beta\\varepsilon_l}$、$1 - \\dfrac{a_l}{\\omega_l} = (1 + e^{-\\alpha-\\beta\\varepsilon_l})^{-1}$ 及费米 $\\ln\\Xi$，即得 $k\\ln\\Omega = S$。",
+      "solution": "**证明**：\n\n1. 对 $\\Omega = \\prod_l \\dfrac{\\omega_l!}{a_l!(\\omega_l - a_l)!}$ 取对数并应用斯特林公式：\n   $$\\ln\\Omega = \\sum_l \\left[\\omega_l\\ln\\omega_l - a_l\\ln a_l - (\\omega_l - a_l)\\ln(\\omega_l - a_l)\\right]$$\n   合并对数项：\n   $$\\ln\\Omega = \\sum_l \\left[a_l\\ln\\left(\\dfrac{\\omega_l}{a_l} - 1\\right) - \\omega_l\\ln\\left(1 - \\dfrac{a_l}{\\omega_l}\\right)\\right] \\tag{1}$$\n\n2. 由平衡态费米分布 $a_l = \\dfrac{\\omega_l}{e^{\\alpha+\\beta\\varepsilon_l} + 1}$，得：\n   $$\\dfrac{\\omega_l}{a_l} - 1 = e^{\\alpha + \\beta\\varepsilon_l},\\qquad 1 - \\dfrac{a_l}{\\omega_l} = \\dfrac{e^{\\alpha+\\beta\\varepsilon_l}}{e^{\\alpha+\\beta\\varepsilon_l} + 1} = \\dfrac{1}{1 + e^{-\\alpha - \\beta\\varepsilon_l}} \\tag{2}$$\n\n3. 将 (2) 代入 (1)，注意费米系统巨配分函数 $\\ln\\Xi = \\sum_l \\omega_l\\ln\\left(1 + e^{-\\alpha-\\beta\\varepsilon_l}\\right)$：\n   $$\\ln\\Omega = \\sum_l a_l(\\alpha + \\beta\\varepsilon_l) + \\sum_l \\omega_l\\ln\\left(1 + e^{-\\alpha - \\beta\\varepsilon_l}\\right) = \\alpha\\bar{N} + \\beta U + \\ln\\Xi$$\n\n4. 代入 $\\bar{N} = -\\dfrac{\\partial\\ln\\Xi}{\\partial\\alpha}$、$U = -\\dfrac{\\partial\\ln\\Xi}{\\partial\\beta}$，两端同乘 $k$ 即得：\n   $$k\\ln\\Omega = k\\left(\\ln\\Xi - \\alpha\\dfrac{\\partial\\ln\\Xi}{\\partial\\alpha} - \\beta\\dfrac{\\partial\\ln\\Xi}{\\partial\\beta}\\right) = S$$\n证毕。",
       "points": [
-        "二能级系统热容 $C_B$ 在 $T \\to 0$ 和 $T \\to \\infty$ 时均趋于零，在 $x \\approx 1.2$ 处出现特征极大峰（肖特基反常），这是能级有上界系统的典型特征。",
-        "此题与第 2 章绝热去磁相呼应：等熵过程即保持 $x = \\mu_B B/(kT) = \\text{常量}$，因此 $T \\propto B$，撤场直接降温！"
+        "玻耳兹曼、玻色、费米三种统计虽微观状态数各异，但最终都统一满足普适的玻耳兹曼关系 $S = k\\ln\\Omega$。"
       ],
-      "pitfall": "二能级配分函数求和只有两项（$2\\cosh x$），勿与无穷多能级的谐振子配分函数混淆；同时晶体磁离子为定域系，算熵不减 $k\\ln N!$。",
+      "pitfall": "费米推导第 (1) 步第二项前带**负号**：$-\\omega_l\\ln(1 - a_l/\\omega_l) = +\\omega_l\\ln(1 + e^{-\\alpha-\\beta\\varepsilon_l})$，正负号不可漏。",
       "tags": [
-        "顺磁性固体",
-        "二能级系统",
-        "配分函数",
-        "居里定律",
-        "肖特基热容"
+        "费米统计",
+        "玻耳兹曼关系",
+        "巨配分函数",
+        "斯特林公式"
       ],
       "formulas": [
-        "f5-1",
-        "f5-8"
+        "f4-4",
+        "f6-1"
       ]
     },
     {
-      "id": "th05-q12",
-      "ch": 5,
-      "num": 12,
-      "type": "推导证明",
-      "typeKey": "proof",
-      "examKey": true,
-      "shortTitle": "理想气体配分函数、萨库尔-铁特罗德公式与吉布斯佯谬",
-      "stem": "考虑体积 $V$、温度 $T$ 下含 $N$ 个质量为 $m$ 的单原子理想气体分子（不计自旋与内部激发）：\n\n1. 计算经典单粒子平动配分函数 $Z_1$，并导出理想气体物态方程 $pV = NkT$ 与内能 $U = \\dfrac{3}{2}NkT$；\n2. 说明直接套用定域系统熵公式为何会产生**吉布斯佯谬**，导出扣除全同粒子因子 $1/N!$ 后的自由能 $F$ 与**萨库尔-铁特罗德（Sackur-Tetrode）熵公式**。",
-      "answer": "1. $Z_1 = V\\left(\\dfrac{2\\pi mkT}{h^2}\\right)^{3/2}$，$pV = NkT$，$U = \\dfrac{3}{2}NkT$；\n2. 未除 $N!$ 时熵含 $Nk\\ln V$ 不满足广延性，导致同种气体混合出现虚假熵增 $2Nk\\ln 2$（吉布斯佯谬）；扣除 $k\\ln N!$ 后得：\n$$F = -NkT\\left\\{\\ln\\left[\\dfrac{V}{N}\\left(\\dfrac{2\\pi mkT}{h^2}\\right)^{3/2}\\right] + 1\\right\\},\\qquad S = Nk\\ln\\left[\\dfrac{V}{N}\\left(\\dfrac{2\\pi mkT}{h^2}\\right)^{3/2}\\right] + \\dfrac{5}{2}Nk$$",
-      "solution": "**解**：\n\n1. **单粒子平动配分函数与物态方程、内能**：\n   单原子平动能 $\\varepsilon = \\dfrac{p_x^2 + p_y^2 + p_z^2}{2m}$，在六维相空间积分：\n   $$Z_1 = \\int \\dfrac{d^3\\mathbf{r}\\,d^3\\mathbf{p}}{h^3} e^{-\\beta(p_x^2+p_y^2+p_z^2)/(2m)} = \\dfrac{V}{h^3}\\left(\\int_{-\\infty}^{\\infty} e^{-\\beta p_x^2/(2m)}dp_x\\right)^3$$\n   利用高斯积分 $\\int_{-\\infty}^{\\infty} e^{-\\alpha x^2}dx = \\sqrt{\\dfrac{\\pi}{\\alpha}}$，得：\n   $$Z_1 = \\dfrac{V}{h^3}\\left(\\dfrac{2\\pi m}{\\beta}\\right)^{3/2} = V\\left(\\dfrac{2\\pi mkT}{h^2}\\right)^{3/2}$$\n   由此立得物态方程与内能：\n   $$p = \\dfrac{N}{\\beta}\\dfrac{\\partial\\ln Z_1}{\\partial V} = \\dfrac{NkT}{V} \\implies pV = NkT$$\n   $$U = -N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta} = \\dfrac{3N}{2\\beta} = \\dfrac{3}{2}NkT$$\n\n2. **吉布斯佯谬与萨库尔-铁特罗德公式**：\n   若直接套用定域系统公式 $S_{\\text{定}} = Nk\\left(\\ln Z_1 - \\beta\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}\\right) = Nk\\ln\\left[V\\left(\\dfrac{2\\pi mkT}{h^2}\\right)^{3/2}\\right] + \\dfrac{3}{2}Nk$，则对数内出现 $V$ 而非 $V/N$，不满足广延性。若将两份同温同压（各 $N, V$）的**同种**理想气体撤去隔板混合，上式会荒谬地给出 $\\Delta S = 2Nk\\ln(2V) - 2Nk\\ln V = 2Nk\\ln 2 \\ne 0$，这就是**吉布斯佯谬**。\n\n   **修正**：气体分子为非定域全同粒子，交换任意两个分子并不产生新微观态，故微观状态数须除以 $N!$，对应自由能增加 $kT\\ln N!$、熵减去 $k\\ln N!$（用斯特林公式 $\\ln N! \\approx N\\ln N - N$）：\n   $$F = -NkT\\ln Z_1 + kT(N\\ln N - N) = -NkT\\left\\{\\ln\\left[\\dfrac{V}{N}\\left(\\dfrac{2\\pi mkT}{h^2}\\right)^{3/2}\\right] + 1\\right\\}$$\n   $$S = S_{\\text{定}} - k(N\\ln N - N) = Nk\\ln\\left[\\dfrac{V}{N}\\left(\\dfrac{2\\pi mkT}{h^2}\\right)^{3/2}\\right] + \\dfrac{5}{2}Nk$$\n   修正后对数内仅含强度量 $V/N$，熵严格满足广延性，同种气体混合 $\\Delta S = 0$，吉布斯佯谬彻底消除。",
+      "id": "th04-q1",
+      "ch": 7,
+      "num": 20,
+      "type": "选择题",
+      "typeKey": "choice",
+      "shortTitle": "气体的非简并条件",
+      "stem": "气体的非简并条件是（　　）。\n\n- （A）气体分子平均动能远远大于 $kT$\n- （B）气体分子间平均距离远远大于分子德布罗意波的平均热波长\n- （C）气体分子数密度远远小于 $1$\n- （D）气体分子间平均距离极大大于它的尺度",
+      "answer": "**（B）气体分子间平均距离远远大于分子德布罗意波的平均热波长**",
+      "solution": "非简并条件（经典极限条件）为 $e^\\alpha \\gg 1$，对理想气体等价于：\n$$n\\lambda^3 = \\dfrac{N}{V}\\left(\\dfrac{h}{\\sqrt{2\\pi mkT}}\\right)^3 \\ll 1 \\iff d \\sim \\left(\\dfrac{V}{N}\\right)^{1/3} \\gg \\lambda$$\n即分子间平均距离远大于分子的平均热德布罗意波长，此时粒子波包几乎不重叠，量子统计关联可忽略，故选 **（B）**。",
       "points": [
-        "记住常数项变化：未除 $N!$ 时为 $+\\dfrac{3}{2}Nk$，减去 $k(N\\ln N - N)$ 后变成 $+\\dfrac{5}{2}Nk$。",
-        "经典极限中 $Z_1 = V/\\lambda^3$，故 $S = Nk\\ln\\left(\\dfrac{1}{n\\lambda^3}\\right) + \\dfrac{5}{2}Nk$；在 $T \\to 0$ 时该经典公式发散至 $-\\infty$，说明低温必须回归量子统计。"
+        "高温、低密度、大粒子质量有利于满足非简并条件 $n\\lambda^3 \\ll 1$。",
+        "反之 $n\\lambda^3 \\gtrsim 1$ 时必须使用玻色或费米量子统计（如低温液氦、金属自由电子气）。"
       ],
-      "pitfall": "算 $p$ 和 $U$ 时 $\\ln N!$ 不依赖 $V$ 与 $\\beta$，故有无 $1/N!$ 不影响 $p, U, C_V$，但会决定性地影响 $F, G, S, \\mu$！",
+      "pitfall": "选项（C）的“数密度远小于 1”没有量纲基准，无物理意义；必须与热波长 $\\lambda^3$ 乘积构成无量纲量 $n\\lambda^3 \\ll 1$。",
       "tags": [
-        "配分函数",
-        "萨库尔-铁特罗德公式",
-        "吉布斯佯谬",
-        "理想气体熵"
+        "非简并条件",
+        "经典极限",
+        "热德布罗意波长"
       ],
       "formulas": [
-        "f3-7",
-        "f4-6",
-        "f5-1",
-        "f5-6"
-      ]
+        "f4-6"
+      ],
+      "lab": {
+        "id": "lab-dist",
+        "label": "分布演示"
+      }
+    },
+    {
+      "id": "th04-q2",
+      "ch": 7,
+      "num": 21,
+      "type": "选择题",
+      "typeKey": "choice",
+      "shortTitle": "经典极限下的分布过渡",
+      "stem": "当经典极限条件成立时，玻色分布和费米分布均过渡到（　　）。\n\n- （A）麦克斯韦分布\n- （B）微正则分布\n- （C）正则分布\n- （D）玻耳兹曼分布",
+      "answer": "**（D）玻耳兹曼分布**",
+      "solution": "经典极限条件为 $e^\\alpha \\gg 1$（即 $e^{-\\alpha} \\ll 1$），因 $\\varepsilon_l \\ge 0$ 恒有 $e^{\\alpha + \\beta\\varepsilon_l} \\gg 1$，故分母中的 $\\mp 1$ 可略去：\n$$a_l = \\dfrac{\\omega_l}{e^{\\alpha + \\beta\\varepsilon_l} \\mp 1} \\approx \\omega_l e^{-\\alpha - \\beta\\varepsilon_l}$$\n两者均过渡到**玻耳兹曼分布**，故选 **（D）**。",
+      "points": [
+        "经典极限下单量子态平均占据数 $\\bar{n}_l = a_l/\\omega_l \\ll 1$，泡利不相容与玻色聚集效应均可忽略。",
+        "麦克斯韦分布是玻耳兹曼分布应用到三维经典理想气体自由粒子速度空间的特例。"
+      ],
+      "pitfall": "不要误选（A）麦克斯韦分布：玻耳兹曼分布适用于任意能量谱（含势场、振动、转动），更具普遍性。",
+      "tags": [
+        "经典极限",
+        "玻耳兹曼分布",
+        "玻色分布",
+        "费米分布"
+      ],
+      "formulas": [
+        "f4-5",
+        "f4-6"
+      ],
+      "lab": {
+        "id": "lab-dist",
+        "label": "分布演示"
+      }
     },
     {
       "id": "th05-q13",
-      "ch": 5,
-      "num": 13,
+      "ch": 7,
+      "num": 22,
       "type": "推导证明",
       "typeKey": "proof",
       "shortTitle": "麦克斯韦碰壁数与小孔泻流分子束平均动能",
@@ -2695,34 +2695,169 @@
       }
     },
     {
-      "id": "th06-q1",
-      "ch": 6,
-      "num": 1,
-      "type": "填空题",
-      "typeKey": "blank",
-      "shortTitle": "量子系统巨配分函数热力学表达式",
-      "stem": "玻色系统和费米系统的巨配分函数用 $\\Xi$ 表示，系统平均粒子数为 ______________，内能表为 ______________，广义力表为 ______________，熵表为 ______________。",
-      "answer": "$\\bar{N} = -\\dfrac{\\partial\\ln\\Xi}{\\partial\\alpha}$，$U = -\\dfrac{\\partial\\ln\\Xi}{\\partial\\beta}$，$Y = -\\dfrac{1}{\\beta}\\dfrac{\\partial\\ln\\Xi}{\\partial y}$，$S = k\\left(\\ln\\Xi - \\alpha\\dfrac{\\partial\\ln\\Xi}{\\partial\\alpha} - \\beta\\dfrac{\\partial\\ln\\Xi}{\\partial\\beta}\\right)$。",
-      "solution": "无论玻色系统 $\\ln\\Xi = -\\sum_l \\omega_l\\ln(1 - e^{-\\alpha-\\beta\\varepsilon_l})$ 还是费米系统 $\\ln\\Xi = \\sum_l \\omega_l\\ln(1 + e^{-\\alpha-\\beta\\varepsilon_l})$，特性函数 $\\ln\\Xi(\\alpha, \\beta, y)$ 对应的四个统计表达式形式完全一致。",
+      "id": "th05-q1",
+      "ch": 7,
+      "num": 23,
+      "type": "选择题",
+      "typeKey": "choice",
+      "shortTitle": "能量均分定理配方法求平均能量",
+      "stem": "已知粒子能量表达式为\n$$\\varepsilon = \\dfrac{1}{2m}(p_x^2 + p_y^2 + p_z^2) + ax^2 + bx$$\n其中 $a\\ (>0)$、$b$ 为常量，则依据能量均分定理粒子的平均能量为（　　）。\n\n- （A）$\\dfrac{3}{2}kT$\n- （B）$2kT$\n- （C）$2kT - \\dfrac{b^2}{4a}$\n- （D）$\\dfrac{5}{2}kT$",
+      "answer": "**（C）$2kT - \\dfrac{b^2}{4a}$**",
+      "solution": "对含一次项的势能进行配方：\n$$ax^2 + bx = a\\left(x + \\dfrac{b}{2a}\\right)^2 - \\dfrac{b^2}{4a}$$\n令 $x' = x + \\dfrac{b}{2a}$，能量化为 4 个独立平方项与一个常量之和：\n$$\\varepsilon = \\dfrac{p_x^2}{2m} + \\dfrac{p_y^2}{2m} + \\dfrac{p_z^2}{2m} + a(x')^2 - \\dfrac{b^2}{4a}$$\n由能量均分定理，每个独立平方项的平均值为 $\\dfrac{1}{2}kT$，常量的平均值等于其自身，故：\n$$\\bar{\\varepsilon} = 4\\times\\dfrac{1}{2}kT - \\dfrac{b^2}{4a} = 2kT - \\dfrac{b^2}{4a}$$\n故选 **（C）**。",
       "points": [
-        "相比玻耳兹曼单粒子配分函数 $Z_1$，巨配分函数 $\\Xi$ 已涵盖全部粒子数（不再乘以 $N$），且熵中多出 $-\\alpha\\partial_\\alpha\\ln\\Xi = \\alpha\\bar{N}$ 项。",
-        "压强特例：$p = -Y = \\dfrac{1}{\\beta}\\dfrac{\\partial\\ln\\Xi}{\\partial V}$。"
+        "能量均分定理仅适用于**独立平方项**；出现线性项 $bx$ 时必须先配方平移坐标原点。",
+        "平移后的常量项 $-\\dfrac{b^2}{4a}$ 代表势能最低点偏移，直接计入平均能量，但不贡献热容量 $C_V = \\partial U/\\partial T$。"
       ],
-      "pitfall": "切勿在 $\\ln\\Xi$ 的热力学公式前再多乘一个 $N$！",
+      "pitfall": "最容易直接漏掉常数项误选（B）$2kT$，或错把 $bx$ 也当一个自由度误选（D）。",
       "tags": [
-        "巨配分函数",
-        "玻色统计",
-        "费米统计",
-        "热力学量"
+        "能量均分定理",
+        "配方法",
+        "平均能量"
       ],
       "formulas": [
-        "f6-1"
+        "f5-4"
+      ]
+    },
+    {
+      "id": "th05-q7",
+      "ch": 7,
+      "num": 24,
+      "type": "简述题",
+      "typeKey": "short",
+      "shortTitle": "能量均分定理的表述",
+      "stem": "简述能量均分定理。",
+      "answer": "对于处在**平衡态的经典系统**，当系统的温度为 $T$ 时，粒子能量 $\\varepsilon$ 的表达式中的**每一个独立平方项**的统计平均值均为 $\\dfrac{1}{2}kT$。",
+      "solution": "若经典体系哈密顿量（或单粒子能量）可分解为 $\\varepsilon = c\\xi^2 + \\varepsilon'$（其中 $\\xi$ 为某一广义坐标或广义动量，取值范围为 $(-\\infty,+\\infty)$，且 $\\varepsilon'$ 不含 $\\xi$），则由经典玻耳兹曼分布直接积分可得 $\\overline{c\\xi^2} = \\dfrac{\\int_{-\\infty}^{\\infty} c\\xi^2 e^{-\\beta c\\xi^2}d\\xi}{\\int_{-\\infty}^{\\infty} e^{-\\beta c\\xi^2}d\\xi} = \\dfrac{1}{2\\beta} = \\dfrac{1}{2}kT$。",
+      "points": [
+        "成立前提：①平衡态；②经典统计适用（$kT \\gg \\Delta\\varepsilon$，无量子冻结）；③能量中的**独立平方项**。"
+      ],
+      "pitfall": "不可遗漏“经典系统”“平衡态”“独立平方项”三个核心定语。",
+      "tags": [
+        "能量均分定理",
+        "经典统计"
+      ],
+      "formulas": [
+        "f5-4"
+      ]
+    },
+    {
+      "id": "th05-q3",
+      "ch": 7,
+      "num": 25,
+      "type": "填空题",
+      "typeKey": "blank",
+      "shortTitle": "双原子理想气体各温区定容热容",
+      "stem": "对于含 $N$ 个分子的双原子分子理想气体，在一般温度下，原子内部电子的运动对热容量 ______________；温度远大于振动特征温度时，______________；温度远小于转动特征温度时，______________；温度远大于转动特征温度而远小于振动特征温度时，______________。",
+      "answer": "**无贡献**；$C_V = \\dfrac{7}{2}Nk$；$C_V = \\dfrac{3}{2}Nk$；$C_V = \\dfrac{5}{2}Nk$。",
+      "solution": "双原子分子包含 3 个平动、2 个转动、1 个振动（动能+势能共 2 个平方项）自由度：\n- 一般温度远低于电子激发特征温度（$10^4\\sim 10^5\\,\\mathrm{K}$），电子冻结，对热容**无贡献**；\n- $T \\ll \\theta_r$：仅平动激发（3 个平方项），$C_V = \\dfrac{3}{2}Nk$；\n- $\\theta_r \\ll T \\ll \\theta_v$（常温典型区）：平动 + 转动（5 个平方项），$C_V = \\dfrac{5}{2}Nk$；\n- $T \\gg \\theta_v$：平动 + 转动 + 振动（7 个平方项），$C_V = \\dfrac{7}{2}Nk$。",
+      "points": [
+        "自由度“量子冻结”现象无法用经典能量均分定理解释，是量子统计的经典胜利之一。",
+        "特征温度排序：$\\theta_t \\ll \\theta_r (1\\sim 100\\,\\mathrm{K}) \\ll \\theta_v (\\sim 10^3\\,\\mathrm{K}) \\ll \\theta_e (10^4\\sim 10^5\\,\\mathrm{K})$。"
+      ],
+      "pitfall": "看清每空对应的温区顺序（题目先问“远大于振动特征温度”，再问“远小于转动”，最后问“中间温区”），切忌不看题干按 3/2、5/2、7/2 顺填！",
+      "tags": [
+        "双原子分子",
+        "定容热容",
+        "特征温度",
+        "自由度冻结"
+      ],
+      "formulas": [
+        "f5-5"
+      ],
+      "lab": {
+        "id": "lab-heatcap",
+        "label": "热容演示"
+      }
+    },
+    {
+      "id": "th05-q5",
+      "ch": 7,
+      "num": 26,
+      "type": "简述题",
+      "typeKey": "short",
+      "shortTitle": "常温或低温下原子内电子无热容贡献的原因",
+      "stem": "为什么在常温或低温下原子内部的电子对热容量没有贡献？",
+      "answer": "不考虑能级精细结构时，原子内电子第一激发态与基态的能量差约为 $1\\sim 10\\,\\mathrm{eV}$，对应的特征温度高达 $10^4\\sim 10^5\\,\\mathrm{K}$。在常温或低温下（$kT \\ll \\Delta\\varepsilon$），电子通过热运动获得如此大能量而跃迁到激发态的概率几乎为零，平均而言电子被冻结在基态，因此对热容量没有贡献。",
+      "solution": "按玻耳兹曼因子 $e^{-\\Delta\\varepsilon/(kT)}$，常温 $T \\approx 300\\,\\mathrm{K}$ 时 $kT \\approx 0.026\\,\\mathrm{eV}$，而原子电子激发能 $\\Delta\\varepsilon \\sim 1\\sim 10\\,\\mathrm{eV}$，故 $e^{-\\Delta\\varepsilon/(kT)} \\lesssim e^{-40} \\approx 10^{-18} \\to 0$。电子几乎全部处于基态，内能不随温度变化，故 $C_V^e = \\partial U_e/\\partial T \\approx 0$。",
+      "points": [
+        "定量量级：$\\Delta\\varepsilon \\sim 1\\sim 10\\,\\mathrm{eV} \\iff \\theta_e = \\Delta\\varepsilon/k \\sim 10^4\\sim 10^5\\,\\mathrm{K}$。",
+        "物理关键词：热运动能量远小于能级差、跃迁概率趋零、冻结在基态。"
+      ],
+      "pitfall": "注意本题问的是**原子内部的束缚电子**（能级分立、跃迁能隙大），与金属中强简并自由电子气（泡利不相容仅费米面附近 $kT/\\mu(0)$ 比例参与激发）的机制不同，切勿混答。",
+      "tags": [
+        "电子热容",
+        "特征温度",
+        "能级冻结"
+      ],
+      "formulas": [
+        "f5-5"
+      ],
+      "lab": {
+        "id": "lab-heatcap",
+        "label": "热容演示"
+      }
+    },
+    {
+      "id": "th05-q6",
+      "ch": 7,
+      "num": 27,
+      "type": "简述题",
+      "typeKey": "short",
+      "shortTitle": "常温或低温下双原子分子振动可忽略的原因",
+      "stem": "为什么在常温或低温下双原子分子的振动对热容量贡献可以忽略？",
+      "answer": "因为双原子分子的振动特征温度 $\\theta_v = \\dfrac{\\hbar\\omega}{k} \\sim 10^3\\,\\mathrm{K}$，在常温或低温下满足 $kT \\ll k\\theta_v = \\hbar\\omega$，振子通过热运动获得能量 $\\hbar\\omega$ 跃迁到激发态的概率极小（振动自由度被冻结在基态），因此对热容量的贡献可以忽略。",
+      "solution": "双原子分子振动能级间距 $\\Delta\\varepsilon = \\hbar\\omega = k\\theta_v$（典型值如 $\\mathrm{N}_2: 3374\\,\\mathrm{K}$，$\\mathrm{O}_2: 2256\\,\\mathrm{K}$，$\\mathrm{H}_2: 6332\\,\\mathrm{K}$）。振动热容为 $C_V^v = Nk(\\theta_v/T)^2\\frac{e^{\\theta_v/T}}{(e^{\\theta_v/T}-1)^2}$，当 $T \\ll \\theta_v$ 时按 $e^{-\\theta_v/T}$ 指数衰减趋于零。",
+      "points": [
+        "关键量级：$\\theta_v = \\hbar\\omega/k \\sim 10^3\\,\\mathrm{K}$；当 $T \\ll \\theta_v$ 时激发概率 $e^{-\\theta_v/T} \\ll 1$。",
+        "常温下双原子气体呈现 $C_V \\approx \\frac{5}{2}Nk$（仅平动 3 + 转动 2）。"
+      ],
+      "pitfall": "必须明确写出特征温度量级 $\\theta_v \\sim 10^3\\,\\mathrm{K}$ 和能级间距 $\\hbar\\omega = k\\theta_v$。",
+      "tags": [
+        "双原子分子",
+        "振动特征温度",
+        "热容量"
+      ],
+      "formulas": [
+        "f5-5"
+      ],
+      "lab": {
+        "id": "lab-heatcap",
+        "label": "热容演示"
+      }
+    },
+    {
+      "id": "th05-q12",
+      "ch": 7,
+      "num": 28,
+      "type": "推导证明",
+      "typeKey": "proof",
+      "examKey": true,
+      "shortTitle": "理想气体配分函数、萨库尔-铁特罗德公式与吉布斯佯谬",
+      "stem": "考虑体积 $V$、温度 $T$ 下含 $N$ 个质量为 $m$ 的单原子理想气体分子（不计自旋与内部激发）：\n\n1. 计算经典单粒子平动配分函数 $Z_1$，并导出理想气体物态方程 $pV = NkT$ 与内能 $U = \\dfrac{3}{2}NkT$；\n2. 说明直接套用定域系统熵公式为何会产生**吉布斯佯谬**，导出扣除全同粒子因子 $1/N!$ 后的自由能 $F$ 与**萨库尔-铁特罗德（Sackur-Tetrode）熵公式**。",
+      "answer": "1. $Z_1 = V\\left(\\dfrac{2\\pi mkT}{h^2}\\right)^{3/2}$，$pV = NkT$，$U = \\dfrac{3}{2}NkT$；\n2. 未除 $N!$ 时熵含 $Nk\\ln V$ 不满足广延性，导致同种气体混合出现虚假熵增 $2Nk\\ln 2$（吉布斯佯谬）；扣除 $k\\ln N!$ 后得：\n$$F = -NkT\\left\\{\\ln\\left[\\dfrac{V}{N}\\left(\\dfrac{2\\pi mkT}{h^2}\\right)^{3/2}\\right] + 1\\right\\},\\qquad S = Nk\\ln\\left[\\dfrac{V}{N}\\left(\\dfrac{2\\pi mkT}{h^2}\\right)^{3/2}\\right] + \\dfrac{5}{2}Nk$$",
+      "solution": "**解**：\n\n1. **单粒子平动配分函数与物态方程、内能**：\n   单原子平动能 $\\varepsilon = \\dfrac{p_x^2 + p_y^2 + p_z^2}{2m}$，在六维相空间积分：\n   $$Z_1 = \\int \\dfrac{d^3\\mathbf{r}\\,d^3\\mathbf{p}}{h^3} e^{-\\beta(p_x^2+p_y^2+p_z^2)/(2m)} = \\dfrac{V}{h^3}\\left(\\int_{-\\infty}^{\\infty} e^{-\\beta p_x^2/(2m)}dp_x\\right)^3$$\n   利用高斯积分 $\\int_{-\\infty}^{\\infty} e^{-\\alpha x^2}dx = \\sqrt{\\dfrac{\\pi}{\\alpha}}$，得：\n   $$Z_1 = \\dfrac{V}{h^3}\\left(\\dfrac{2\\pi m}{\\beta}\\right)^{3/2} = V\\left(\\dfrac{2\\pi mkT}{h^2}\\right)^{3/2}$$\n   由此立得物态方程与内能：\n   $$p = \\dfrac{N}{\\beta}\\dfrac{\\partial\\ln Z_1}{\\partial V} = \\dfrac{NkT}{V} \\implies pV = NkT$$\n   $$U = -N\\dfrac{\\partial\\ln Z_1}{\\partial\\beta} = \\dfrac{3N}{2\\beta} = \\dfrac{3}{2}NkT$$\n\n2. **吉布斯佯谬与萨库尔-铁特罗德公式**：\n   若直接套用定域系统公式 $S_{\\text{定}} = Nk\\left(\\ln Z_1 - \\beta\\dfrac{\\partial\\ln Z_1}{\\partial\\beta}\\right) = Nk\\ln\\left[V\\left(\\dfrac{2\\pi mkT}{h^2}\\right)^{3/2}\\right] + \\dfrac{3}{2}Nk$，则对数内出现 $V$ 而非 $V/N$，不满足广延性。若将两份同温同压（各 $N, V$）的**同种**理想气体撤去隔板混合，上式会荒谬地给出 $\\Delta S = 2Nk\\ln(2V) - 2Nk\\ln V = 2Nk\\ln 2 \\ne 0$，这就是**吉布斯佯谬**。\n\n   **修正**：气体分子为非定域全同粒子，交换任意两个分子并不产生新微观态，故微观状态数须除以 $N!$，对应自由能增加 $kT\\ln N!$、熵减去 $k\\ln N!$（用斯特林公式 $\\ln N! \\approx N\\ln N - N$）：\n   $$F = -NkT\\ln Z_1 + kT(N\\ln N - N) = -NkT\\left\\{\\ln\\left[\\dfrac{V}{N}\\left(\\dfrac{2\\pi mkT}{h^2}\\right)^{3/2}\\right] + 1\\right\\}$$\n   $$S = S_{\\text{定}} - k(N\\ln N - N) = Nk\\ln\\left[\\dfrac{V}{N}\\left(\\dfrac{2\\pi mkT}{h^2}\\right)^{3/2}\\right] + \\dfrac{5}{2}Nk$$\n   修正后对数内仅含强度量 $V/N$，熵严格满足广延性，同种气体混合 $\\Delta S = 0$，吉布斯佯谬彻底消除。",
+      "points": [
+        "记住常数项变化：未除 $N!$ 时为 $+\\dfrac{3}{2}Nk$，减去 $k(N\\ln N - N)$ 后变成 $+\\dfrac{5}{2}Nk$。",
+        "经典极限中 $Z_1 = V/\\lambda^3$，故 $S = Nk\\ln\\left(\\dfrac{1}{n\\lambda^3}\\right) + \\dfrac{5}{2}Nk$；在 $T \\to 0$ 时该经典公式发散至 $-\\infty$，说明低温必须回归量子统计。"
+      ],
+      "pitfall": "算 $p$ 和 $U$ 时 $\\ln N!$ 不依赖 $V$ 与 $\\beta$，故有无 $1/N!$ 不影响 $p, U, C_V$，但会决定性地影响 $F, G, S, \\mu$！",
+      "tags": [
+        "配分函数",
+        "萨库尔-铁特罗德公式",
+        "吉布斯佯谬",
+        "理想气体熵"
+      ],
+      "formulas": [
+        "f3-7",
+        "f4-6",
+        "f5-1",
+        "f5-6"
       ]
     },
     {
       "id": "th06-q2",
-      "ch": 6,
-      "num": 2,
+      "ch": 7,
+      "num": 29,
       "type": "填空题",
       "typeKey": "blank",
       "shortTitle": "弱简并量子气体的统计作用",
@@ -2748,153 +2883,9 @@
       }
     },
     {
-      "id": "th06-q3",
-      "ch": 6,
-      "num": 3,
-      "type": "推导证明",
-      "typeKey": "proof",
-      "shortTitle": "证明 0 K 自由电子气平均速率",
-      "stem": "证明：$0\\,\\mathrm{K}$ 时自由电子气体中电子的平均速率为\n$$\\bar{v} = \\dfrac{3}{4m}p_F$$\n（$p_F$ 为费米动量）。",
-      "answer": "利用 $0\\,\\mathrm{K}$ 阶跃费米分布与动量壳层态数 $\\dfrac{8\\pi}{h^3}p^2dp$ 计算 $\\bar{p} = \\dfrac{\\int_0^{p_F} p^3 dp}{\\int_0^{p_F} p^2 dp} = \\dfrac{3}{4}p_F$，再除以电子质量 $m$ 即得。",
-      "solution": "**证明**：\n\n1. $0\\,\\mathrm{K}$ 时费米分布退化为阶跃函数：\n   $$f(\\varepsilon) = \\begin{cases} 1, & \\varepsilon < \\mu(0)\\ (\\text{即 } p < p_F) \\\\ 0, & \\varepsilon > \\mu(0)\\ (\\text{即 } p > p_F) \\end{cases}$$\n\n2. 计入电子自旋简并度 $g_s = 2$，单位体积内动量大小在 $p \\sim p + dp$ 范围内的量子态数为 $\\dfrac{8\\pi}{h^3}p^2 dp$，该范围内的电子数为 $dN_p = f\\cdot\\dfrac{8\\pi}{h^3}p^2 dp$。\n\n3. 电子平均动量大小为：\n   $$\\bar{p} = \\dfrac{1}{n}\\int p\\,dN_p = \\dfrac{\\dfrac{8\\pi}{h^3}\\displaystyle\\int_0^{p_F} p^3\\,dp}{\\dfrac{8\\pi}{h^3}\\displaystyle\\int_0^{p_F} p^2\\,dp} = \\dfrac{\\frac{1}{4}p_F^4}{\\frac{1}{3}p_F^3} = \\dfrac{3}{4}p_F$$\n\n4. 由非相对论关系 $v = p/m$，得 $0\\,\\mathrm{K}$ 电子平均速率：\n   $$\\bar{v} = \\dfrac{\\bar{p}}{m} = \\dfrac{3}{4m}p_F$$\n证毕。",
-      "points": [
-        "同类积分一并掌握：$\\bar{p} = \\frac{3}{4}p_F$，$\\overline{p^2} = \\frac{3}{5}p_F^2 \\implies \\bar{\\varepsilon}(0) = \\frac{3}{5}\\mu(0)$。",
-        "尽管温度为 $0\\,\\mathrm{K}$，泡利不相容原理迫使电子填满至高达数电子伏的费米球，电子平均速率仍达 $10^6\\,\\mathrm{m/s}$ 量级。"
-      ],
-      "pitfall": "最后一步从平均动量 $\\bar{p} = \\frac{3}{4}p_F$ 换算到平均速率 $\\bar{v}$ 时，切勿漏除以质量 $m$！",
-      "tags": [
-        "自由电子气",
-        "费米动量",
-        "平均速率",
-        "强简并"
-      ],
-      "formulas": [
-        "f6-5",
-        "f6-la1"
-      ],
-      "lab": {
-        "id": "lab-dist",
-        "label": "分布演示"
-      }
-    },
-    {
-      "id": "th06-q4",
-      "ch": 6,
-      "num": 4,
-      "type": "推导证明",
-      "typeKey": "proof",
-      "shortTitle": "导出普朗克黑体辐射公式",
-      "stem": "将空窖辐射视为平衡态光子气体系统，光子是能量为 $\\hbar\\omega$ 的玻色子。试由玻色分布导出普朗克黑体辐射公式：\n$$U(\\omega, T)d\\omega = \\dfrac{V}{\\pi^2 c^3}\\dfrac{\\hbar\\omega^3}{e^{\\hbar\\omega/kT} - 1}d\\omega$$",
-      "answer": "利用光子双偏振态密度 $D(\\omega)d\\omega = \\dfrac{V}{\\pi^2 c^3}\\omega^2 d\\omega$、光子数不守恒（$\\alpha = 0$）的玻色分布 $f = \\dfrac{1}{e^{\\hbar\\omega/kT}-1}$ 及单光子能量 $\\hbar\\omega$ 相乘即得。",
-      "solution": "**证明**：\n\n1. **单量子态平均光子数**：光子为玻色子，空窖中光子可被器壁任意吸收与发射，光子数不守恒，故化学势 $\\mu = 0$（$\\alpha = 0$）。由玻色分布，频率为 $\\omega$ 的每个量子态上平均光子数为：\n   $$f(\\omega) = \\dfrac{1}{e^{\\hbar\\omega/kT} - 1}$$\n\n2. **光子频率态密度**：光子为横波，具有 **2 个独立偏振态**，故体积 $V$ 内动量大小在 $p \\sim p + dp$ 范围内的量子态数为：\n   $$D(p)dp = 2\\cdot\\dfrac{4\\pi V p^2 dp}{h^3} = \\dfrac{8\\pi V}{h^3}p^2 dp$$\n   由光子色散关系 $\\omega = ck$ 与德布罗意关系得 $p = \\dfrac{\\varepsilon}{c} = \\dfrac{\\hbar\\omega}{c}$，代入（注意 $h = 2\\pi\\hbar$）：\n   $$D(\\omega)d\\omega = \\dfrac{8\\pi V}{(2\\pi\\hbar)^3}\\cdot\\dfrac{\\hbar^3\\omega^2}{c^3}d\\omega = \\dfrac{V}{\\pi^2 c^3}\\omega^2 d\\omega$$\n\n3. **辐射能量分布**：角频率在 $\\omega \\sim \\omega + d\\omega$ 范围内的平均光子数为 $N_\\omega d\\omega = f(\\omega)D(\\omega)d\\omega$，乘以单光子能量 $\\hbar\\omega$ 即得普朗克黑体辐射公式：\n   $$U(\\omega, T)d\\omega = \\hbar\\omega\\cdot N_\\omega d\\omega = \\dfrac{V}{\\pi^2 c^3}\\dfrac{\\hbar\\omega^3}{e^{\\hbar\\omega/kT} - 1}d\\omega$$\n证毕。",
-      "points": [
-        "推导三大支柱：①光子数不守恒 $\\implies \\mu = 0$；②横波 2 个独立偏振 $\\implies 8\\pi V p^2 dp / h^3$；③相对论线性色散 $p = \\hbar\\omega/c$。",
-        "对全频段积分 $\\int_0^\\infty U(\\omega,T)d\\omega$ 并利用 $\\int_0^\\infty \\frac{x^3 dx}{e^x-1} = \\frac{\\pi^4}{15}$ 即得斯特藩-玻耳兹曼定律。"
-      ],
-      "pitfall": "注意角频率 $\\omega$ 版分母是 $\\pi^2 c^3$，而频率 $\\nu$ 版是 $\\frac{8\\pi V h\\nu^3}{c^3}$；换算时 $\\omega = 2\\pi\\nu$ 且 $h = 2\\pi\\hbar$ 切勿混用。",
-      "tags": [
-        "普朗克公式",
-        "黑体辐射",
-        "光子气体",
-        "玻色分布"
-      ],
-      "formulas": [
-        "f6-4",
-        "f6-la1",
-        "f6-la2"
-      ],
-      "lab": {
-        "id": "lab-planck",
-        "label": "黑体演示"
-      },
-      "examKey": true
-    },
-    {
-      "id": "th06-q5",
-      "ch": 6,
-      "num": 5,
-      "type": "推导证明",
-      "typeKey": "proof",
-      "shortTitle": "由玻色系统导出 S = k ln Ω",
-      "stem": "平衡态玻色系统可能的微观运动状态数由玻-爱统计公式给出：\n$$\\Omega = \\prod_l \\dfrac{(\\omega_l + a_l - 1)!}{a_l!(\\omega_l - 1)!}$$\n试由此和玻色系统的熵的统计表达式 $S = k\\left(\\ln\\Xi - \\alpha\\dfrac{\\partial}{\\partial\\alpha}\\ln\\Xi - \\beta\\dfrac{\\partial}{\\partial\\beta}\\ln\\Xi\\right)$ 导出玻耳兹曼关系 $S = k\\ln\\Omega$。",
-      "answer": "对 $\\ln\\Omega$ 应用斯特林公式化简，代入玻色分布 $1 + \\dfrac{\\omega_l}{a_l} = e^{\\alpha+\\beta\\varepsilon_l}$、$1 + \\dfrac{a_l}{\\omega_l} = (1 - e^{-\\alpha-\\beta\\varepsilon_l})^{-1}$ 及 $\\ln\\Xi$、$\\bar{N}$、$U$ 的偏导表达式，即得 $k\\ln\\Omega = S$。",
-      "solution": "**证明**：\n\n1. 在宏观系统 $\\omega_l \\gg 1, a_l \\gg 1$ 下略去 $-1$ 并对 $\\ln\\Omega$ 应用斯特林公式 $\\ln X! \\approx X\\ln X - X$：\n   $$\\ln\\Omega = \\sum_l \\left[(\\omega_l + a_l)\\ln(\\omega_l + a_l) - a_l\\ln a_l - \\omega_l\\ln\\omega_l\\right]$$\n   合并对数项：\n   $$\\ln\\Omega = \\sum_l \\left[a_l\\ln\\left(1 + \\dfrac{\\omega_l}{a_l}\\right) + \\omega_l\\ln\\left(1 + \\dfrac{a_l}{\\omega_l}\\right)\\right] \\tag{1}$$\n\n2. 由平衡态玻色分布 $a_l = \\dfrac{\\omega_l}{e^{\\alpha+\\beta\\varepsilon_l} - 1}$，立得：\n   $$1 + \\dfrac{\\omega_l}{a_l} = e^{\\alpha + \\beta\\varepsilon_l},\\qquad 1 + \\dfrac{a_l}{\\omega_l} = \\dfrac{e^{\\alpha+\\beta\\varepsilon_l}}{e^{\\alpha+\\beta\\varepsilon_l} - 1} = \\dfrac{1}{1 - e^{-\\alpha - \\beta\\varepsilon_l}} \\tag{2}$$\n\n3. 将 (2) 代入 (1)，注意玻色系统巨配分函数 $\\ln\\Xi = -\\sum_l \\omega_l\\ln\\left(1 - e^{-\\alpha-\\beta\\varepsilon_l}\\right)$：\n   $$\\ln\\Omega = \\sum_l a_l(\\alpha + \\beta\\varepsilon_l) - \\sum_l \\omega_l\\ln\\left(1 - e^{-\\alpha - \\beta\\varepsilon_l}\\right) = \\alpha\\bar{N} + \\beta U + \\ln\\Xi$$\n\n4. 代入 $\\bar{N} = -\\dfrac{\\partial\\ln\\Xi}{\\partial\\alpha}$ 与 $U = -\\dfrac{\\partial\\ln\\Xi}{\\partial\\beta}$，两端同乘 $k$：\n   $$k\\ln\\Omega = k\\left(\\ln\\Xi - \\alpha\\dfrac{\\partial\\ln\\Xi}{\\partial\\alpha} - \\beta\\dfrac{\\partial\\ln\\Xi}{\\partial\\beta}\\right) = S$$\n证毕。",
-      "points": [
-        "技巧核心：将 $(\\omega_l+a_l)\\ln(\\omega_l+a_l) - a_l\\ln a_l - \\omega_l\\ln\\omega_l$ 重排为 $a_l\\ln(1+\\omega_l/a_l) + \\omega_l\\ln(1+a_l/\\omega_l)$，两项分别精确对应 $\\alpha\\bar{N}+\\beta U$ 与 $\\ln\\Xi$。"
-      ],
-      "pitfall": "注意玻色系统 $\\ln\\Xi$ 前面的负号：$\\ln\\frac{1}{1 - e^{-\\alpha-\\beta\\varepsilon_l}} = -\\ln(1 - e^{-\\alpha-\\beta\\varepsilon_l})$ 正好构成 $+\\ln\\Xi$。",
-      "tags": [
-        "玻色统计",
-        "玻耳兹曼关系",
-        "巨配分函数",
-        "斯特林公式"
-      ],
-      "formulas": [
-        "f4-4",
-        "f6-1"
-      ]
-    },
-    {
-      "id": "th06-q6",
-      "ch": 6,
-      "num": 6,
-      "type": "推导证明",
-      "typeKey": "proof",
-      "shortTitle": "由费米系统导出 S = k ln Ω",
-      "stem": "平衡态费米系统可能的微观运动状态数由费-狄统计公式给出：\n$$\\Omega = \\prod_l \\dfrac{\\omega_l!}{a_l!(\\omega_l - a_l)!}$$\n试由此和费米系统的熵的统计表达式 $S = k\\left(\\ln\\Xi - \\alpha\\dfrac{\\partial}{\\partial\\alpha}\\ln\\Xi - \\beta\\dfrac{\\partial}{\\partial\\beta}\\ln\\Xi\\right)$ 导出玻耳兹曼关系 $S = k\\ln\\Omega$。",
-      "answer": "对 $\\ln\\Omega$ 应用斯特林公式化简，代入费米分布 $\\dfrac{\\omega_l}{a_l} - 1 = e^{\\alpha+\\beta\\varepsilon_l}$、$1 - \\dfrac{a_l}{\\omega_l} = (1 + e^{-\\alpha-\\beta\\varepsilon_l})^{-1}$ 及费米 $\\ln\\Xi$，即得 $k\\ln\\Omega = S$。",
-      "solution": "**证明**：\n\n1. 对 $\\Omega = \\prod_l \\dfrac{\\omega_l!}{a_l!(\\omega_l - a_l)!}$ 取对数并应用斯特林公式：\n   $$\\ln\\Omega = \\sum_l \\left[\\omega_l\\ln\\omega_l - a_l\\ln a_l - (\\omega_l - a_l)\\ln(\\omega_l - a_l)\\right]$$\n   合并对数项：\n   $$\\ln\\Omega = \\sum_l \\left[a_l\\ln\\left(\\dfrac{\\omega_l}{a_l} - 1\\right) - \\omega_l\\ln\\left(1 - \\dfrac{a_l}{\\omega_l}\\right)\\right] \\tag{1}$$\n\n2. 由平衡态费米分布 $a_l = \\dfrac{\\omega_l}{e^{\\alpha+\\beta\\varepsilon_l} + 1}$，得：\n   $$\\dfrac{\\omega_l}{a_l} - 1 = e^{\\alpha + \\beta\\varepsilon_l},\\qquad 1 - \\dfrac{a_l}{\\omega_l} = \\dfrac{e^{\\alpha+\\beta\\varepsilon_l}}{e^{\\alpha+\\beta\\varepsilon_l} + 1} = \\dfrac{1}{1 + e^{-\\alpha - \\beta\\varepsilon_l}} \\tag{2}$$\n\n3. 将 (2) 代入 (1)，注意费米系统巨配分函数 $\\ln\\Xi = \\sum_l \\omega_l\\ln\\left(1 + e^{-\\alpha-\\beta\\varepsilon_l}\\right)$：\n   $$\\ln\\Omega = \\sum_l a_l(\\alpha + \\beta\\varepsilon_l) + \\sum_l \\omega_l\\ln\\left(1 + e^{-\\alpha - \\beta\\varepsilon_l}\\right) = \\alpha\\bar{N} + \\beta U + \\ln\\Xi$$\n\n4. 代入 $\\bar{N} = -\\dfrac{\\partial\\ln\\Xi}{\\partial\\alpha}$、$U = -\\dfrac{\\partial\\ln\\Xi}{\\partial\\beta}$，两端同乘 $k$ 即得：\n   $$k\\ln\\Omega = k\\left(\\ln\\Xi - \\alpha\\dfrac{\\partial\\ln\\Xi}{\\partial\\alpha} - \\beta\\dfrac{\\partial\\ln\\Xi}{\\partial\\beta}\\right) = S$$\n证毕。",
-      "points": [
-        "玻耳兹曼、玻色、费米三种统计虽微观状态数各异，但最终都统一满足普适的玻耳兹曼关系 $S = k\\ln\\Omega$。"
-      ],
-      "pitfall": "费米推导第 (1) 步第二项前带**负号**：$-\\omega_l\\ln(1 - a_l/\\omega_l) = +\\omega_l\\ln(1 + e^{-\\alpha-\\beta\\varepsilon_l})$，正负号不可漏。",
-      "tags": [
-        "费米统计",
-        "玻耳兹曼关系",
-        "巨配分函数",
-        "斯特林公式"
-      ],
-      "formulas": [
-        "f4-4",
-        "f6-1"
-      ]
-    },
-    {
-      "id": "th06-q7",
-      "ch": 6,
-      "num": 7,
-      "type": "推导证明",
-      "typeKey": "proof",
-      "examKey": true,
-      "shortTitle": "0 K 强简并自由电子气费米能、基态内能与简并压强",
-      "stem": "考虑体积为 $V$、含 $N$ 个自由电子（粒子数密度 $n = N/V$，电子质量 $m$，自旋简并度 $g_s = 2$）的三维理想费米气体，在 $T = 0\\,\\mathrm{K}$ 时推导：\n\n1. 费米能级（$0\\,\\mathrm{K}$ 化学势）$\\mu(0) = \\dfrac{\\hbar^2}{2m}(3\\pi^2 n)^{2/3}$；\n2. 基态总内能 $U(0) = \\dfrac{3}{5}N\\mu(0)$；\n3. $0\\,\\mathrm{K}$ 简并压强 $p(0) = \\dfrac{2}{5}n\\mu(0)$，并说明电子气在绝对零度仍具有巨大压强的物理来源。",
-      "answer": "1. $\\mu(0) = \\dfrac{\\hbar^2}{2m}(3\\pi^2 n)^{2/3}$；\n2. $U(0) = \\dfrac{3}{5}N\\mu(0)$；\n3. $p(0) = \\dfrac{2}{5}n\\mu(0)$（源于泡利不相容原理迫使电子占据高动量态产生的量子简并压）。",
-      "solution": "**证明**：\n\n1. **态密度与 $0\\,\\mathrm{K}$ 费米能级 $\\mu(0)$**：\n   计入电子自旋简并度 $g_s = 2$，三维自由电子能量态密度为：\n   $$D(\\varepsilon)d\\varepsilon = 2\\cdot\\dfrac{2\\pi V}{h^3}(2m)^{3/2}\\varepsilon^{1/2}d\\varepsilon = \\dfrac{V}{2\\pi^2}\\left(\\dfrac{2m}{\\hbar^2}\\right)^{3/2}\\varepsilon^{1/2}d\\varepsilon$$\n   在 $T = 0\\,\\mathrm{K}$ 时，费米分布为阶跃函数：$0 \\le \\varepsilon < \\mu(0)$ 处 $f(\\varepsilon) = 1$，$\\varepsilon > \\mu(0)$ 处 $f(\\varepsilon) = 0$。由总粒子数条件：\n   $$N = \\int_0^{\\mu(0)} D(\\varepsilon)d\\varepsilon = \\dfrac{V}{2\\pi^2}\\left(\\dfrac{2m}{\\hbar^2}\\right)^{3/2}\\cdot\\dfrac{2}{3}\\left[\\mu(0)\\right]^{3/2} = \\dfrac{V}{3\\pi^2}\\left[\\dfrac{2m\\mu(0)}{\\hbar^2}\\right]^{3/2}$$\n   解出 $0\\,\\mathrm{K}$ 费米能级：\n   $$\\mu(0) = \\dfrac{\\hbar^2}{2m}\\left(3\\pi^2 n\\right)^{2/3}$$\n\n2. **基态总内能 $U(0)$**：\n   $$U(0) = \\int_0^{\\mu(0)} \\varepsilon D(\\varepsilon)d\\varepsilon = \\dfrac{V}{2\\pi^2}\\left(\\dfrac{2m}{\\hbar^2}\\right)^{3/2}\\cdot\\dfrac{2}{5}\\left[\\mu(0)\\right]^{5/2}$$\n   对比 $N$ 的积分式（差因子 $\\dfrac{3}{5}\\mu(0)$），立即得：\n   $$U(0) = \\dfrac{3}{5}N\\mu(0)$$\n\n3. **简并压强 $p(0)$ 与物理来源**：\n   在 $0\\,\\mathrm{K}$ 下 $S = 0$，故 $p(0) = -\\left(\\dfrac{\\partial U(0)}{\\partial V}\\right)_N$。因 $U(0) = \\dfrac{3}{5}N\\dfrac{\\hbar^2}{2m}(3\\pi^2 N)^{2/3}V^{-2/3} \\propto V^{-2/3}$，求偏导得：\n   $$p(0) = \\dfrac{2}{3}\\dfrac{U(0)}{V} = \\dfrac{2}{5}n\\mu(0)$$\n   （亦可直接利用三维非相对论理想气体普遍关系 $pV = \\dfrac{2}{3}U$ 一步得到。）\n   **物理来源**：泡利不相容原理禁止所有电子同时坍缩到零动量基态，迫使电子逐级填满直至费米动量 $p_F = \\hbar(3\\pi^2 n)^{1/3}$，由此产生即使在绝对零度也不消失的巨大零点简并压（白矮星抗衡引力坍缩的核心机制）。",
-      "points": [
-        "记住标度律：$\\mu(0) \\propto n^{2/3}$，$p(0) \\propto n^{5/3}$，三维非相对论理想气体（无论玻耳兹曼、玻色还是费米）恒满足 $pV = \\dfrac{2}{3}U$。",
-        "费米温度 $T_F = \\mu(0)/k$ 对常见金属达 $10^4\\sim 10^5\\,\\mathrm{K}$，故金属电子气在室温下仍处于强简并态。"
-      ],
-      "pitfall": "计算三维自由电子态密度切勿漏掉电子自旋简并度 $g_s = 2$（否则 $\\mu(0)$ 中的 $3\\pi^2 n$ 会错变成 $6\\pi^2 n$！）。",
-      "tags": [
-        "自由电子气",
-        "费米能级",
-        "简并压强",
-        "费米统计"
-      ],
-      "formulas": [
-        "f4-2",
-        "f6-5",
-        "f6-la1"
-      ],
-      "lab": {
-        "id": "lab-dist",
-        "label": "分布演示"
-      }
-    },
-    {
       "id": "th06-q8",
-      "ch": 6,
-      "num": 8,
+      "ch": 7,
+      "num": 30,
       "type": "推导证明",
       "typeKey": "proof",
       "examKey": true,
@@ -2925,8 +2916,8 @@
     },
     {
       "id": "th06-q9",
-      "ch": 6,
-      "num": 9,
+      "ch": 7,
+      "num": 31,
       "type": "推导证明",
       "typeKey": "proof",
       "shortTitle": "光子气体巨配分函数导出斯特藩-玻耳兹曼定律与辐射压",
@@ -2955,9 +2946,71 @@
       }
     },
     {
+      "id": "th06-q3",
+      "ch": 7,
+      "num": 32,
+      "type": "推导证明",
+      "typeKey": "proof",
+      "shortTitle": "证明 0 K 自由电子气平均速率",
+      "stem": "证明：$0\\,\\mathrm{K}$ 时自由电子气体中电子的平均速率为\n$$\\bar{v} = \\dfrac{3}{4m}p_F$$\n（$p_F$ 为费米动量）。",
+      "answer": "利用 $0\\,\\mathrm{K}$ 阶跃费米分布与动量壳层态数 $\\dfrac{8\\pi}{h^3}p^2dp$ 计算 $\\bar{p} = \\dfrac{\\int_0^{p_F} p^3 dp}{\\int_0^{p_F} p^2 dp} = \\dfrac{3}{4}p_F$，再除以电子质量 $m$ 即得。",
+      "solution": "**证明**：\n\n1. $0\\,\\mathrm{K}$ 时费米分布退化为阶跃函数：\n   $$f(\\varepsilon) = \\begin{cases} 1, & \\varepsilon < \\mu(0)\\ (\\text{即 } p < p_F) \\\\ 0, & \\varepsilon > \\mu(0)\\ (\\text{即 } p > p_F) \\end{cases}$$\n\n2. 计入电子自旋简并度 $g_s = 2$，单位体积内动量大小在 $p \\sim p + dp$ 范围内的量子态数为 $\\dfrac{8\\pi}{h^3}p^2 dp$，该范围内的电子数为 $dN_p = f\\cdot\\dfrac{8\\pi}{h^3}p^2 dp$。\n\n3. 电子平均动量大小为：\n   $$\\bar{p} = \\dfrac{1}{n}\\int p\\,dN_p = \\dfrac{\\dfrac{8\\pi}{h^3}\\displaystyle\\int_0^{p_F} p^3\\,dp}{\\dfrac{8\\pi}{h^3}\\displaystyle\\int_0^{p_F} p^2\\,dp} = \\dfrac{\\frac{1}{4}p_F^4}{\\frac{1}{3}p_F^3} = \\dfrac{3}{4}p_F$$\n\n4. 由非相对论关系 $v = p/m$，得 $0\\,\\mathrm{K}$ 电子平均速率：\n   $$\\bar{v} = \\dfrac{\\bar{p}}{m} = \\dfrac{3}{4m}p_F$$\n证毕。",
+      "points": [
+        "同类积分一并掌握：$\\bar{p} = \\frac{3}{4}p_F$，$\\overline{p^2} = \\frac{3}{5}p_F^2 \\implies \\bar{\\varepsilon}(0) = \\frac{3}{5}\\mu(0)$。",
+        "尽管温度为 $0\\,\\mathrm{K}$，泡利不相容原理迫使电子填满至高达数电子伏的费米球，电子平均速率仍达 $10^6\\,\\mathrm{m/s}$ 量级。"
+      ],
+      "pitfall": "最后一步从平均动量 $\\bar{p} = \\frac{3}{4}p_F$ 换算到平均速率 $\\bar{v}$ 时，切勿漏除以质量 $m$！",
+      "tags": [
+        "自由电子气",
+        "费米动量",
+        "平均速率",
+        "强简并"
+      ],
+      "formulas": [
+        "f6-5",
+        "f6-la1"
+      ],
+      "lab": {
+        "id": "lab-dist",
+        "label": "分布演示"
+      }
+    },
+    {
+      "id": "th06-q7",
+      "ch": 7,
+      "num": 33,
+      "type": "推导证明",
+      "typeKey": "proof",
+      "examKey": true,
+      "shortTitle": "0 K 强简并自由电子气费米能、基态内能与简并压强",
+      "stem": "考虑体积为 $V$、含 $N$ 个自由电子（粒子数密度 $n = N/V$，电子质量 $m$，自旋简并度 $g_s = 2$）的三维理想费米气体，在 $T = 0\\,\\mathrm{K}$ 时推导：\n\n1. 费米能级（$0\\,\\mathrm{K}$ 化学势）$\\mu(0) = \\dfrac{\\hbar^2}{2m}(3\\pi^2 n)^{2/3}$；\n2. 基态总内能 $U(0) = \\dfrac{3}{5}N\\mu(0)$；\n3. $0\\,\\mathrm{K}$ 简并压强 $p(0) = \\dfrac{2}{5}n\\mu(0)$，并说明电子气在绝对零度仍具有巨大压强的物理来源。",
+      "answer": "1. $\\mu(0) = \\dfrac{\\hbar^2}{2m}(3\\pi^2 n)^{2/3}$；\n2. $U(0) = \\dfrac{3}{5}N\\mu(0)$；\n3. $p(0) = \\dfrac{2}{5}n\\mu(0)$（源于泡利不相容原理迫使电子占据高动量态产生的量子简并压）。",
+      "solution": "**证明**：\n\n1. **态密度与 $0\\,\\mathrm{K}$ 费米能级 $\\mu(0)$**：\n   计入电子自旋简并度 $g_s = 2$，三维自由电子能量态密度为：\n   $$D(\\varepsilon)d\\varepsilon = 2\\cdot\\dfrac{2\\pi V}{h^3}(2m)^{3/2}\\varepsilon^{1/2}d\\varepsilon = \\dfrac{V}{2\\pi^2}\\left(\\dfrac{2m}{\\hbar^2}\\right)^{3/2}\\varepsilon^{1/2}d\\varepsilon$$\n   在 $T = 0\\,\\mathrm{K}$ 时，费米分布为阶跃函数：$0 \\le \\varepsilon < \\mu(0)$ 处 $f(\\varepsilon) = 1$，$\\varepsilon > \\mu(0)$ 处 $f(\\varepsilon) = 0$。由总粒子数条件：\n   $$N = \\int_0^{\\mu(0)} D(\\varepsilon)d\\varepsilon = \\dfrac{V}{2\\pi^2}\\left(\\dfrac{2m}{\\hbar^2}\\right)^{3/2}\\cdot\\dfrac{2}{3}\\left[\\mu(0)\\right]^{3/2} = \\dfrac{V}{3\\pi^2}\\left[\\dfrac{2m\\mu(0)}{\\hbar^2}\\right]^{3/2}$$\n   解出 $0\\,\\mathrm{K}$ 费米能级：\n   $$\\mu(0) = \\dfrac{\\hbar^2}{2m}\\left(3\\pi^2 n\\right)^{2/3}$$\n\n2. **基态总内能 $U(0)$**：\n   $$U(0) = \\int_0^{\\mu(0)} \\varepsilon D(\\varepsilon)d\\varepsilon = \\dfrac{V}{2\\pi^2}\\left(\\dfrac{2m}{\\hbar^2}\\right)^{3/2}\\cdot\\dfrac{2}{5}\\left[\\mu(0)\\right]^{5/2}$$\n   对比 $N$ 的积分式（差因子 $\\dfrac{3}{5}\\mu(0)$），立即得：\n   $$U(0) = \\dfrac{3}{5}N\\mu(0)$$\n\n3. **简并压强 $p(0)$ 与物理来源**：\n   在 $0\\,\\mathrm{K}$ 下 $S = 0$，故 $p(0) = -\\left(\\dfrac{\\partial U(0)}{\\partial V}\\right)_N$。因 $U(0) = \\dfrac{3}{5}N\\dfrac{\\hbar^2}{2m}(3\\pi^2 N)^{2/3}V^{-2/3} \\propto V^{-2/3}$，求偏导得：\n   $$p(0) = \\dfrac{2}{3}\\dfrac{U(0)}{V} = \\dfrac{2}{5}n\\mu(0)$$\n   （亦可直接利用三维非相对论理想气体普遍关系 $pV = \\dfrac{2}{3}U$ 一步得到。）\n   **物理来源**：泡利不相容原理禁止所有电子同时坍缩到零动量基态，迫使电子逐级填满直至费米动量 $p_F = \\hbar(3\\pi^2 n)^{1/3}$，由此产生即使在绝对零度也不消失的巨大零点简并压（白矮星抗衡引力坍缩的核心机制）。",
+      "points": [
+        "记住标度律：$\\mu(0) \\propto n^{2/3}$，$p(0) \\propto n^{5/3}$，三维非相对论理想气体（无论玻耳兹曼、玻色还是费米）恒满足 $pV = \\dfrac{2}{3}U$。",
+        "费米温度 $T_F = \\mu(0)/k$ 对常见金属达 $10^4\\sim 10^5\\,\\mathrm{K}$，故金属电子气在室温下仍处于强简并态。"
+      ],
+      "pitfall": "计算三维自由电子态密度切勿漏掉电子自旋简并度 $g_s = 2$（否则 $\\mu(0)$ 中的 $3\\pi^2 n$ 会错变成 $6\\pi^2 n$！）。",
+      "tags": [
+        "自由电子气",
+        "费米能级",
+        "简并压强",
+        "费米统计"
+      ],
+      "formulas": [
+        "f4-2",
+        "f6-5",
+        "f6-la1"
+      ],
+      "lab": {
+        "id": "lab-dist",
+        "label": "分布演示"
+      }
+    },
+    {
       "id": "th06-q10",
-      "ch": 6,
-      "num": 10,
+      "ch": 7,
+      "num": 34,
       "type": "简述题",
       "typeKey": "short",
       "shortTitle": "室温下金属自由电子热容极小的量子统计解释",
@@ -2985,7 +3038,7 @@
     },
     {
       "id": "th07-q1",
-      "ch": 7,
+      "ch": 8,
       "num": 1,
       "type": "选择题",
       "typeKey": "choice",
@@ -3010,7 +3063,7 @@
     },
     {
       "id": "th07-q2",
-      "ch": 7,
+      "ch": 8,
       "num": 2,
       "type": "选择题",
       "typeKey": "choice",
@@ -3032,57 +3085,9 @@
       ]
     },
     {
-      "id": "th07-q3",
-      "ch": 7,
-      "num": 3,
-      "type": "选择题",
-      "typeKey": "choice",
-      "shortTitle": "确定 N、V、E 系统的分布",
-      "stem": "具有确定的粒子数、确定的体积、确定的能量的系统满足（　　）。\n\n- （A）微正则分布\n- （B）正则分布\n- （C）巨正则分布\n- （D）以上都不对",
-      "answer": "**（A）微正则分布**",
-      "solution": "具有确定粒子数 $N$、确定体积 $V$ 和确定能量 $E$ 的系统即为孤立系统，在平衡态下服从**微正则分布**（$\\rho_s = 1/\\Omega$），故选 **（A）**。",
-      "points": [
-        "确定 $(N,V,E)$ → 微正则分布；确定 $(N,V,T)$ → 正则分布；确定 $(\\mu,V,T)$ → 巨正则分布。"
-      ],
-      "pitfall": "注意与“确定温度 $T$”区分：定温系统能量有涨落，服从正则分布而非微正则分布。",
-      "tags": [
-        "微正则分布",
-        "孤立系",
-        "系综"
-      ],
-      "formulas": [
-        "f7-2",
-        "f7-3"
-      ]
-    },
-    {
-      "id": "th07-q4",
-      "ch": 7,
-      "num": 4,
-      "type": "填空题",
-      "typeKey": "blank",
-      "shortTitle": "微正则系综与微正则分布核心概念",
-      "stem": "微正则系综是 ________________________________________；微正则分布是指 ________________________________________；微正则分布是 ______________ 的基本假设，它与 ______________ 等价。",
-      "answer": "**大量结构完全相同且处于平衡态的孤立系统的集合**；**在微正则系综中，系统按可能的微观态的分布**；**平衡态统计物理学**；**等概率原理**。",
-      "solution": "微正则系综由大量结构相同、处于相同宏观条件 $(N,V,E)$ 的平衡态孤立系统组成；系统在所有可能微观状态上等概率分布（$\\rho_s = 1/\\Omega$）称为微正则分布，它正是平衡态统计物理的基本假设，与等概率原理完全等价。",
-      "points": [
-        "正则分布与巨正则分布均可把“小系统 + 大热源（+ 大粒子源）”合为孤立复合系后，由微正则分布导出。"
-      ],
-      "pitfall": "注意区分“微正则系综”（系统的集合）与“微正则分布”（微观态的概率分布）。",
-      "tags": [
-        "微正则系综",
-        "微正则分布",
-        "等概率原理"
-      ],
-      "formulas": [
-        "f7-1",
-        "f7-3"
-      ]
-    },
-    {
       "id": "th07-q5",
-      "ch": 7,
-      "num": 5,
+      "ch": 8,
+      "num": 3,
       "type": "简述题",
       "typeKey": "short",
       "shortTitle": "概率密度 ρ 与代表点密度 D 的物理意义及关系",
@@ -3105,8 +3110,56 @@
       ]
     },
     {
+      "id": "th07-q3",
+      "ch": 8,
+      "num": 4,
+      "type": "选择题",
+      "typeKey": "choice",
+      "shortTitle": "确定 N、V、E 系统的分布",
+      "stem": "具有确定的粒子数、确定的体积、确定的能量的系统满足（　　）。\n\n- （A）微正则分布\n- （B）正则分布\n- （C）巨正则分布\n- （D）以上都不对",
+      "answer": "**（A）微正则分布**",
+      "solution": "具有确定粒子数 $N$、确定体积 $V$ 和确定能量 $E$ 的系统即为孤立系统，在平衡态下服从**微正则分布**（$\\rho_s = 1/\\Omega$），故选 **（A）**。",
+      "points": [
+        "确定 $(N,V,E)$ → 微正则分布；确定 $(N,V,T)$ → 正则分布；确定 $(\\mu,V,T)$ → 巨正则分布。"
+      ],
+      "pitfall": "注意与“确定温度 $T$”区分：定温系统能量有涨落，服从正则分布而非微正则分布。",
+      "tags": [
+        "微正则分布",
+        "孤立系",
+        "系综"
+      ],
+      "formulas": [
+        "f7-2",
+        "f7-3"
+      ]
+    },
+    {
+      "id": "th07-q4",
+      "ch": 8,
+      "num": 5,
+      "type": "填空题",
+      "typeKey": "blank",
+      "shortTitle": "微正则系综与微正则分布核心概念",
+      "stem": "微正则系综是 ________________________________________；微正则分布是指 ________________________________________；微正则分布是 ______________ 的基本假设，它与 ______________ 等价。",
+      "answer": "**大量结构完全相同且处于平衡态的孤立系统的集合**；**在微正则系综中，系统按可能的微观态的分布**；**平衡态统计物理学**；**等概率原理**。",
+      "solution": "微正则系综由大量结构相同、处于相同宏观条件 $(N,V,E)$ 的平衡态孤立系统组成；系统在所有可能微观状态上等概率分布（$\\rho_s = 1/\\Omega$）称为微正则分布，它正是平衡态统计物理的基本假设，与等概率原理完全等价。",
+      "points": [
+        "正则分布与巨正则分布均可把“小系统 + 大热源（+ 大粒子源）”合为孤立复合系后，由微正则分布导出。"
+      ],
+      "pitfall": "注意区分“微正则系综”（系统的集合）与“微正则分布”（微观态的概率分布）。",
+      "tags": [
+        "微正则系综",
+        "微正则分布",
+        "等概率原理"
+      ],
+      "formulas": [
+        "f7-1",
+        "f7-3"
+      ]
+    },
+    {
       "id": "th07-q6",
-      "ch": 7,
+      "ch": 8,
       "num": 6,
       "type": "推导证明",
       "typeKey": "proof",
@@ -3133,7 +3186,7 @@
     },
     {
       "id": "th07-q7",
-      "ch": 7,
+      "ch": 8,
       "num": 7,
       "type": "推导证明",
       "typeKey": "proof",
@@ -3160,7 +3213,7 @@
     },
     {
       "id": "th07-q8",
-      "ch": 7,
+      "ch": 8,
       "num": 8,
       "type": "推导证明",
       "typeKey": "proof",
@@ -3187,39 +3240,9 @@
       ]
     },
     {
-      "id": "th07-q9",
-      "ch": 7,
-      "num": 9,
-      "type": "推导证明",
-      "typeKey": "proof",
-      "shortTitle": "固体热容量的德拜模型与低温 T³ 律",
-      "stem": "德拜模型将含 $N$ 个原子的固体视作体积为 $V$ 的连续弹性介质，存在 $1$ 支纵波（声速 $c_l$）与 $2$ 支横波（声速 $c_t$），引入德拜截止频率 $\\omega_D$ 以满足总独立简正振动模式数为 $3N$。\n\n1. 导出弹性波频谱态密度 $D(\\omega)d\\omega = \\dfrac{9N}{\\omega_D^3}\\omega^2 d\\omega\\ (0 \\le \\omega \\le \\omega_D)$；\n2. 导出低温极限（$T \\ll \\theta_D = \\dfrac{\\hbar\\omega_D}{k}$）下的固体内能与**德拜 $T^3$ 律**（已知 $\\int_0^\\infty \\dfrac{x^3\\,dx}{e^x - 1} = \\dfrac{\\pi^4}{15}$）：\n$$C_V = 3Nk\\dfrac{4\\pi^4}{5}\\left(\\dfrac{T}{\\theta_D}\\right)^3$$",
-      "answer": "1. 由波矢态数叠加 1 纵 2 横声波并由 $\\int_0^{\\omega_D} B\\omega^2 d\\omega = 3N$ 定出 $B = \\dfrac{9N}{\\omega_D^3}$，即得 $D(\\omega)d\\omega = \\dfrac{9N}{\\omega_D^3}\\omega^2 d\\omega$；\n2. 低温极限内能 $U = U_0 + 3Nk\\dfrac{\\pi^4 T^4}{5\\theta_D^3}$，求导即得 $C_V = 3Nk\\dfrac{4\\pi^4}{5}\\left(\\dfrac{T}{\\theta_D}\\right)^3$。",
-      "solution": "**证明**：\n\n1. **德拜频谱态密度**：\n   在体积 $V$ 的连续弹性介质中，单支偏振波在波矢大小 $q \\sim q + dq$ 内的简正模式数为 $\\dfrac{V\\cdot 4\\pi q^2 dq}{(2\\pi)^3} = \\dfrac{V}{2\\pi^2}q^2 dq$。利用线色散关系 $\\omega = c_l q$（1 支纵波）和 $\\omega = c_t q$（2 支横波），总模式态密度为：\n   $$D(\\omega)d\\omega = \\dfrac{V}{2\\pi^2}\\left(\\dfrac{1}{c_l^3} + \\dfrac{2}{c_t^3}\\right)\\omega^2 d\\omega \\equiv B\\omega^2 d\\omega$$\n   由晶体总振动自由度为 $3N$ 确定德拜截止频率 $\\omega_D$ 与系数 $B$：\n   $$\\int_0^{\\omega_D} B\\omega^2 d\\omega = \\dfrac{1}{3}B\\omega_D^3 = 3N \\implies B = \\dfrac{9N}{\\omega_D^3}$$\n   故得德拜态密度：\n   $$D(\\omega)d\\omega = \\dfrac{9N}{\\omega_D^3}\\omega^2 d\\omega\\quad (0 \\le \\omega \\le \\omega_D)$$\n\n2. **低温内能与德拜 $T^3$ 律**：\n   将每个简正模式视作角频率为 $\\omega$ 的量子谐振子，其平均能量为 $\\dfrac{1}{2}\\hbar\\omega + \\dfrac{\\hbar\\omega}{e^{\\beta\\hbar\\omega} - 1}$，总内能为：\n   $$U = U_0 + \\int_0^{\\omega_D} \\dfrac{\\hbar\\omega}{e^{\\beta\\hbar\\omega} - 1}\\cdot\\dfrac{9N}{\\omega_D^3}\\omega^2 d\\omega$$\n   （$U_0 = \\int_0^{\\omega_D}\\frac{1}{2}\\hbar\\omega D(\\omega)d\\omega = \\frac{9}{8}N\\hbar\\omega_D$ 为零点能。）令 $x = \\beta\\hbar\\omega$，引入德拜温度 $\\theta_D = \\dfrac{\\hbar\\omega_D}{k}$：\n   $$U = U_0 + 9NkT\\left(\\dfrac{T}{\\theta_D}\\right)^3\\int_0^{\\theta_D/T} \\dfrac{x^3\\,dx}{e^x - 1}$$\n   在低温极限 $T \\ll \\theta_D$ 下，积分上限 $\\dfrac{\\theta_D}{T} \\to \\infty$，代入 $\\int_0^\\infty \\dfrac{x^3\\,dx}{e^x - 1} = \\dfrac{\\pi^4}{15}$：\n   $$U \\approx U_0 + 9NkT\\left(\\dfrac{T}{\\theta_D}\\right)^3\\cdot\\dfrac{\\pi^4}{15} = U_0 + 3Nk\\dfrac{\\pi^4 T^4}{5\\theta_D^3}$$\n   对温度求偏导，即得著名的**德拜 $T^3$ 律**：\n   $$C_V = \\left(\\dfrac{\\partial U}{\\partial T}\\right)_V = 3Nk\\dfrac{4\\pi^4}{5}\\left(\\dfrac{T}{\\theta_D}\\right)^3$$",
-      "points": [
-        "相比爱因斯坦模型（单一频率、低温指数衰减过快），德拜模型保留了低频长波声子（$\\omega \\to 0$ 连续谱），完美解释了非金属固体低温 $C_V \\propto T^3$ 实验规律。",
-        "高温极限 $T \\gg \\theta_D$ 时，$x \\ll 1, e^x - 1 \\approx x$，积分给出 $\\dfrac{1}{3}(\\theta_D/T)^3$，自动回到杜隆-珀蒂定律 $C_V \\to 3Nk$。"
-      ],
-      "pitfall": "弹性固体中是 **1 支纵波 + 2 支横波**（共 3 支偏振），而真空电磁波/光子仅有 2 支横波；且晶格有最高截止频率 $\\omega_D$ 以保证模式总数为 $3N$。",
-      "tags": [
-        "德拜模型",
-        "德拜T³律",
-        "简正振动",
-        "固体热容"
-      ],
-      "formulas": [
-        "f6-la2",
-        "f7-5"
-      ],
-      "lab": {
-        "id": "lab-heatcap",
-        "label": "热容演示"
-      }
-    },
-    {
       "id": "th07-q10",
-      "ch": 7,
-      "num": 10,
+      "ch": 8,
+      "num": 9,
       "type": "推导证明",
       "typeKey": "proof",
       "shortTitle": "巨正则系综推导固体表面单分子层吸附公式",

@@ -279,6 +279,16 @@ PHYSICS_EXTRA_CSS = """
   }
   .q-card.exam-key { border-color: rgba(245, 158, 11, 0.36); }
   .q-card.exam-key:hover { border-color: rgba(245, 158, 11, 0.56); }
+  @media (min-width: 1120px) {
+    .cs-card.cs-card-wide { grid-column: 1 / -1; }
+    .cs-card.cs-card-wide .cs-qm-list,
+    .cs-card.cs-card-wide .cs-la-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 28px;
+      align-items: start;
+    }
+  }
   .preset-row.cols-2 {
     grid-template-columns: repeat(2, 1fr);
     gap: 6px;
@@ -480,7 +490,7 @@ CH3_SVGS_HTML = """
 CH5_SVG_HTML = """
       <div class="th-svg-row">
         <div class="th-svg-card">
-          <div class="th-svg-title"><span>分子碰壁斜柱体与小孔泻流模型</span><span class="th-svg-badge">Ch 05 · 麦克斯韦分布</span></div>
+          <div class="th-svg-title"><span>分子碰壁斜柱体与小孔泻流模型</span><span class="th-svg-badge">Ch 07 · §7.12 麦克斯韦分布</span></div>
           <svg class="th-fig" viewBox="0 0 420 190" role="img" aria-label="分子碰壁斜柱体与小孔泻流示意图">
             <defs>
               <marker id="thArr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -541,10 +551,10 @@ THERMO_LABS_HTML = """      <div class="page-hero">
           <span class="lab-dock-glider" id="labDockGlider" aria-hidden="true"></span>
           <button type="button" class="lab-jump-pill active" data-lab="lab-carnot" onclick="jumpToLab('lab-carnot')">Ch 01 卡诺循环</button>
           <button type="button" class="lab-jump-pill" data-lab="lab-vdw" onclick="jumpToLab('lab-vdw')">Ch 03 范德瓦尔斯</button>
-          <button type="button" class="lab-jump-pill" data-lab="lab-maxwell" onclick="jumpToLab('lab-maxwell')">Ch 05 麦克斯韦</button>
-          <button type="button" class="lab-jump-pill" data-lab="lab-heatcap" onclick="jumpToLab('lab-heatcap')">Ch 05 热容量子冻结</button>
-          <button type="button" class="lab-jump-pill" data-lab="lab-dist" onclick="jumpToLab('lab-dist')">Ch 06 三大分布</button>
-          <button type="button" class="lab-jump-pill" data-lab="lab-planck" onclick="jumpToLab('lab-planck')">Ch 06 黑体辐射</button>
+          <button type="button" class="lab-jump-pill" data-lab="lab-maxwell" onclick="jumpToLab('lab-maxwell')">Ch 07 麦克斯韦</button>
+          <button type="button" class="lab-jump-pill" data-lab="lab-heatcap" onclick="jumpToLab('lab-heatcap')">Ch 07 热容量子冻结</button>
+          <button type="button" class="lab-jump-pill" data-lab="lab-dist" onclick="jumpToLab('lab-dist')">Ch 07 三大分布</button>
+          <button type="button" class="lab-jump-pill" data-lab="lab-planck" onclick="jumpToLab('lab-planck')">Ch 07 黑体辐射</button>
         </div>
       </div>
 
@@ -599,8 +609,8 @@ THERMO_LABS_HTML = """      <div class="page-hero">
       </div>
 
       <div class="lab-card" id="lab-maxwell">
-        <div class="lab-head-row"><h3>麦克斯韦速率分布 vs 小孔泻流分子束</h3><button type="button" class="lab-ch-link" onclick="jumpToChapter(5)">刷第 5 章 →</button></div>
-        <p class="lab-sub">Ch 05 · 容器内分布 f(v) ∝ v²e<sup>−mv²/2kT</sup> 与泻流束分布 f_束(v) ∝ v³e<sup>−mv²/2kT</sup> 对比，悬停可读实时概率密度</p>
+        <div class="lab-head-row"><h3>麦克斯韦速率分布 vs 小孔泻流分子束</h3><button type="button" class="lab-ch-link" onclick="jumpToChapter(7)">刷第 7 章 →</button></div>
+        <p class="lab-sub">Ch 07 (§7.12) · 容器内分布 f(v) ∝ v²e<sup>−mv²/2kT</sup> 与泻流束分布 f_束(v) ∝ v³e<sup>−mv²/2kT</sup> 对比，悬停可读实时概率密度</p>
         <div class="lab-grid">
           <div class="lab-controls">
             <div class="ctrl-row">
@@ -628,8 +638,8 @@ THERMO_LABS_HTML = """      <div class="page-hero">
       </div>
 
       <div class="lab-card" id="lab-heatcap">
-        <div class="lab-head-row"><h3>量子冻结热容曲线 · 双原子气体阶梯 &amp; 固体爱因斯坦 / 德拜模型</h3><button type="button" class="lab-ch-link" onclick="jumpToChapter(5)">刷第 5 章 →</button></div>
-        <p class="lab-sub">Ch 05 / 07 · 观察温度升高时转动、振动自由度逐级解冻（3/2→5/2→7/2）以及固体低温德拜 T³ 律与爱因斯坦指数衰减对比</p>
+        <div class="lab-head-row"><h3>量子冻结热容曲线 · 双原子气体阶梯 &amp; 固体爱因斯坦 / 德拜模型</h3><button type="button" class="lab-ch-link" onclick="jumpToChapter(7)">刷第 7 章 →</button></div>
+        <p class="lab-sub">Ch 07 (§7.6 / §7.14) · 观察温度升高时转动、振动自由度逐级解冻（3/2→5/2→7/2）以及固体低温德拜 T³ 律与爱因斯坦指数衰减对比</p>
         <div class="lab-grid">
           <div class="lab-controls">
             <div class="ctrl-row">
@@ -658,8 +668,8 @@ THERMO_LABS_HTML = """      <div class="page-hero">
       </div>
 
       <div class="lab-card" id="lab-dist">
-        <div class="lab-head-row"><h3>三大统计分布对比（M.B. / B.E. / F.D.）与费米阶跃展宽</h3><button type="button" class="lab-ch-link" onclick="jumpToChapter(6)">刷第 6 章 →</button></div>
-        <p class="lab-sub">Ch 04 / 06 · 对比经典极限 e<sup>α+βε</sup> ≫ 1 下三大分布的重合行为，以及低温费米气体在 ε_F 附近 ~kT 热展宽窗口</p>
+        <div class="lab-head-row"><h3>三大统计分布对比（M.B. / B.E. / F.D.）与费米阶跃展宽</h3><button type="button" class="lab-ch-link" onclick="jumpToChapter(7)">刷第 7 章 →</button></div>
+        <p class="lab-sub">Ch 07 (§7.2 / §7.9 / §7.19) · 对比经典极限 e<sup>α+βε</sup> ≫ 1 下三大分布的重合行为，以及低温费米气体在 ε_F 附近 ~kT 热展宽窗口</p>
         <div class="lab-grid">
           <div class="lab-controls">
             <div class="ctrl-row">
@@ -684,8 +694,8 @@ THERMO_LABS_HTML = """      <div class="page-hero">
       </div>
 
       <div class="lab-card" id="lab-planck">
-        <div class="lab-head-row"><h3>光子气体与普朗克黑体辐射谱 · 维恩与瑞利-金斯极限</h3><button type="button" class="lab-ch-link" onclick="jumpToChapter(6)">刷第 6 章 →</button></div>
-        <p class="lab-sub">Ch 02 / 06 · 化学势 μ = 0 的玻色气体辐射谱 u(ν,T) 与斯特藩-玻耳兹曼定律 J_u = σT⁴（悬停曲线探测 x = hν/kT）</p>
+        <div class="lab-head-row"><h3>光子气体与普朗克黑体辐射谱 · 维恩与瑞利-金斯极限</h3><button type="button" class="lab-ch-link" onclick="jumpToChapter(7)">刷第 7 章 →</button></div>
+        <p class="lab-sub">Ch 02 / 07 (§2.4 / §7.5 / §7.18) · 化学势 μ = 0 的玻色气体辐射谱 u(ν,T) 与斯特藩-玻耳兹曼定律 J_u = σT⁴（悬停曲线探测 x = hν/kT）</p>
         <div class="lab-grid">
           <div class="lab-controls">
             <div class="ctrl-row">
@@ -2493,7 +2503,7 @@ def build_stem_physics_subject(cfg: dict, out_path: Path, qm_path: Path) -> None
             for t in ch_tags
         )
 
-        svg_block = CH3_SVGS_HTML if n == 3 else (CH5_SVG_HTML if n == 5 else "")
+        svg_block = CH3_SVGS_HTML if n == 3 else (CH5_SVG_HTML if n == 7 else "")
 
         cs_search_parts = [
             f"ch {n:02d}",
@@ -2521,8 +2531,9 @@ def build_stem_physics_subject(cfg: dict, out_path: Path, qm_path: Path) -> None
                 f'<ul class="formula-list cs-formulas cs-la-list">{la_li_html}</ul></div>'
             )
 
+        cs_wide_cls = " cs-card-wide" if len(items) >= 15 else ""
         cs_cards_html.append(
-            f"""    <div class="cs-card" data-cs-ch="{n}" data-cs-search="{esc(cs_search_blob)}">
+            f"""    <div class="cs-card{cs_wide_cls}" data-cs-ch="{n}" data-cs-search="{esc(cs_search_blob)}">
       <div class="cs-head">
         <div class="cs-head-l">
           <span class="cs-num">{n:02d}</span>
@@ -2557,8 +2568,77 @@ def build_stem_physics_subject(cfg: dict, out_path: Path, qm_path: Path) -> None
         "loadState legacy key removal",
     )
 
-    # Dynamic chapter clamp (replace hardcoded 10 with CH_META.length)
-    app_js = app_js.replace("Math.min(10,", "Math.min(CH_META.length,")
+    # Support non-contiguous textbook chapter numbers (e.g., 1, 2, 3, 4, 6, 7, 8)
+    app_js = must_replace(
+        app_js,
+        """function getChapterMeta(chNum) {
+  return CH_META.find((c) => c.num === Number(chNum)) || CH_META[0];
+}""",
+        """function getChapterMeta(chNum) {
+  return CH_META.find((c) => c.num === Number(chNum)) || CH_META[0];
+}
+
+function normalizeChapterNum(val) {
+  const n = parseInt(val, 10);
+  return CH_META.some((c) => c.num === n) ? n : CH_META[0].num;
+}""",
+        "normalizeChapterNum helper",
+    )
+    app_js = must_replace(
+        app_js,
+        "const chNum = Math.min(10, Math.max(1, parseInt(raw.ch || raw.chapter || 1, 10) || 1));",
+        "const chNum = normalizeChapterNum(raw.ch || raw.chapter || CH_META[0].num);",
+        "normalizeCustomQuestion chNum",
+    )
+    app_js = must_replace(
+        app_js,
+        "const chNum = Math.min(10, Math.max(1, chMatch ? parseInt(chMatch[0], 10) : 1));",
+        "const chNum = normalizeChapterNum(chMatch ? chMatch[0] : CH_META[0].num);",
+        "parseAiBatch chNum",
+    )
+    app_js = must_replace(
+        app_js,
+        "aiBatchDrafts[idx].ch = Math.min(10, Math.max(1, parseInt(chVal, 10) || 1));",
+        "aiBatchDrafts[idx].ch = normalizeChapterNum(chVal);",
+        "changeBatchChapter chNum",
+    )
+    app_js = must_replace(
+        app_js,
+        "ch: Math.min(10, Math.max(1, parseInt(r.chapter, 10) || 1)),",
+        "ch: normalizeChapterNum(r.chapter),",
+        "importAiDrafts chNum",
+    )
+    app_js = must_replace(
+        app_js,
+        """function stepChapter(delta) {
+  const cur = Number(state.chapter);
+  if (!cur) return;
+  const next = cur + delta;
+  if (next >= 1 && next <= CH_META.length) selectChapter(next);
+}""",
+        """function stepChapter(delta) {
+  const cur = Number(state.chapter);
+  if (!cur) return;
+  const idx = CH_META.findIndex((c) => c.num === cur);
+  if (idx < 0) return;
+  const nextMeta = CH_META[idx + delta];
+  if (nextMeta) selectChapter(nextMeta.num);
+}""",
+        "stepChapter index-based navigation",
+    )
+    app_js = must_replace(
+        app_js,
+        """    prevBtn.style.visibility = cur > 1 ? 'visible' : 'hidden';
+    nextBtn.style.visibility = cur < CH_META.length ? 'visible' : 'hidden';
+    if (cur > 1) prevBtn.textContent = '← ' + CH_META[cur - 2].title + ' · ' + CH_META[cur - 2].topic;
+    if (cur < CH_META.length) nextBtn.textContent = CH_META[cur].title + ' · ' + CH_META[cur].topic + ' →';""",
+        """    const curIdx = CH_META.findIndex((c) => c.num === cur);
+    prevBtn.style.visibility = curIdx > 0 ? 'visible' : 'hidden';
+    nextBtn.style.visibility = curIdx >= 0 && curIdx < CH_META.length - 1 ? 'visible' : 'hidden';
+    if (curIdx > 0) prevBtn.textContent = '← ' + CH_META[curIdx - 1].title + ' · ' + CH_META[curIdx - 1].topic;
+    if (curIdx >= 0 && curIdx < CH_META.length - 1) nextBtn.textContent = CH_META[curIdx + 1].title + ' · ' + CH_META[curIdx + 1].topic + ' →';""",
+        "updateChapterPager index-based navigation",
+    )
 
     # Stamp data-tex on every KaTeX span rendered by auto-render so click-to-copy & formula extraction match qm.html 100%
     app_js = must_replace(
@@ -2645,10 +2725,10 @@ def build_stem_physics_subject(cfg: dict, out_path: Path, qm_path: Path) -> None
     lab_catalog_obj = [
         {"id": "lab-carnot", "tag": "Ch 01", "label": "卡诺循环 · p–V 与 T–S 双视图与热机效率", "kw": "carnot 卡诺 热机 效率 制冷 等温 绝热"},
         {"id": "lab-vdw", "tag": "Ch 03", "label": "范德瓦尔斯约化等温线与麦克斯韦等面积法则", "kw": "vdw 范德瓦尔斯 麦克斯韦 等面积 相变 临界点 亚稳态"},
-        {"id": "lab-maxwell", "tag": "Ch 05", "label": "麦克斯韦速率分布 vs 小孔泻流分子束", "kw": "maxwell 麦克斯韦 速率分布 泻流 分子束 2kT"},
-        {"id": "lab-heatcap", "tag": "Ch 05", "label": "量子冻结热容曲线 · 双原子阶梯 & 固体爱因斯坦 / 德拜", "kw": "heatcap 热容 量子冻结 双原子 爱因斯坦 德拜 T3 杜隆珀蒂"},
-        {"id": "lab-dist", "tag": "Ch 06", "label": "三大统计分布对比（M.B. / B.E. / F.D.）与费米阶跃展宽", "kw": "dist 玻耳兹曼 玻色 费米 简并 费米能 化学势"},
-        {"id": "lab-planck", "tag": "Ch 06", "label": "光子气体与普朗克黑体辐射谱 · 维恩与瑞利-金斯极限", "kw": "planck blackbody 黑体 光子气体 维恩 瑞利金斯 斯特藩"},
+        {"id": "lab-maxwell", "tag": "Ch 07", "label": "麦克斯韦速率分布 vs 小孔泻流分子束", "kw": "maxwell 麦克斯韦 速率分布 泻流 分子束 2kT"},
+        {"id": "lab-heatcap", "tag": "Ch 07", "label": "量子冻结热容曲线 · 双原子阶梯 & 固体爱因斯坦 / 德拜", "kw": "heatcap 热容 量子冻结 双原子 爱因斯坦 德拜 T3 杜隆珀蒂"},
+        {"id": "lab-dist", "tag": "Ch 07", "label": "三大统计分布对比（M.B. / B.E. / F.D.）与费米阶跃展宽", "kw": "dist 玻耳兹曼 玻色 费米 简并 费米能 化学势"},
+        {"id": "lab-planck", "tag": "Ch 07", "label": "光子气体与普朗克黑体辐射谱 · 维恩与瑞利-金斯极限", "kw": "planck blackbody 黑体 光子气体 维恩 瑞利金斯 斯特藩"},
     ]
     app_js = must_replace_re(
         app_js,
@@ -2723,10 +2803,11 @@ def build_stem_physics_subject(cfg: dict, out_path: Path, qm_path: Path) -> None
     '用户会提供包含一道或多道热力学与统计物理题目的文字、截图或试卷文档（PDF / Word / PPT / LaTeX / Markdown）。请你：',""",
         "DeepSeek system prompt (Thermo)",
     )
+    ch_num_list_str = "、".join(str(c["ch"]) for c in chapters)
     app_js = must_replace(
         app_js,
         "    '3. 将每道题分别归入下列 10 个章节中最贴切的一章（仅填写整数 1~10）：',",
-        f"    '3. 将每道题分别归入下列 {len(chapters)} 个章节中最贴切的一章（仅填写整数 1~{len(chapters)}）：',",
+        f"    '3. 将每道题分别归入下列 {len(chapters)} 个章节中最贴切的一章（仅填写对应课本章号：{ch_num_list_str}）：',",
         "DeepSeek prompt chapter count",
     )
     app_js = must_replace(
