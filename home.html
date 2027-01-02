@@ -683,9 +683,9 @@
 
   .avatar-circle {
     position: relative;
-    width: clamp(124px, 9vw, 148px);
-    height: clamp(124px, 9vw, 148px);
-    margin-bottom: 28px;
+    width: clamp(112px, 8.2vw, 132px);
+    height: clamp(112px, 8.2vw, 132px);
+    margin-bottom: 22px;
     border-radius: 50%;
     overflow: hidden;
     border: 2px solid var(--border-strong);
@@ -714,21 +714,22 @@
 
   .intro-name {
     margin: 0 0 14px 0;
-    font-size: clamp(48px, 4.8vw, 68px);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1.04;
+    font-size: clamp(28px, 2.5vw, 36px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
     color: var(--fg);
   }
+  .intro-name .intro-id {
+    margin-left: 0.14em;
+  }
   [data-theme="dark"] .intro-name,
-  [data-theme="dark"] .intro-edu,
   [data-theme="dark"] .intro-bio,
   [data-theme="dark"] .shelf-title,
   [data-theme="dark"] .shelf-count {
     text-shadow: 0 2px 18px rgba(0, 0, 0, 0.52);
   }
   [data-theme="light"] .intro-name,
-  [data-theme="light"] .intro-edu,
   [data-theme="light"] .intro-bio {
     text-shadow: 0 1px 18px rgba(255, 255, 255, 0.85), 0 0 32px rgba(255, 255, 255, 0.58);
   }
@@ -743,29 +744,11 @@
     color: #18181b;
   }
 
-  .intro-edu {
-    margin: 0 0 20px 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 11px;
-    font-size: clamp(16.5px, 1.3vw, 19px);
-    font-weight: 500;
-    letter-spacing: -0.012em;
-    color: var(--fg);
-  }
-  .edu-bar {
-    width: 24px;
-    height: 2.5px;
-    border-radius: var(--radius-pill);
-    background: linear-gradient(90deg, #818cf8, #60a5fa 55%, #fbbf24);
-    flex-shrink: 0;
-  }
-
   .intro-bio {
-    margin: 0 0 32px 0;
-    max-width: 560px;
-    font-size: clamp(15px, 1.1vw, 16.5px);
-    line-height: 1.84;
+    margin: 0 0 26px 0;
+    max-width: 535px;
+    font-size: clamp(14.5px, 1.05vw, 15.5px);
+    line-height: 1.86;
     color: var(--fg-secondary);
   }
 
@@ -1988,10 +1971,9 @@
     .focus-runway {
       height: clamp(1180px, 190svh, 1620px);
     }
-    .avatar-circle { width: 100px; height: 100px; margin-bottom: 20px; }
-    .intro-name { font-size: 40px; }
-    .intro-edu { font-size: 15.5px; margin-bottom: 14px; }
-    .intro-bio { font-size: 14.5px; margin-bottom: 22px; }
+    .avatar-circle { width: 96px; height: 96px; margin-bottom: 18px; }
+    .intro-name { font-size: 26px; margin-bottom: 12px; }
+    .intro-bio { font-size: 14px; margin-bottom: 20px; }
     .theme-opt { padding: 0 8px; }
     .theme-opt span { display: none; }
     .tools-stack-shell { --stack-card-h: 218px; }
@@ -2152,15 +2134,10 @@
         <img src="./assets/avatar.jpg" alt="233wr 头像" />
       </div>
 
-      <h1 class="intro-name">233wr</h1>
-
-      <p class="intro-edu">
-        <span class="edu-bar" aria-hidden="true"></span>
-        <span>就读于海南大学 · 应用物理学</span>
-      </p>
+      <h1 class="intro-name">你好，我是<span class="intro-id">233wr</span></h1>
 
       <p class="intro-bio">
-        平时喜欢折腾物理、电子与学习相关的交互式小工具，也爱拿着相机记录光影。这里放着顺手做的网页，和留在快门里的画面。
+        海南大学应用物理学在读，平时喜欢折腾物理、电子与学习相关的交互式小工具，也爱拿着相机记录光影。这里放着顺手做的网页，和留在快门里的画面。
       </p>
 
       <div class="contact-links" aria-label="联系方式">
