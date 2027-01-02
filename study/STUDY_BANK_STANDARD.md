@@ -125,12 +125,14 @@ uv run python "D:\opencode output\项目\233wr-site\scripts\build-subject-from-q
 新增一门学科后，必须同步完成以下 4 处对接：
 
 1. **`localStorage` 键名契约**：
-   - 学科独立键：`<slug>_review_state_v1`、`CUSTOM_Q_KEY = '<slug>_custom_questions_v1'`、`CUSTOM_DEL_KEY = '<slug>_custom_deleted_v1'`、`AI_CHAT_KEY = '<slug>_ai_chats_v1'`；
+   - 学科独立键：`<slug>_review_state_v1`、`<slug>_review_state_v1:pos`（学科上次停留的视图/章节/筛选/专注题/精确滚动锚点，由母版 `LAST POSITION RESUME ENGINE` 自动维护）、`CUSTOM_Q_KEY = '<slug>_custom_questions_v1'`、`CUSTOM_DEL_KEY = '<slug>_custom_deleted_v1'`、`AI_CHAT_KEY = '<slug>_ai_chats_v1'`；
    - **全站共享键（绝对不可改名）**：
      - `DS_CFG_KEY = 'qm_deepseek_cfg_v1'`（一次填 Key，全学科通用）
      - `HUB_THEME_KEY = 'hub_theme_mode_v1'`（跨页主题同步）
      - `HUB_FONT_KEY = 'hub_font_size_v1'`（跨页字号同步）
      - `HUB_NAV_TRANSITION_KEY = 'hub_nav_transition_v1'`（跨页空间转场）
+     - `HUB_LAST_LOC_KEY = 'hub_last_study_loc_v1'`（记录上次停留在题库哪门学科及摘要；直接退出再进入 `study/index.html` 时无缝自动回到上次页面，主动点击 `< 主页` 或浏览器后退时置 `active: false` 停留在学科列表并展示「继续上次位置」提示条）
+     - `HUB_RESUME_PREF_KEY = 'hub_resume_last_pos_v1'`（统一设置弹窗「记住上次位置」开关，默认开启）
 2. **全局悬浮音乐播放器**：页面 `</body>` 前必须挂载 `<script src="../assets/site-music-player.js" defer></script>`。
 3. **题库主页登记与卡片 UI 统一规范**（[`study/index.html`](./index.html)）：
    - 在 `BUILT_IN_SUBJECTS` 数组中追加课程对象（`id`、`code`、`name`、`subtitle`、`href`、`chapters`、`baseQuestions`、`storeKey`、`customQKey`、`tags`、`cover`、`theme`）。

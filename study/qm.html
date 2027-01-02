@@ -4147,6 +4147,7 @@
     border-color: rgba(255, 255, 255, 0.13);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.42);
   }
+  .st-seg-2 { grid-template-columns: repeat(2, 1fr); --seg-n: 2; min-width: 148px; }
   .st-seg-3 { grid-template-columns: repeat(3, 1fr); --seg-n: 3; min-width: 224px; }
   .st-seg-4 { grid-template-columns: repeat(4, 1fr); --seg-n: 4; min-width: 248px; }
   .st-seg.effort-na { opacity: 0.48; }
@@ -4296,7 +4297,7 @@
   @media (max-width: 600px) {
     .settings-body { padding: 14px 16px 16px 16px; }
     .st-row { flex-direction: column; align-items: stretch; gap: 8px; }
-    .st-seg-3, .st-seg-4 { width: 100%; min-width: 0; }
+    .st-seg-2, .st-seg-3, .st-seg-4 { width: 100%; min-width: 0; }
     .st-model-grid { grid-template-columns: 1fr; }
     .st-input-row { flex-wrap: wrap; }
   }
@@ -15056,6 +15057,16 @@ c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></spa
             <span><strong>字号预览</strong></span>
             <code>E = ℏω (n + 1/2)</code>
           </div>
+          <div class="st-divider"></div>
+
+          <div class="st-row">
+            <span class="st-row-lbl">记住上次位置</span>
+            <div class="st-seg st-seg-2 has-glider" id="stResumeSeg" role="radiogroup" aria-label="记住上次位置">
+              <span class="seg-glider" aria-hidden="true"></span>
+              <button type="button" class="st-seg-opt resume-opt active" data-resume="1" onclick="setResumePref(true)">开启</button>
+              <button type="button" class="st-seg-opt resume-opt" data-resume="0" onclick="setResumePref(false)">关闭</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -25248,6 +25259,497 @@ playSubjectEntrance(false);
   if (typeof requestIdleCallback === 'function') requestIdleCallback(run, { timeout: 350 });
   else setTimeout(run, 180);
 })();
+
+
+/* ==================== LAST POSITION RESUME ENGINE ==================== */
+const HUB_LAST_LOC_KEY = 'hub_last_study_loc_v1';
+const HUB_RESUME_PREF_KEY = 'hub_resume_last_pos_v1';
+const SUBJECT_POS_KEY = STORE_KEY + ':pos';
+let posRestoreDone = false;
+let posSaveTimer = 0;
+
+function isResumePrefEnabled() {
+  try {
+    return localStorage.getItem(HUB_RESUME_PREF_KEY) !== '0';
+  } catch (e) {
+    return true;
+  }
+}
+
+function syncResumePrefUI(instantGlider) {
+  const seg = document.getElementById('stResumeSeg');
+  if (!seg) return;
+  const on = isResumePrefEnabled();
+  seg.querySelectorAll('.resume-opt').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.resume === (on ? '1' : '0'));
+  });
+  if (typeof syncGlider === 'function') syncGlider(seg, !!instantGlider);
+}
+
+function setResumePref(enabled) {
+  const on = !!enabled;
+  try {
+    localStorage.setItem(HUB_RESUME_PREF_KEY, on ? '1' : '0');
+    if (!on) {
+      const raw = localStorage.getItem(HUB_LAST_LOC_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          parsed.active = false;
+          localStorage.setItem(HUB_LAST_LOC_KEY, JSON.stringify(parsed));
+        }
+      }
+    }
+  } catch (e) {}
+  syncResumePrefUI(false);
+  if (on && posRestoreDone) flushLastPosition(true);
+  if (typeof showToast === 'function') {
+    showToast(on ? '已开启：下次进入自动回到上次位置' : '已关闭自动恢复上次位置', 'ok');
+  }
+}
+
+function getCurrentStudyView() {
+  const rv = document.getElementById('view-review');
+  if (rv && !rv.hidden) return 'review';
+  const cs = document.getElementById('view-cheatsheet');
+  if (cs && !cs.hidden) return 'cheatsheet';
+  const lb = document.getElementById('view-lab');
+  if (lb && !lb.hidden) return 'lab';
+  return 'review';
+}
+
+function getSubjectRelativeHref() {
+  try {
+    const seg = (window.location.pathname || '').split('/').pop() || '';
+    if (/^[a-zA-Z0-9_-]+\.html$/.test(seg) && seg.toLowerCase() !== 'index.html') {
+      return './' + seg;
+    }
+  } catch (e) {}
+  return '';
+}
+
+function getSubjectDisplayTitle() {
+  const el = document.querySelector('.sb-brand-title');
+  if (!el) return document.title.split('·')[0].trim() || '题库';
+  const t = (el.textContent || '').trim();
+  return t || (el.getAttribute('title') || '').trim() || '题库';
+}
+
+function captureVisiblePosAnchor(view) {
+  const y = Math.round(window.scrollY || window.pageYOffset || 0);
+  if (y < 36) return { anchorId: null, anchorOffset: 0, label: '', labId: null };
+
+  if (view === 'review') {
+    const cards = document.querySelectorAll('#view-review .q-card');
+    for (let i = 0; i < cards.length; i++) {
+      const c = cards[i];
+      if (c.hidden || c.closest('[hidden]')) continue;
+      const r = c.getBoundingClientRect();
+      if (r.height > 0 && r.bottom > 96) {
+        const idxEl = c.querySelector('.q-index');
+        return {
+          anchorId: c.id || null,
+          anchorOffset: Math.round(r.top - 86),
+          label: idxEl ? idxEl.textContent.trim() : '',
+          labId: null,
+        };
+      }
+    }
+  } else if (view === 'cheatsheet') {
+    const items = document.querySelectorAll('#view-cheatsheet .cs-f-item[id]');
+    for (let i = 0; i < items.length; i++) {
+      const li = items[i];
+      if (li.hidden || li.closest('[hidden]')) continue;
+      const r = li.getBoundingClientRect();
+      if (r.height > 0 && r.bottom > 96) {
+        const card = li.closest('.cs-card');
+        const ch = li.dataset.fmlCh || (card ? card.dataset.csCh : '');
+        return {
+          anchorId: li.id,
+          anchorOffset: Math.round(r.top - 86),
+          label: ch ? (/^\d+$/.test(ch) ? 'Ch ' + String(ch).padStart(2, '0') : ch) : '',
+          labId: null,
+        };
+      }
+    }
+    const csCards = document.querySelectorAll('#view-cheatsheet .cs-card[data-cs-ch]');
+    for (let i = 0; i < csCards.length; i++) {
+      const c = csCards[i];
+      if (c.hidden || c.closest('[hidden]')) continue;
+      const r = c.getBoundingClientRect();
+      if (r.height > 0 && r.bottom > 96) {
+        const ch = c.dataset.csCh || '';
+        return {
+          anchorId: ch ? 'cs-ch-' + ch : null,
+          anchorOffset: Math.round(r.top - 86),
+          label: ch ? (/^\d+$/.test(ch) ? 'Ch ' + String(ch).padStart(2, '0') : ch) : '',
+          labId: null,
+        };
+      }
+    }
+  } else if (view === 'lab') {
+    const labs = document.querySelectorAll('#view-lab .lab-card[id]');
+    for (let i = 0; i < labs.length; i++) {
+      const c = labs[i];
+      if (c.hidden || c.closest('[hidden]')) continue;
+      const r = c.getBoundingClientRect();
+      if (r.height > 0 && r.bottom > 110) {
+        const h3 = c.querySelector('h3');
+        return {
+          anchorId: c.id,
+          anchorOffset: Math.round(r.top - 110),
+          label: h3 ? h3.textContent.trim().replace(/\s+/g, ' ').slice(0, 18) : '',
+          labId: c.id,
+        };
+      }
+    }
+  }
+  return { anchorId: null, anchorOffset: 0, label: '', labId: null };
+}
+
+function buildPositionSummary(view, chapter, filter, focusOn, focusId, anchorLabel) {
+  const segBtn = document.querySelector('.seg-tab[data-view="' + view + '"]');
+  const viewLbl = segBtn ? segBtn.textContent.trim() : (view === 'cheatsheet' ? '公式总表' : view === 'lab' ? '物理演示' : '分章刷题');
+
+  if (view === 'review') {
+    if (focusOn && focusId) {
+      const fc = document.getElementById(focusId);
+      const idxEl = fc ? fc.querySelector('.q-index') : null;
+      return '单题专注' + (idxEl ? ' · ' + idxEl.textContent.trim() : '');
+    }
+    if (anchorLabel) return anchorLabel;
+    if (chapter && chapter !== 'all') {
+      const meta = typeof getChapterMeta === 'function' ? getChapterMeta(chapter) : null;
+      return meta ? meta.title + (meta.topic ? ' · ' + meta.topic.slice(0, 12) : '') : '第 ' + chapter + ' 章';
+    }
+    if (filter && filter !== 'all') {
+      const fp = document.querySelector('#filterPills .f-pill[data-filter="' + filter + '"]');
+      if (fp) return '分章刷题 · ' + fp.textContent.trim();
+    }
+    return viewLbl;
+  }
+  return anchorLabel ? viewLbl + ' · ' + anchorLabel : viewLbl;
+}
+
+function buildPositionSnapshot() {
+  const view = getCurrentStudyView();
+  const chapter = String(state.chapter != null ? state.chapter : 'all');
+  const filter = String(state.filter || 'all');
+  const csTier = typeof csTierFilter !== 'undefined' ? String(csTierFilter || 'all') : 'all';
+  const focusOn = typeof focusMode !== 'undefined' ? !!focusMode : false;
+  const focusId = typeof focusCardId !== 'undefined' ? (focusCardId || null) : null;
+  const anchor = captureVisiblePosAnchor(view);
+  let activeLabId = anchor.labId;
+  if (!activeLabId && view === 'lab') {
+    const activePill = document.querySelector('#labJumpDock .lab-jump-pill.active');
+    if (activePill && activePill.dataset.lab) activeLabId = activePill.dataset.lab;
+  }
+  const summary = buildPositionSummary(view, chapter, filter, focusOn, focusId, anchor.label);
+  return {
+    v: 1,
+    view,
+    chapter,
+    filter,
+    csTier,
+    focusMode: focusOn,
+    focusCardId: focusId,
+    anchorId: anchor.anchorId,
+    anchorOffset: anchor.anchorOffset,
+    scrollY: Math.round(window.scrollY || window.pageYOffset || 0),
+    labId: activeLabId || null,
+    summary,
+    ts: Date.now(),
+  };
+}
+
+function flushLastPosition(syncHub) {
+  if (!posRestoreDone || !isResumePrefEnabled()) return;
+  try {
+    const snap = buildPositionSnapshot();
+    localStorage.setItem(SUBJECT_POS_KEY, JSON.stringify(snap));
+    if (syncHub) {
+      const href = getSubjectRelativeHref();
+      if (href) {
+        localStorage.setItem(
+          HUB_LAST_LOC_KEY,
+          JSON.stringify({
+            href,
+            storeKey: STORE_KEY,
+            name: getSubjectDisplayTitle(),
+            summary: snap.summary,
+            active: !isLeavingToHub,
+            ts: snap.ts,
+          })
+        );
+      }
+    }
+  } catch (e) {}
+}
+
+function scheduleSaveLastPos(delayMs) {
+  if (!posRestoreDone || !isResumePrefEnabled()) return;
+  if (posSaveTimer) clearTimeout(posSaveTimer);
+  posSaveTimer = setTimeout(() => {
+    posSaveTimer = 0;
+    flushLastPosition(true);
+  }, typeof delayMs === 'number' ? delayMs : 220);
+}
+
+function applySavedScrollPosition(saved) {
+  if (!saved) return;
+  if (saved.view === 'review' && saved.focusMode && saved.focusCardId) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    return;
+  }
+  let el = null;
+  if (saved.anchorId) {
+    if (String(saved.anchorId).indexOf('cs-ch-') === 0) {
+      el = document.querySelector('#view-cheatsheet .cs-card[data-cs-ch="' + String(saved.anchorId).slice(6) + '"]');
+    } else {
+      el = document.getElementById(saved.anchorId);
+    }
+  }
+  if (el && !el.hidden && !el.closest('[hidden]')) {
+    try { el.scrollIntoView({ behavior: 'instant', block: 'start' }); } catch (e) { el.scrollIntoView(true); }
+    const baseTop = saved.view === 'lab' ? 110 : 86;
+    const off = Math.max(-220, Math.min(120, Number(saved.anchorOffset) || 0));
+    const rect = el.getBoundingClientRect();
+    const delta = Math.round(rect.top - (baseTop + off));
+    if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: 'instant' });
+    return;
+  }
+  const y = Number(saved.scrollY) || 0;
+  if (y > 0) window.scrollTo({ top: y, behavior: 'instant' });
+}
+
+function hasExplicitNavHashParams() {
+  if (!location.hash || location.hash.length <= 1) return false;
+  try {
+    const p = new URLSearchParams(location.hash.slice(1));
+    return !!(p.get('ch') || p.get('hw') || p.get('view') || p.get('open') || p.get('demoChat') || p.get('demoCustom'));
+  } catch (e) {
+    return false;
+  }
+}
+
+function restoreLastPositionOnBoot() {
+  syncResumePrefUI(true);
+  if (hasExplicitNavHashParams() || !isResumePrefEnabled()) {
+    posRestoreDone = true;
+    flushLastPosition(true);
+    return;
+  }
+  let saved = null;
+  try {
+    const raw = localStorage.getItem(SUBJECT_POS_KEY);
+    if (raw) saved = JSON.parse(raw);
+  } catch (e) {}
+
+  if (!saved || typeof saved !== 'object') {
+    posRestoreDone = true;
+    flushLastPosition(true);
+    return;
+  }
+
+  // 1. Restore chapter silently
+  if (saved.chapter && saved.chapter !== 'all') {
+    const navBtn = document.querySelector('.nav-row[data-ch="' + String(saved.chapter) + '"]');
+    if (navBtn) {
+      const chNum = /^\d+$/.test(String(saved.chapter)) ? Number(saved.chapter) : String(saved.chapter);
+      state.chapter = chNum;
+      if (typeof lastChapterOrder !== 'undefined') lastChapterOrder = Number(chNum) || 0;
+      document.querySelectorAll('.nav-row').forEach((b) => {
+        b.classList.toggle('active', String(b.dataset.ch) === String(chNum));
+      });
+    }
+  }
+
+  // 2. Restore review filter silently
+  if (saved.filter && saved.filter !== 'all') {
+    const fBtn = document.querySelector('#filterPills .f-pill[data-filter="' + String(saved.filter) + '"]');
+    if (fBtn) {
+      state.filter = String(saved.filter);
+      document.querySelectorAll('#filterPills .f-pill').forEach((c) => {
+        c.classList.toggle('active', c.dataset.filter === state.filter);
+      });
+    }
+  }
+
+  // 3. Restore cheatsheet tier filter silently (where supported)
+  if (saved.csTier && saved.csTier !== 'all' && typeof csTierFilter !== 'undefined') {
+    const tBtn = document.querySelector('#csFilterBar .cs-f-btn[data-tier="' + String(saved.csTier) + '"]');
+    if (tBtn) {
+      csTierFilter = String(saved.csTier);
+      document.querySelectorAll('#csFilterBar .cs-f-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tier === csTierFilter);
+      });
+    }
+  }
+
+  if (typeof applyFilters === 'function') applyFilters();
+  if (typeof applyCheatsheetFilters === 'function') applyCheatsheetFilters();
+
+  // 4. Restore active topbar view silently
+  const targetView = saved.view && document.getElementById('view-' + saved.view) ? saved.view : 'review';
+  if (targetView !== 'review' && typeof switchView === 'function') {
+    switchView(targetView, true);
+  }
+  if (targetView === 'lab' && saved.labId && typeof setActiveLabPill === 'function') {
+    setActiveLabPill(saved.labId, true);
+  }
+
+  // 5. Restore Focus Mode if active on review view
+  if (targetView === 'review' && saved.focusMode && saved.focusCardId && typeof syncQuizFocusUI === 'function') {
+    const fc = document.getElementById(saved.focusCardId);
+    if (fc && !fc.hidden && !fc.closest('[hidden]')) {
+      state.quizMode = true;
+      focusMode = true;
+      focusCardId = saved.focusCardId;
+      syncQuizFocusUI();
+      if (typeof syncBatchRevealBtns === 'function') syncBatchRevealBtns();
+    }
+  }
+
+  if (typeof syncAllGliders === 'function') syncAllGliders(true);
+
+  const isNonDefault =
+    targetView !== 'review' ||
+    String(state.chapter) !== 'all' ||
+    String(state.filter) !== 'all' ||
+    (saved.csTier && saved.csTier !== 'all') ||
+    (targetView === 'review' && !!saved.focusMode) ||
+    Number(saved.scrollY || 0) > 140;
+
+  if (saved.anchorId || Number(saved.scrollY || 0) > 36) {
+    if ('scrollRestoration' in history) {
+      try { history.scrollRestoration = 'manual'; } catch (e) {}
+    }
+    applySavedScrollPosition(saved);
+    if (typeof updateScrollChrome === 'function') updateScrollChrome();
+
+    let userMoved = false;
+    const markMoved = () => { userMoved = true; };
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((ev) => {
+      window.addEventListener(ev, markMoved, { passive: true, once: true });
+    });
+
+    requestAnimationFrame(() => {
+      if (!userMoved) {
+        applySavedScrollPosition(saved);
+        if (typeof updateScrollChrome === 'function') updateScrollChrome();
+      }
+    });
+
+    const finalize = () => {
+      if (!userMoved) {
+        applySavedScrollPosition(saved);
+        if (typeof updateScrollChrome === 'function') updateScrollChrome();
+        if (typeof syncAllGliders === 'function') syncAllGliders(true);
+      }
+      posRestoreDone = true;
+      flushLastPosition(true);
+    };
+
+    if (document.fonts && document.fonts.ready) {
+      Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 160))]).then(() => {
+        requestAnimationFrame(finalize);
+      });
+    } else {
+      setTimeout(finalize, 100);
+    }
+  } else {
+    posRestoreDone = true;
+    flushLastPosition(true);
+  }
+
+  if (isNonDefault && saved.summary && typeof showToast === 'function') {
+    setTimeout(() => showToast('已回到上次位置 · ' + saved.summary, 'ok'), 220);
+  }
+}
+
+(function initPositionResumeEngine() {
+  restoreLastPositionOnBoot();
+
+  // Wrap navigation & filter hooks cleanly without modifying master anchors
+  const wrapSave = (fnName, delay) => {
+    const orig = window[fnName];
+    if (typeof orig !== 'function') return;
+    window[fnName] = function () {
+      const res = orig.apply(this, arguments);
+      scheduleSaveLastPos(delay);
+      return res;
+    };
+  };
+  [
+    ['switchView', 80],
+    ['selectChapter', 80],
+    ['setFilter', 80],
+    ['setCsTierFilter', 80],
+    ['resetFilters', 80],
+    ['resetCheatsheetFilters', 80],
+    ['toggleQuizMode', 80],
+    ['toggleFocusMode', 80],
+    ['stepFocusCard', 80],
+    ['masterAndNextFocusCard', 80],
+    ['pickRandomQuestion', 120],
+    ['jumpToLab', 160],
+    ['jumpToFormula', 160],
+    ['jumpToFormulaChapter', 160],
+    ['jumpToQuestion', 160],
+  ].forEach(([name, d]) => wrapSave(name, d));
+
+  if (typeof syncSettingsUI === 'function') {
+    const _origSyncSettingsUI = syncSettingsUI;
+    syncSettingsUI = function (instantGlider) {
+      const res = _origSyncSettingsUI.apply(this, arguments);
+      syncResumePrefUI(instantGlider);
+      return res;
+    };
+  }
+
+  if (typeof navigateBackToHub === 'function') {
+    const _origNavigateBackToHub = navigateBackToHub;
+    navigateBackToHub = function () {
+      if (posSaveTimer) { clearTimeout(posSaveTimer); posSaveTimer = 0; }
+      flushLastPosition(false);
+      try {
+        const href = getSubjectRelativeHref();
+        const snap = buildPositionSnapshot();
+        if (href && isResumePrefEnabled()) {
+          localStorage.setItem(
+            HUB_LAST_LOC_KEY,
+            JSON.stringify({
+              href,
+              storeKey: STORE_KEY,
+              name: getSubjectDisplayTitle(),
+              summary: snap.summary,
+              active: false,
+              ts: snap.ts,
+            })
+          );
+        }
+      } catch (e) {}
+      return _origNavigateBackToHub.apply(this, arguments);
+    };
+  }
+
+  window.addEventListener('scroll', () => scheduleSaveLastPos(260), { passive: true });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      syncResumePrefUI(true);
+      setTimeout(() => flushLastPosition(true), 60);
+    }
+  });
+  window.addEventListener('pagehide', () => flushLastPosition(true));
+  window.addEventListener('beforeunload', () => flushLastPosition(true));
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushLastPosition(true);
+  });
+  window.addEventListener('storage', (e) => {
+    if (e.key === HUB_RESUME_PREF_KEY) syncResumePrefUI(true);
+  });
+})();
+/* === /LAST POSITION RESUME ENGINE === */
 
 </script>
 <script src="../assets/site-music-player.js" defer></script>
