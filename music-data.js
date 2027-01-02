@@ -14,7 +14,7 @@
  */
 window.SITE_MUSIC = {
   "synced": true,
-  "updatedAt": "2027-01-01 10:22",
+  "updatedAt": "2027-01-02 10:24",
   "profile": {
     "uid": "1957735033",
     "nickname": "233wr"
@@ -46,7 +46,7 @@ window.SITE_MUSIC = {
       "artist": "muyu / 紫崎 雪",
       "album": "SPD GAR 004",
       "duration": "3:43",
-      "cover": "https://p3.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
+      "cover": "https://p4.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
       "glow": "rgba(249, 115, 22, 0.34)",
       "url": "https://music.163.com/#/song?id=2698726673"
     },
@@ -56,7 +56,7 @@ window.SITE_MUSIC = {
       "artist": "asuzora / RANASOL",
       "album": "SPD GAR 004",
       "duration": "3:04",
-      "cover": "https://p4.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
+      "cover": "https://p3.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
       "glow": "rgba(16, 185, 129, 0.34)",
       "url": "https://music.163.com/#/song?id=2698726672"
     },
@@ -66,7 +66,7 @@ window.SITE_MUSIC = {
       "artist": "平野綾",
       "album": "WHITE ALBUM ～綴られる冬の想い出～ ORIGINAL SOUNDTRACK",
       "duration": "4:41",
-      "cover": "https://p3.music.126.net/NN-AEi5dGnBb9YQwd0_sdQ==/7824124744135817.jpg?param=240y240",
+      "cover": "https://p4.music.126.net/NN-AEi5dGnBb9YQwd0_sdQ==/7824124744135817.jpg?param=240y240",
       "glow": "rgba(245, 158, 11, 0.34)",
       "url": "https://music.163.com/#/song?id=32303030"
     },
@@ -76,7 +76,7 @@ window.SITE_MUSIC = {
       "artist": "TSK / KARUT / mami",
       "album": "SPD GAR 004",
       "duration": "2:48",
-      "cover": "https://p3.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
+      "cover": "https://p4.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
       "glow": "rgba(20, 184, 166, 0.34)",
       "url": "https://music.163.com/#/song?id=2698726671"
     }
@@ -88,7 +88,7 @@ window.SITE_MUSIC = {
       "artist": "muyu / 紫崎 雪",
       "album": "SPD GAR 004",
       "duration": "3:43",
-      "cover": "https://p3.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
+      "cover": "https://p4.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
       "glow": "rgba(249, 115, 22, 0.34)",
       "url": "https://music.163.com/#/song?id=2698726673",
       "playCount": 42,
@@ -157,70 +157,70 @@ window.SITE_MUSIC = {
   ],
   "daily": [
     {
-      "id": "3427070895",
-      "name": "ミッドナイト・ソーダ",
-      "artist": "Kenichi Chiba / yosumi",
-      "album": "AD:HOUSE 14",
-      "duration": "3:29",
-      "cover": "https://p3.music.126.net/kFghmEbV40W5EXUrKx6Jxw==/109951173839744365.jpg?param=240y240",
-      "glow": "rgba(236, 72, 153, 0.34)",
-      "url": "https://music.163.com/#/song?id=3427070895",
-      "reason": "超70%人播放"
-    },
-    {
-      "id": "3386863181",
-      "name": "瑠瑠璃唖",
-      "artist": "劇団庭師",
-      "album": "Stellaris",
-      "duration": "4:13",
-      "cover": "https://p4.music.126.net/fEsiZlCD0jxGLu5gOMWMEQ==/109951173288548732.jpg?param=240y240",
-      "glow": "rgba(139, 92, 246, 0.34)",
-      "url": "https://music.163.com/#/song?id=3386863181",
+      "id": "3466299116",
+      "name": "J-POP (feat. 長谷川白紙)",
+      "artist": "kamome sano / 長谷川白紙",
+      "album": "J-POP (feat. 長谷川白紙)",
+      "duration": "3:23",
+      "cover": "https://p3.music.126.net/oc9KUaPSp0GJhPlmjckArA==/109951174356184687.jpg?param=240y240",
+      "glow": "rgba(6, 182, 212, 0.34)",
+      "url": "https://music.163.com/#/song?id=3466299116",
       "reason": "超50%人收藏"
     },
     {
-      "id": "2012460401",
-      "name": "Dream Drive",
-      "artist": "Go^Ma",
-      "album": "AD:HOUSE Winter 3",
-      "duration": "4:12",
-      "cover": "https://p4.music.126.net/F4QDP2p1d8BRp1UZXn6Qrg==/109951168468281736.jpg?param=240y240",
-      "glow": "rgba(20, 184, 166, 0.34)",
-      "url": "https://music.163.com/#/song?id=2012460401",
+      "id": "3414874416",
+      "name": "Aria (feat. DIEIN) (Extended Ver.)",
+      "artist": "Miiro",
+      "album": "V LIBERTY 5 Original Soundtrack",
+      "duration": "2:53",
+      "cover": "https://p4.music.126.net/q_jW4FL5c5jHgb0fjxKHNw==/109951173675719372.jpg?param=240y240",
+      "glow": "rgba(99, 102, 241, 0.34)",
+      "url": "https://music.163.com/#/song?id=3414874416",
+      "reason": "超77%人播放"
+    },
+    {
+      "id": "3474186932",
+      "name": "Sync-Holic (feat. VOYOON)",
+      "artist": "IMLAY / Silly Silky / VOYOON",
+      "album": "V STAGE Original Soundtrack",
+      "duration": "2:14",
+      "cover": "https://p4.music.126.net/hGIn5M5rJ3h-JzNNQXHytg==/109951174471980087.jpg?param=240y240",
+      "glow": "rgba(244, 63, 94, 0.34)",
+      "url": "https://music.163.com/#/song?id=3474186932",
       "reason": "每日个性推荐"
     },
     {
-      "id": "3458756693",
-      "name": "Château de cartes",
-      "artist": "Inverted Silence / Pernelle",
-      "album": "Château de cartes",
-      "duration": "2:43",
-      "cover": "https://p4.music.126.net/Ly4-xoAOH1BWEUe_F0i5UA==/109951174245248291.jpg?param=240y240",
-      "glow": "rgba(249, 115, 22, 0.34)",
-      "url": "https://music.163.com/#/song?id=3458756693",
+      "id": "3343738018",
+      "name": "Feel Right",
+      "artist": "Koiflower / Bangler",
+      "album": "AD:HOUSE Winter 4",
+      "duration": "3:06",
+      "cover": "https://p4.music.126.net/vhTkcpntvtu41t1Xs9wWAg==/109951172652732043.jpg?param=240y240",
+      "glow": "rgba(14, 165, 233, 0.34)",
+      "url": "https://music.163.com/#/song?id=3343738018",
       "reason": "常听的电子曲风"
     },
     {
-      "id": "3680208019",
-      "name": "Silver Hush",
-      "artist": "Taishi",
-      "album": "AD:Progressive House 5",
-      "duration": "6:52",
-      "cover": "https://p4.music.126.net/W4TRDxsL4k2uskgLFS7Jkw==/109951174566160555.jpg?param=240y240",
-      "glow": "rgba(139, 92, 246, 0.34)",
-      "url": "https://music.163.com/#/song?id=3680208019",
-      "reason": "关注的人新歌"
+      "id": "423407939",
+      "name": "I am here",
+      "artist": "NGC 3.14 / GUMI",
+      "album": "「I am here」",
+      "duration": "4:02",
+      "cover": "https://p3.music.126.net/jruGLN4wPrRH9z64Y4TMkA==/109951165995505061.jpg?param=240y240",
+      "glow": "rgba(16, 185, 129, 0.34)",
+      "url": "https://music.163.com/#/song?id=423407939",
+      "reason": "每日个性推荐"
     },
     {
-      "id": "558560632",
-      "name": "Crystal Clear and Nothing (feat. Kanata.N)",
-      "artist": "sky_delta / Kanata.N",
-      "album": "FÜGENE 02",
-      "duration": "3:32",
-      "cover": "https://p4.music.126.net/LQv7Inxkhf4GXLh2w6l3XA==/109951165778560012.jpg?param=240y240",
-      "glow": "rgba(99, 102, 241, 0.34)",
-      "url": "https://music.163.com/#/song?id=558560632",
-      "reason": "你关注的艺人"
+      "id": "3680207678",
+      "name": "Stella Borealis",
+      "artist": "crayvxn",
+      "album": "AD:Progressive House 5",
+      "duration": "5:51",
+      "cover": "https://p3.music.126.net/W4TRDxsL4k2uskgLFS7Jkw==/109951174566160555.jpg?param=240y240",
+      "glow": "rgba(244, 63, 94, 0.34)",
+      "url": "https://music.163.com/#/song?id=3680207678",
+      "reason": "关注的人新歌"
     }
   ],
   "wall": [
@@ -236,7 +236,7 @@ window.SITE_MUSIC = {
       "id": "2698726671",
       "name": "Lov3 Me! (feat. mami)",
       "artist": "TSK / KARUT / mami",
-      "cover": "https://p4.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
+      "cover": "https://p3.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
       "glow": "rgba(20, 184, 166, 0.34)",
       "url": "https://music.163.com/#/song?id=2698726671"
     },
@@ -244,7 +244,7 @@ window.SITE_MUSIC = {
       "id": "2698726669",
       "name": "My life is mine alone! (feat. ねんね)",
       "artist": "Mylta / ねんね",
-      "cover": "https://p4.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
+      "cover": "https://p3.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
       "glow": "rgba(16, 185, 129, 0.34)",
       "url": "https://music.163.com/#/song?id=2698726669"
     },
@@ -268,7 +268,7 @@ window.SITE_MUSIC = {
       "id": "32303030",
       "name": "WHITE ALBUM",
       "artist": "平野綾",
-      "cover": "https://p4.music.126.net/NN-AEi5dGnBb9YQwd0_sdQ==/7824124744135817.jpg?param=240y240",
+      "cover": "https://p3.music.126.net/NN-AEi5dGnBb9YQwd0_sdQ==/7824124744135817.jpg?param=240y240",
       "glow": "rgba(245, 158, 11, 0.34)",
       "url": "https://music.163.com/#/song?id=32303030"
     },
@@ -300,7 +300,7 @@ window.SITE_MUSIC = {
       "id": "2698728522",
       "name": "Fly Away (feat. Gurni.)",
       "artist": "Inverted Silence / Gurni.",
-      "cover": "https://p4.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
+      "cover": "https://p3.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
       "glow": "rgba(59, 130, 246, 0.34)",
       "url": "https://music.163.com/#/song?id=2698728522"
     },
@@ -308,7 +308,7 @@ window.SITE_MUSIC = {
       "id": "2698726672",
       "name": "DON'T (feat. RANASOL)",
       "artist": "asuzora / RANASOL",
-      "cover": "https://p4.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
+      "cover": "https://p3.music.126.net/U7yzvZvwHQBj7OIQXpF1Pg==/109951170881571353.jpg?param=240y240",
       "glow": "rgba(16, 185, 129, 0.34)",
       "url": "https://music.163.com/#/song?id=2698726672"
     },
@@ -357,7 +357,7 @@ window.SITE_MUSIC = {
       "id": "1137416",
       "name": "Aiobahn",
       "count": 4,
-      "avatar": "https://p4.music.126.net/UjQgPo8cDGwK50mjqhNQng==/109951166155688996.jpg?param=120y120",
+      "avatar": "https://p3.music.126.net/UjQgPo8cDGwK50mjqhNQng==/109951166155688996.jpg?param=120y120",
       "url": "https://music.163.com/#/artist?id=1137416"
     },
     {
@@ -371,7 +371,7 @@ window.SITE_MUSIC = {
       "id": "57847852",
       "name": "yoei.",
       "count": 2,
-      "avatar": "https://p3.music.126.net/VnZiScyynLG7atLIZ2YPkw==/18686200114669622.jpg?param=120y120",
+      "avatar": "https://p4.music.126.net/VnZiScyynLG7atLIZ2YPkw==/18686200114669622.jpg?param=120y120",
       "url": "https://music.163.com/#/artist?id=57847852"
     }
   ],
@@ -382,7 +382,7 @@ window.SITE_MUSIC = {
     },
     {
       "label": "多人合作曲",
-      "pct": 50
+      "pct": 52
     },
     {
       "label": "高热流行曲",
@@ -390,7 +390,7 @@ window.SITE_MUSIC = {
     },
     {
       "label": "小众与探索",
-      "pct": 22
+      "pct": 20
     }
   ]
 };
