@@ -4259,6 +4259,137 @@
   }
   /* === /UNIFIED SETTINGS & FONT SCALE CSS === */
 
+  /* === UNIVERSAL RESPONSIVE MEDIA & LIGHTBOX === */
+  .split-fig {
+    flex: 0 1 auto;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .tb-figure {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .split-fig img,
+  .tb-figure img,
+  .q-body img,
+  .panel-body img,
+  .cs-card img,
+  .lab-card img,
+  .batch-q-body img {
+    max-width: 100%;
+    height: auto;
+    box-sizing: border-box;
+  }
+  .split-fig img,
+  .tb-figure img {
+    width: auto;
+    cursor: zoom-in;
+  }
+  @media (max-width: 600px) {
+    .split-fig img,
+    .tb-figure img {
+      padding: 4px;
+    }
+    .tb-box,
+    .supp-box {
+      padding: var(--sp-3);
+    }
+    .ckt-svg-wrap,
+    .wave-svg-wrap {
+      padding: 10px 8px 8px;
+    }
+    .topbar-left {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .topbar-left::-webkit-scrollbar { display: none; }
+    .topbar-left > * { flex-shrink: 0; }
+  }
+  .ag-img-lb {
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px 14px;
+    background: rgba(8, 10, 14, 0.86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms var(--ease-emphasized);
+  }
+  .ag-img-lb.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .ag-img-lb-close {
+    position: fixed;
+    top: max(14px, env(safe-area-inset-top));
+    right: 14px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(24, 24, 28, 0.78);
+    color: #f4f4f6;
+    font-size: 20px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background-color 160ms ease, transform 160ms ease;
+  }
+  .ag-img-lb-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.06);
+  }
+  .ag-img-lb-stage {
+    max-width: min(94vw, 1120px);
+    max-height: 82vh;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    padding: 10px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    transform: scale(0.96);
+    transition: transform 240ms var(--ease-decel);
+  }
+  .ag-img-lb.open .ag-img-lb-stage {
+    transform: scale(1);
+  }
+  .ag-img-lb-stage img {
+    display: block;
+    max-width: min(90vw, 1080px);
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 4px;
+  }
+  [data-theme="dark"] .ag-img-lb-stage.is-inverted {
+    background: #141418;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  [data-theme="dark"] .ag-img-lb-stage.is-inverted img {
+    filter: invert(0.915) hue-rotate(180deg) contrast(1.06);
+  }
+  .ag-img-lb-cap {
+    max-width: min(92vw, 760px);
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(244, 244, 248, 0.9);
+    text-align: center;
+  }
+  /* === /UNIVERSAL RESPONSIVE MEDIA & LIGHTBOX === */
+
   /* === DIP STEM-CODE PERSONALIZATION CSS (EXTENDING QM GOLDEN MASTER) === */
   :root {
     --code-fg: #0369a1;
@@ -4308,6 +4439,15 @@
   .tb-img-frame:hover {
     transform: translateY(-1px);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+  }
+  .tb-img-frame img {
+    border: none;
+    padding: 0;
+    border-radius: 4px;
+    background: transparent;
+  }
+  @media (max-width: 600px) {
+    .tb-img-frame { padding: 6px 8px; }
   }
   [data-theme="dark"] .tb-img-frame {
     border-color: rgba(255, 255, 255, 0.14);
@@ -30438,6 +30578,111 @@ function restoreLastPositionOnBoot() {
   });
 })();
 /* === /LAST POSITION RESUME ENGINE === */
+
+/* === UNIVERSAL RESPONSIVE MEDIA & LIGHTBOX === */
+(function () {
+  const MEDIA_SEL = '.q-body img, .panel-body img, .cs-card img, .lab-card img, .batch-q-body img, .tb-figure img, .split-fig img';
+  const PX_RE = /^\s*(\d+(?:\.\d+)?)px\s*$/i;
+
+  function clampImg(img) {
+    if (!img || img.tagName !== 'IMG') return;
+    const mw = img.style && img.style.maxWidth;
+    if (mw && PX_RE.test(mw)) {
+      const px = mw.trim();
+      img.style.maxWidth = 'min(' + px + ', 100%)';
+    }
+    const w = img.style && img.style.width;
+    if (w && PX_RE.test(w)) {
+      const px = w.trim();
+      img.style.width = 'min(' + px + ', 100%)';
+      img.style.height = 'auto';
+    }
+  }
+
+  function normalizeResponsiveMedia(root) {
+    const scope = root && root.querySelectorAll ? root : document;
+    scope.querySelectorAll(MEDIA_SEL).forEach(clampImg);
+  }
+
+  function ensureLightbox() {
+    let lb = document.getElementById('agImgLightbox');
+    if (lb) return lb;
+    lb = document.createElement('div');
+    lb.id = 'agImgLightbox';
+    lb.className = 'ag-img-lb';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-hidden', 'true');
+    lb.innerHTML =
+      '<button type="button" class="ag-img-lb-close" aria-label="关闭大图">&times;</button>' +
+      '<div class="ag-img-lb-stage"><img alt="" /></div>' +
+      '<div class="ag-img-lb-cap"></div>';
+    document.body.appendChild(lb);
+
+    function closeLb() {
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden', 'true');
+    }
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb || e.target.closest('.ag-img-lb-close')) closeLb();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+    });
+    return lb;
+  }
+
+  function openLightbox(img) {
+    if (!img || !img.src) return;
+    const lb = ensureLightbox();
+    const stage = lb.querySelector('.ag-img-lb-stage');
+    const lbImg = lb.querySelector('.ag-img-lb-stage img');
+    const cap = lb.querySelector('.ag-img-lb-cap');
+    const fig = img.closest('figure');
+    const figCap = fig ? fig.querySelector('figcaption') : null;
+    const captionText = (figCap && figCap.textContent.trim()) || img.alt || '';
+    const cs = getComputedStyle(img);
+    const inverted = !img.closest('.custom-fig') && cs.filter && cs.filter.indexOf('invert') !== -1;
+    stage.classList.toggle('is-inverted', !!inverted);
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = captionText || '题目附图';
+    cap.textContent = captionText;
+    cap.style.display = captionText ? '' : 'none';
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+  }
+
+  document.addEventListener('click', (e) => {
+    const img = e.target && e.target.closest && e.target.closest('.tb-figure img, .split-fig img');
+    if (!img) return;
+    if (img.closest('.tb-img-frame, .mc-fig-btn')) return;
+    openLightbox(img);
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => normalizeResponsiveMedia(document));
+  } else {
+    normalizeResponsiveMedia(document);
+  }
+
+  const mo = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      for (const node of m.addedNodes) {
+        if (node.nodeType !== 1) continue;
+        if (node.tagName === 'IMG') clampImg(node);
+        else if (node.querySelector) normalizeResponsiveMedia(node);
+      }
+    }
+  });
+  if (document.body) {
+    mo.observe(document.body, { childList: true, subtree: true });
+  } else {
+    document.addEventListener('DOMContentLoaded', () => {
+      if (document.body) mo.observe(document.body, { childList: true, subtree: true });
+    });
+  }
+})();
+/* === /UNIVERSAL RESPONSIVE MEDIA & LIGHTBOX === */
 
 </script>
 <script src="../assets/site-music-player.js" defer></script>

@@ -17,6 +17,7 @@
   - 深色模式（护眼纯黑）：`--bg: #000000`、`--sidebar: #111114`、`--surface: #16161a`、`--surface-elevated: #1c1c22`；
   - 全局交互主色维持统一的 `--primary`（浅 `#1a73e8` / 深 `#8ab4f8`），学科个性仅通过 `--bg-grad` 顶部柔和环境光与题卡局部点缀色体现，确保深浅色对比度与家族一致性。
 - **字号缩放**：完整支持 `html[data-font-size="sm"|"md"|"lg"|"xl"]`，与题库主页全局同步。
+- **移动端题图自适应与全屏看图**：所有题图与配图容器（`.tb-figure`、`.split-fig`、`.q-body img`、`.panel-body img`）统一启用 `max-width: 100%; height: auto; box-sizing: border-box;` 与弹性收缩（`min-width: 0`）。**严禁**在 `<img>` 标签上裸写固定像素 `style="max-width: 440px"`（会覆盖响应式规则并在手机端裁切），必须写为 `style="max-width: min(440px, 100%)"`；同时由母版 `UNIVERSAL RESPONSIVE MEDIA & LIGHTBOX` 自动兜底钳制自建题内联宽度并提供全学科统一的点击查看大图灯箱。
 
 ### 1.2 物理弹簧与 GPU 动效系统
 - **三条解析阻尼弹簧曲线**（100% 合成器线程）：`--spring-snappy`、`--spring-bouncy`、`--spring-gentle`，辅以 `--ease-emphasized` / `--ease-decel` / `--ease-accel`。

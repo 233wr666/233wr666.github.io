@@ -380,6 +380,15 @@ DIP_EXTRA_CSS = r"""
     transform: translateY(-1px);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
   }
+  .tb-img-frame img {
+    border: none;
+    padding: 0;
+    border-radius: 4px;
+    background: transparent;
+  }
+  @media (max-width: 600px) {
+    .tb-img-frame { padding: 6px 8px; }
+  }
   [data-theme="dark"] .tb-img-frame {
     border-color: rgba(255, 255, 255, 0.14);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
